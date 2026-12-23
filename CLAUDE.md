@@ -32,6 +32,8 @@ bugs it catches, how many it misses and how many false alarms it raises.
 ## Commands
 
 - `npm run lint` / `npm run typecheck` / `npm test` / `npm run validate` (proves every planted bug)
+- `npm run score` judges every round under `runs/` again (`-- --check` in CI). `npm run site` builds
+  the results page. `npm run explore` starts a live round: in GitHub, label a PR `explore-live`.
 - `npm run app` writes the demo app to `dist/app.html`.
 - Run all of them before every commit. Never merge with CI red or running.
 

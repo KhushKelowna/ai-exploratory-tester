@@ -83,3 +83,11 @@ How the demo app, the answer key, the explorer and the scorer must behave. Test 
 - **REQ-RESULT-003** Verdicts are committed with the round, and CI replays every report to check them.
 - **REQ-RESULT-004** A person can rule on a report in `rulings.yaml` with a reason. The result shows
   which reports were ruled on. A real defect nobody planted is counted on its own.
+
+## Results page (REQ-SITE)
+
+- **REQ-SITE-001** The page shows the latest round: every planted bug as caught or missed, and every
+  report with its evidence, steps, screenshot and verdict.
+- **REQ-SITE-002** Text written by the model is escaped.
+- **REQ-SITE-003** Every recorded round is listed, whatever its result.
+- **REQ-SITE-004** The demo app is published next to it in both builds, so anyone can check a report.
