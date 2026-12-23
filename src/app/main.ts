@@ -11,10 +11,16 @@ import { keepState, loadState, nextBookingId } from "./state.ts";
 declare global {
   // Set by the test harness before the page loads. The public page reads ?build= instead.
   var LAKESIDE_BUILD: string | undefined;
+  /** The switches this page load has looked at. A bug that was never asked about can't have mattered. */
+  var LAKESIDE_ASKED: Set<string>;
 }
 
 const bugs = bugsForBuild(globalThis.LAKESIDE_BUILD ?? (new URLSearchParams(location.search).get("build") === "clean" ? "clean" : "planted"));
-const has: Has = (bug) => bugs.has(bug);
+globalThis.LAKESIDE_ASKED = new Set();
+const has: Has = (bug) => {
+  globalThis.LAKESIDE_ASKED.add(bug);
+  return bugs.has(bug);
+};
 const state = loadState(localStorage, has);
 let promo = { typed: "", message: "" };
 let profileMessage = "";
