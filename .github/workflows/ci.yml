@@ -30,3 +30,9 @@ jobs:
       # REQ-KEY-003: the scorer must pin every planted bug's proof on exactly that bug.
       - name: Prove every planted bug
         run: npm run validate
+      # REQ-RESULT-003: replay every recorded report. No model is called.
+      - name: Check the verdicts of every recorded round
+        run: npm run score -- --check
+      - name: Job summary
+        if: always()
+        run: cat reports/summary.md >> "$GITHUB_STEP_SUMMARY" || true

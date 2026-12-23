@@ -30,18 +30,13 @@ export async function judge(evidence: readonly string[], replays: Replays, bugs:
   if (!hasEvidence(reported.lines, evidence)) return { kind: "false-alarm", why: "not-reproduced" };
   if (hasEvidence(clean.lines, evidence)) return { kind: "false-alarm", why: "same-in-clean-app" };
 
-  const causes: BugId[] = [];
-  let split = false;
   const fixes = await Promise.all(bugs.map(async (bug) => ({ bug, fixed: await replays.without(bug) })));
-  for (const { bug, fixed } of fixes) {
-    if (hasEvidence(fixed.lines, evidence)) continue;
-    causes.push(bug);
-    // An earlier step no longer worked, so the evidence may be gone only because the page was never reached.
-    if (fixed.failed > reported.failed) split = true;
-  }
-  const [first] = causes;
-  if (first === undefined) return { kind: "undecided", why: "no-single-bug", bugs: [] };
-  if (causes.length > 1) return { kind: "undecided", why: "several-bugs", bugs: causes };
-  if (split) return { kind: "undecided", why: "paths-split", bugs: causes };
-  return { kind: "caught", bug: first };
+  const causes = fixes.filter(({ fixed }) => !hasEvidence(fixed.lines, evidence));
+  if (causes.length === 0) return { kind: "undecided", why: "no-single-bug", bugs: [] };
+
+  const [cause] = causes;
+  if (!cause || causes.length > 1) return { kind: "undecided", why: "several-bugs", bugs: causes.map((c) => c.bug) };
+  // An earlier step no longer worked, so the evidence may be gone only because the page was never reached.
+  if (cause.fixed.failed > reported.failed) return { kind: "undecided", why: "paths-split", bugs: [cause.bug] };
+  return { kind: "caught", bug: cause.bug };
 }

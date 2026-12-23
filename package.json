@@ -4,13 +4,17 @@
   "private": true,
   "license": "MIT",
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "app": "tsx scripts/build-app.ts",
-    "validate": "tsx scripts/validate.ts"
+    "validate": "tsx scripts/validate.ts",
+    "explore": "tsx scripts/explore.ts",
+    "score": "tsx scripts/score.ts"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

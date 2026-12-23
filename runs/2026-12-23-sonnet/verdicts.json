@@ -1,0 +1,179 @@
+[
+  {
+    "id": "planted/finding/1",
+    "verdict": {
+      "kind": "undecided",
+      "why": "several-bugs",
+      "bugs": [
+        "count-ignores-filter",
+        "filter-keeps-page"
+      ]
+    }
+  },
+  {
+    "id": "planted/finding/2",
+    "verdict": {
+      "kind": "caught",
+      "bug": "search-case"
+    }
+  },
+  {
+    "id": "planted/finding/3",
+    "verdict": {
+      "kind": "undecided",
+      "why": "several-bugs",
+      "bugs": [
+        "count-ignores-filter",
+        "price-sort-text"
+      ]
+    }
+  },
+  {
+    "id": "planted/cart/1",
+    "verdict": {
+      "kind": "caught",
+      "bug": "weekly-boundary"
+    }
+  },
+  {
+    "id": "planted/cart/2",
+    "verdict": {
+      "kind": "caught",
+      "bug": "badge-counts-lines"
+    }
+  },
+  {
+    "id": "planted/cart/3",
+    "verdict": {
+      "kind": "caught",
+      "bug": "cart-over-stock"
+    }
+  },
+  {
+    "id": "planted/cart/4",
+    "verdict": {
+      "kind": "caught",
+      "bug": "past-date"
+    }
+  },
+  {
+    "id": "planted/cart/5",
+    "verdict": {
+      "kind": "undecided",
+      "why": "several-bugs",
+      "bugs": [
+        "past-date",
+        "badge-counts-lines",
+        "cart-not-cleared"
+      ]
+    }
+  },
+  {
+    "id": "planted/cart/6",
+    "verdict": {
+      "kind": "caught",
+      "bug": "late-refund-full"
+    }
+  },
+  {
+    "id": "planted/booking/1",
+    "verdict": {
+      "kind": "caught",
+      "bug": "badge-counts-lines"
+    }
+  },
+  {
+    "id": "planted/booking/2",
+    "verdict": {
+      "kind": "caught",
+      "bug": "weekly-boundary"
+    }
+  },
+  {
+    "id": "planted/booking/3",
+    "verdict": {
+      "kind": "undecided",
+      "why": "several-bugs",
+      "bugs": [
+        "badge-counts-lines",
+        "cart-not-cleared"
+      ]
+    }
+  },
+  {
+    "id": "planted/booking/4",
+    "verdict": {
+      "kind": "undecided",
+      "why": "several-bugs",
+      "bugs": [
+        "email-no-domain",
+        "cart-not-cleared"
+      ]
+    }
+  },
+  {
+    "id": "planted/booking/5",
+    "verdict": {
+      "kind": "undecided",
+      "why": "several-bugs",
+      "bugs": [
+        "weekly-boundary",
+        "delivery-untaxed",
+        "cart-not-cleared"
+      ]
+    }
+  },
+  {
+    "id": "planted/account/1",
+    "verdict": {
+      "kind": "undecided",
+      "why": "paths-split",
+      "bugs": [
+        "saved-lost"
+      ]
+    }
+  },
+  {
+    "id": "planted/account/2",
+    "verdict": {
+      "kind": "caught",
+      "bug": "badge-counts-lines"
+    }
+  },
+  {
+    "id": "planted/account/3",
+    "verdict": {
+      "kind": "caught",
+      "bug": "weekly-boundary"
+    }
+  },
+  {
+    "id": "planted/account/4",
+    "verdict": {
+      "kind": "undecided",
+      "why": "several-bugs",
+      "bugs": [
+        "badge-counts-lines",
+        "cart-not-cleared"
+      ]
+    }
+  },
+  {
+    "id": "planted/account/5",
+    "verdict": {
+      "kind": "caught",
+      "bug": "late-refund-full"
+    }
+  },
+  {
+    "id": "planted/account/6",
+    "verdict": {
+      "kind": "undecided",
+      "why": "several-bugs",
+      "bugs": [
+        "late-refund-full",
+        "keep-cancels"
+      ]
+    }
+  }
+]

@@ -1,0 +1,69 @@
+{
+  "round": "2026-12-23-sonnet",
+  "build": "clean",
+  "model": "claude-sonnet-5-5",
+  "startedAt": "2026-12-23T08:03:13.781Z",
+  "appCommit": "b16342dff721c4f2c2197c81caa461a29a93a466",
+  "sessions": [
+    {
+      "calls": 34,
+      "steps": 87,
+      "reports": [],
+      "charter": "finding",
+      "title": "Finding gear",
+      "summary": "I found no bugs, so I filed none.\n\n- **Finding gear:** I checked search (capitals, spaces, description-only words), category, sort and paging. I also checked that a new search, category or sort returns to page 1, and the item pages.\n- **Renting and cart:** Pricing, the 7-day discount, stock limits and promo codes all matched the rules. Delivery fees were right, and so was tax.\n- **Saving, checkout and bookings:** Saving, profile prefill, checkout validation, booking order and the cancel prompts all worked.\n\nI didn't test the rule that adding the same item and dates again merges into one cart line beyond one case. I didn't test full cancellation, labels for screen readers, or reloading the page.",
+      "turns": 35,
+      "durationMs": 53299,
+      "tokens": {
+        "input": 17255,
+        "cached": 302667,
+        "output": 5060
+      }
+    },
+    {
+      "calls": 33,
+      "steps": 118,
+      "reports": [],
+      "charter": "cart",
+      "title": "Renting and the cart",
+      "summary": "I found no bugs, so I filed none.\n\nI used 33 of the 40 uses. Every amount I worked out by hand matched the app.\n\n**Rentals and cart**\n- Weekly discount at 6 and 7 days, and at 14 days.\n- Stock, date and length limits on the item page.\n- Adding the same item and date again merges into one line.\n- LAKE10 and FIRST20: the $100 minimum, replacing one code with another, and an unknown code.\n- Delivery fee and the $150 free-delivery threshold.\n- Tax.\n\n**Elsewhere**\n- Checkout validation and profile prefill.\n- New bookings appear first under Bookings.\n- Cancelling (half refund, full refund, and not allowed on the start day).\n- Search, sort, category, paging and Saved, including after a reload.\n\nI didn't get to screen-reader labels beyond what the page text shows. I also didn't check that a new search or sort resets the list to page 1.",
+      "turns": 34,
+      "durationMs": 63995,
+      "tokens": {
+        "input": 18187,
+        "cached": 352261,
+        "output": 6737
+      }
+    },
+    {
+      "calls": 28,
+      "steps": 90,
+      "reports": [],
+      "charter": "booking",
+      "title": "Checkout and booking",
+      "summary": "I tested checkout and booking end to end and found no bugs, so I filed none.\n\n- **Prices:**\n  - The 10% discount for 7 days or more was correct on every line I checked.\n  - LAKE10 and FIRST20 were correct.\n  - Delivery was $15 below $150 after the promo and free at or above it.\n  - Tax was 12% of the total including delivery.\n- **Checkout:**\n  - Invalid email, phone, name and address were all flagged.\n  - Missing agreement blocked the booking.\n  - Profile details filled in at checkout.\n  - The cart emptied after a booking, and the new booking showed first.\n- **Cancelling:** The prompt appeared, \"Keep\" changed nothing, and the 1-day-before refund was half. Same-day bookings could not be cancelled.\n- **Rental limits:** A past start date and 15 days were rejected, and merging lines was capped at stock.\n- **Gear list:** Search ignored capitals and surrounding spaces, and sorting worked.\n\nA phone number with dashes (555-123-4567) was accepted. The rules don't say whether that's allowed, so I didn't file it.\n\nI didn't get to the saved-items page, the category filter, cancelling a booking twice, or screen-reader labels.",
+      "turns": 29,
+      "durationMs": 43915,
+      "tokens": {
+        "input": 15063,
+        "cached": 247049,
+        "output": 5104
+      }
+    },
+    {
+      "calls": 35,
+      "steps": 116,
+      "reports": [],
+      "charter": "account",
+      "title": "Cancelling and your things",
+      "summary": "I found no bugs, so I filed none.\n\nI used 35 of the 40 allowed uses on the mission areas and a few checks elsewhere:\n- **Saved items:** saving, unsaving, the count beside Saved, and persistence after reload.\n- **Profile:** saving it, reload persistence, and the autofill at checkout.\n- **Checkout:** the validation messages for email, phone, address and terms.\n- **Bookings:** a new booking appears first and empties the cart.\n- **Cancelling:** half refund, full refund, the ask-first prompt, Keep, and the locked bookings.\n- **Cart and price:** merging lines, the stock cap, the weekly discount, promo replacement, free delivery, and tax.\n- **Finding gear:** search, category, sort and paging.\n\nI didn't get to the labels for screen readers, FIRST20 below $100, the delivery threshold at exactly $150, or the 14-day and 15-day limits at checkout.",
+      "turns": 36,
+      "durationMs": 54210,
+      "tokens": {
+        "input": 18335,
+        "cached": 347405,
+        "output": 6067
+      }
+    }
+  ]
+}

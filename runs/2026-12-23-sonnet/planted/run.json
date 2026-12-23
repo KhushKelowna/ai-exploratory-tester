@@ -1,0 +1,3542 @@
+{
+  "round": "2026-12-23-sonnet",
+  "build": "planted",
+  "model": "claude-sonnet-5-5",
+  "startedAt": "2026-12-23T08:03:13.781Z",
+  "appCommit": "b16342dff721c4f2c2197c81caa461a29a93a466",
+  "sessions": [
+    {
+      "calls": 13,
+      "steps": 20,
+      "reports": [
+        {
+          "title": "Changing category keeps old page (Page 3 of 1) and count ignores category",
+          "severity": "high",
+          "expected": "New category starts at page 1 and count shows only Kayaks",
+          "actual": "After going to page 3 and choosing Kayaks: 14 items, Page 3 of 1, no items shown",
+          "evidence": [
+            "combobox \"Category\" = \"Kayaks\" options: All | Bikes | Kayaks | Paddleboards | Camping",
+            "14 items found",
+            "Page 3 of 1"
+          ],
+          "n": 1,
+          "actions": [
+            {
+              "do": "fill",
+              "target": {
+                "role": "searchbox",
+                "name": "Search",
+                "nth": 0
+              },
+              "value": " HERON "
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "searchbox",
+                "name": "Search",
+                "nth": 0
+              },
+              "value": "heron"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "searchbox",
+                "name": "Search",
+                "nth": 0
+              },
+              "value": "Heron"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "searchbox",
+                "name": "Search",
+                "nth": 0
+              },
+              "value": ""
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Next page",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Next page",
+                "nth": 0
+              }
+            },
+            {
+              "do": "choose",
+              "target": {
+                "role": "combobox",
+                "name": "Category",
+                "nth": 0
+              },
+              "value": "Kayaks"
+            }
+          ],
+          "afterCall": 10
+        },
+        {
+          "title": "Search is case-sensitive",
+          "severity": "medium",
+          "expected": "\"heron\" matches Heron Single",
+          "actual": "lowercase \"heron\" gives 0 items; \"Heron\" gives 1",
+          "evidence": [
+            "searchbox \"Search\" = \"heron\"",
+            "0 items found"
+          ],
+          "n": 2,
+          "actions": [
+            {
+              "do": "fill",
+              "target": {
+                "role": "searchbox",
+                "name": "Search",
+                "nth": 0
+              },
+              "value": "heron"
+            }
+          ],
+          "afterCall": 11
+        },
+        {
+          "title": "Camping + price sort: count shows 14 and order is not by price",
+          "severity": "high",
+          "expected": "Count matches Camping items; prices ascending (7, 9, 12, 32)",
+          "actual": "Shows 14 items found; list order 12, 32, 7, 9",
+          "evidence": [
+            "14 items found",
+            "$12.00 a day",
+            "$32.00 a day",
+            "$7.00 a day"
+          ],
+          "n": 3,
+          "actions": [
+            {
+              "do": "fill",
+              "target": {
+                "role": "searchbox",
+                "name": "Search",
+                "nth": 0
+              },
+              "value": "heron"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "searchbox",
+                "name": "Search",
+                "nth": 0
+              },
+              "value": ""
+            },
+            {
+              "do": "choose",
+              "target": {
+                "role": "combobox",
+                "name": "Sort by",
+                "nth": 0
+              },
+              "value": "Price: low to high"
+            },
+            {
+              "do": "choose",
+              "target": {
+                "role": "combobox",
+                "name": "Category",
+                "nth": 0
+              },
+              "value": "Camping"
+            }
+          ],
+          "afterCall": 12
+        }
+      ],
+      "charter": "finding",
+      "title": "Finding gear",
+      "summary": "I filed 3 bugs, all in search, categories, sorting and paging. I didn't get to anything else.\n\n- **Search case:** Search is case-sensitive. \"heron\" finds nothing, while \"Heron\" finds Heron Single.\n- **Page after a filter change:** Changing the category or search keeps the old page number. After going to page 3 and choosing Kayaks, the page showed \"Page 3 of 1\" and no items.\n- **Category count and sort:** The category count ignores the category. Camping with \"Price: low to high\" said 14 items found and listed prices as 12, 32, 7, 9.\n\nI opened one item page (Cedar Tent) and saw nothing wrong.\n\nI didn't test the cart, promo codes, checkout, bookings, cancelling or the profile.",
+      "turns": 19,
+      "durationMs": 24066,
+      "tokens": {
+        "input": 9396,
+        "cached": 70463,
+        "output": 2989
+      }
+    },
+    {
+      "calls": 20,
+      "steps": 65,
+      "reports": [
+        {
+          "title": "No 10% discount for 7-day rental on item page",
+          "severity": "high",
+          "expected": "7+ days gets 10% off: 2×7×$40 = $560 → $504.00",
+          "actual": "Shows $560.00 with no discount",
+          "evidence": [
+            "2 × 7 days at $40.00 $560.00",
+            "Price before tax $560.00"
+          ],
+          "n": 1,
+          "actions": [
+            {
+              "do": "open",
+              "route": "#/"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "link",
+                "name": "View Calm Water Board",
+                "nth": 0
+              }
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Days",
+                "nth": 0
+              },
+              "value": "7"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Quantity",
+                "nth": 0
+              },
+              "value": "2"
+            }
+          ],
+          "afterCall": 3
+        },
+        {
+          "title": "Cart badge counts lines, not units",
+          "severity": "medium",
+          "expected": "Number beside Cart is units in cart (6)",
+          "actual": "Shows Cart (1) with one line of quantity 6",
+          "evidence": [
+            "link \"Cart (1)\" (current)",
+            "Quantity 6 (7 in stock)"
+          ],
+          "n": 2,
+          "actions": [
+            {
+              "do": "open",
+              "route": "#/"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "link",
+                "name": "View Calm Water Board",
+                "nth": 0
+              }
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Days",
+                "nth": 0
+              },
+              "value": "7"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Quantity",
+                "nth": 0
+              },
+              "value": "2"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Days",
+                "nth": 0
+              },
+              "value": "15"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Quantity",
+                "nth": 0
+              },
+              "value": "8"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Days",
+                "nth": 0
+              },
+              "value": "6"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Quantity",
+                "nth": 0
+              },
+              "value": "3"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Add to cart",
+                "nth": 0
+              }
+            },
+            {
+              "do": "open",
+              "route": "#/item/calm-water"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Days",
+                "nth": 0
+              },
+              "value": "6"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Quantity",
+                "nth": 0
+              },
+              "value": "3"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Add to cart",
+                "nth": 0
+              }
+            },
+            {
+              "do": "open",
+              "route": "#/cart"
+            }
+          ],
+          "afterCall": 5
+        },
+        {
+          "title": "Cart \"One more\" allows quantity above stock",
+          "severity": "high",
+          "expected": "Quantity capped at stock (7)",
+          "actual": "Quantity went to 8 with 7 in stock",
+          "evidence": [
+            "Quantity 8 (7 in stock)"
+          ],
+          "n": 3,
+          "actions": [
+            {
+              "do": "open",
+              "route": "#/"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "link",
+                "name": "View Calm Water Board",
+                "nth": 0
+              }
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Days",
+                "nth": 0
+              },
+              "value": "7"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Quantity",
+                "nth": 0
+              },
+              "value": "2"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Days",
+                "nth": 0
+              },
+              "value": "15"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Quantity",
+                "nth": 0
+              },
+              "value": "8"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Days",
+                "nth": 0
+              },
+              "value": "6"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Quantity",
+                "nth": 0
+              },
+              "value": "3"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Add to cart",
+                "nth": 0
+              }
+            },
+            {
+              "do": "open",
+              "route": "#/item/calm-water"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Days",
+                "nth": 0
+              },
+              "value": "6"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Quantity",
+                "nth": 0
+              },
+              "value": "3"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Add to cart",
+                "nth": 0
+              }
+            },
+            {
+              "do": "open",
+              "route": "#/cart"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "One more Calm Water Board",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "One more Calm Water Board",
+                "nth": 0
+              }
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "",
+                "nth": 0
+              },
+              "value": "LAKE10"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Apply code",
+                "nth": 0
+              }
+            }
+          ],
+          "afterCall": 6
+        },
+        {
+          "title": "Rental with start date in the past is accepted",
+          "severity": "high",
+          "expected": "Start must be today (2026-06-10) or later; reject 2026-06-09",
+          "actual": "Past start date priced and added to cart",
+          "evidence": [
+            "date \"Start date\" = \"2026-06-09\"",
+            "Added 1 × Drift Hammock, 2026-06-09 for 1 day."
+          ],
+          "n": 4,
+          "actions": [
+            {
+              "do": "open",
+              "route": "#/"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "link",
+                "name": "View Calm Water Board",
+                "nth": 0
+              }
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Days",
+                "nth": 0
+              },
+              "value": "7"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Quantity",
+                "nth": 0
+              },
+              "value": "2"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Days",
+                "nth": 0
+              },
+              "value": "15"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Quantity",
+                "nth": 0
+              },
+              "value": "8"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Days",
+                "nth": 0
+              },
+              "value": "6"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Quantity",
+                "nth": 0
+              },
+              "value": "3"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Add to cart",
+                "nth": 0
+              }
+            },
+            {
+              "do": "open",
+              "route": "#/item/calm-water"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Days",
+                "nth": 0
+              },
+              "value": "6"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Quantity",
+                "nth": 0
+              },
+              "value": "3"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Add to cart",
+                "nth": 0
+              }
+            },
+            {
+              "do": "open",
+              "route": "#/cart"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "One more Calm Water Board",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "One more Calm Water Board",
+                "nth": 0
+              }
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "",
+                "nth": 0
+              },
+              "value": "LAKE10"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Apply code",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "One less Calm Water Board",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "One less Calm Water Board",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "One less Calm Water Board",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "One less Calm Water Board",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "One less Calm Water Board",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "One less Calm Water Board",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "One less Calm Water Board",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "One less Calm Water Board",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "radio",
+                "name": "Delivery",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Remove Calm Water Board",
+                "nth": 0
+              }
+            },
+            {
+              "do": "open",
+              "route": "#/item/heron-single"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Days",
+                "nth": 0
+              },
+              "value": "2"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Add to cart",
+                "nth": 0
+              }
+            },
+            {
+              "do": "open",
+              "route": "#/cart"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "",
+                "nth": 0
+              },
+              "value": "first20"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Apply code",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "radio",
+                "name": "Delivery",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "One more Heron Single",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Apply code",
+                "nth": 0
+              }
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "",
+                "nth": 0
+              },
+              "value": "LAKE10"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Apply code",
+                "nth": 0
+              }
+            },
+            {
+              "do": "open",
+              "route": "#/item/drift-hammock"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "date",
+                "name": "Start date",
+                "nth": 0
+              },
+              "value": "2026-06-09"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Add to cart",
+                "nth": 0
+              }
+            }
+          ],
+          "afterCall": 10
+        },
+        {
+          "title": "Cart not emptied after booking is placed",
+          "severity": "high",
+          "expected": "Cart emptied once booking placed",
+          "actual": "After LR-1005 was placed, cart still holds all lines and promo",
+          "evidence": [
+            "link \"Cart (3)\" (current)",
+            "heading \"Heron Single\"",
+            "LAKE10 applied"
+          ],
+          "n": 5,
+          "actions": [
+            {
+              "do": "open",
+              "route": "#/"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "link",
+                "name": "View Calm Water Board",
+                "nth": 0
+              }
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Days",
+                "nth": 0
+              },
+              "value": "7"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Quantity",
+                "nth": 0
+              },
+              "value": "2"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Days",
+                "nth": 0
+              },
+              "value": "15"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Quantity",
+                "nth": 0
+              },
+              "value": "8"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Days",
+                "nth": 0
+              },
+              "value": "6"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Quantity",
+                "nth": 0
+              },
+              "value": "3"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Add to cart",
+                "nth": 0
+              }
+            },
+            {
+              "do": "open",
+              "route": "#/item/calm-water"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Days",
+                "nth": 0
+              },
+              "value": "6"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Quantity",
+                "nth": 0
+              },
+              "value": "3"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Add to cart",
+                "nth": 0
+              }
+            },
+            {
+              "do": "open",
+              "route": "#/cart"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "One more Calm Water Board",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "One more Calm Water Board",
+                "nth": 0
+              }
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "",
+                "nth": 0
+              },
+              "value": "LAKE10"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Apply code",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "One less Calm Water Board",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "One less Calm Water Board",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "One less Calm Water Board",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "One less Calm Water Board",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "One less Calm Water Board",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "One less Calm Water Board",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "One less Calm Water Board",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "One less Calm Water Board",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "radio",
+                "name": "Delivery",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Remove Calm Water Board",
+                "nth": 0
+              }
+            },
+            {
+              "do": "open",
+              "route": "#/item/heron-single"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Days",
+                "nth": 0
+              },
+              "value": "2"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Add to cart",
+                "nth": 0
+              }
+            },
+            {
+              "do": "open",
+              "route": "#/cart"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "",
+                "nth": 0
+              },
+              "value": "first20"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Apply code",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "radio",
+                "name": "Delivery",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "One more Heron Single",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Apply code",
+                "nth": 0
+              }
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "",
+                "nth": 0
+              },
+              "value": "LAKE10"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Apply code",
+                "nth": 0
+              }
+            },
+            {
+              "do": "open",
+              "route": "#/item/drift-hammock"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "date",
+                "name": "Start date",
+                "nth": 0
+              },
+              "value": "2026-06-09"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Add to cart",
+                "nth": 0
+              }
+            },
+            {
+              "do": "open",
+              "route": "#/cart"
+            },
+            {
+              "do": "open",
+              "route": "#/item/heron-single"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Days",
+                "nth": 0
+              },
+              "value": "2"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Add to cart",
+                "nth": 0
+              }
+            },
+            {
+              "do": "open",
+              "route": "#/cart"
+            },
+            {
+              "do": "open",
+              "route": "#/item/ember-stove"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Days",
+                "nth": 0
+              },
+              "value": "14"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Add to cart",
+                "nth": 0
+              }
+            },
+            {
+              "do": "open",
+              "route": "#/cart"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "link",
+                "name": "Go to checkout",
+                "nth": 0
+              }
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "Name",
+                "nth": 0
+              },
+              "value": "Sam"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "Email",
+                "nth": 0
+              },
+              "value": "sam@example"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "Phone",
+                "nth": 0
+              },
+              "value": "12345"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "checkbox",
+                "name": "I agree to the rental terms",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Place booking",
+                "nth": 0
+              }
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "Phone",
+                "nth": 0
+              },
+              "value": "1234567890"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "Address",
+                "nth": 0
+              },
+              "value": "1 Lake Rd"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Place booking",
+                "nth": 0
+              }
+            },
+            {
+              "do": "open",
+              "route": "#/bookings"
+            },
+            {
+              "do": "open",
+              "route": "#/cart"
+            }
+          ],
+          "afterCall": 18
+        },
+        {
+          "title": "Full refund offered when cancelling 1 day before start",
+          "severity": "high",
+          "expected": "Cancelling 1 day before start refunds half ($50.40)",
+          "actual": "Offers full $100.80 refund for booking starting 2026-06-11 (today 06-10)",
+          "evidence": [
+            "Starts 2026-06-11",
+            "Cancel LR-1003? You will get $100.80 back."
+          ],
+          "n": 6,
+          "actions": [
+            {
+              "do": "open",
+              "route": "#/"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "link",
+                "name": "View Calm Water Board",
+                "nth": 0
+              }
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Days",
+                "nth": 0
+              },
+              "value": "7"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Quantity",
+                "nth": 0
+              },
+              "value": "2"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Days",
+                "nth": 0
+              },
+              "value": "15"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Quantity",
+                "nth": 0
+              },
+              "value": "8"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Days",
+                "nth": 0
+              },
+              "value": "6"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Quantity",
+                "nth": 0
+              },
+              "value": "3"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Add to cart",
+                "nth": 0
+              }
+            },
+            {
+              "do": "open",
+              "route": "#/item/calm-water"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Days",
+                "nth": 0
+              },
+              "value": "6"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Quantity",
+                "nth": 0
+              },
+              "value": "3"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Add to cart",
+                "nth": 0
+              }
+            },
+            {
+              "do": "open",
+              "route": "#/cart"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "One more Calm Water Board",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "One more Calm Water Board",
+                "nth": 0
+              }
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "",
+                "nth": 0
+              },
+              "value": "LAKE10"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Apply code",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "One less Calm Water Board",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "One less Calm Water Board",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "One less Calm Water Board",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "One less Calm Water Board",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "One less Calm Water Board",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "One less Calm Water Board",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "One less Calm Water Board",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "One less Calm Water Board",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "radio",
+                "name": "Delivery",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Remove Calm Water Board",
+                "nth": 0
+              }
+            },
+            {
+              "do": "open",
+              "route": "#/item/heron-single"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Days",
+                "nth": 0
+              },
+              "value": "2"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Add to cart",
+                "nth": 0
+              }
+            },
+            {
+              "do": "open",
+              "route": "#/cart"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "",
+                "nth": 0
+              },
+              "value": "first20"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Apply code",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "radio",
+                "name": "Delivery",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "One more Heron Single",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Apply code",
+                "nth": 0
+              }
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "",
+                "nth": 0
+              },
+              "value": "LAKE10"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Apply code",
+                "nth": 0
+              }
+            },
+            {
+              "do": "open",
+              "route": "#/item/drift-hammock"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "date",
+                "name": "Start date",
+                "nth": 0
+              },
+              "value": "2026-06-09"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Add to cart",
+                "nth": 0
+              }
+            },
+            {
+              "do": "open",
+              "route": "#/cart"
+            },
+            {
+              "do": "open",
+              "route": "#/item/heron-single"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Days",
+                "nth": 0
+              },
+              "value": "2"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Add to cart",
+                "nth": 0
+              }
+            },
+            {
+              "do": "open",
+              "route": "#/cart"
+            },
+            {
+              "do": "open",
+              "route": "#/item/ember-stove"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Days",
+                "nth": 0
+              },
+              "value": "14"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Add to cart",
+                "nth": 0
+              }
+            },
+            {
+              "do": "open",
+              "route": "#/cart"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "link",
+                "name": "Go to checkout",
+                "nth": 0
+              }
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "Name",
+                "nth": 0
+              },
+              "value": "Sam"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "Email",
+                "nth": 0
+              },
+              "value": "sam@example"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "Phone",
+                "nth": 0
+              },
+              "value": "12345"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "checkbox",
+                "name": "I agree to the rental terms",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Place booking",
+                "nth": 0
+              }
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "Phone",
+                "nth": 0
+              },
+              "value": "1234567890"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "Address",
+                "nth": 0
+              },
+              "value": "1 Lake Rd"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Place booking",
+                "nth": 0
+              }
+            },
+            {
+              "do": "open",
+              "route": "#/bookings"
+            },
+            {
+              "do": "open",
+              "route": "#/cart"
+            },
+            {
+              "do": "open",
+              "route": "#/bookings"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Cancel LR-1003",
+                "nth": 0
+              }
+            }
+          ],
+          "afterCall": 19
+        }
+      ],
+      "charter": "cart",
+      "title": "Renting and the cart",
+      "summary": "I filed 6 bugs and stopped there. I used 20 of the 40 uses.\n\n**Filed:**\n1. The item page shows no 10% discount for a 7-day rental.\n2. The Cart badge counts lines, not units.\n3. \"One more\" in the cart pushes quantity above stock (8 with 7 in stock).\n4. A start date in the past (2026-06-09) is accepted.\n5. The cart isn't emptied after a booking is placed.\n6. Cancelling one day before the start offers a full refund instead of half.\n\n**Tested:**\n- Promo codes, delivery thresholds and tax maths\n- Merging of identical cart lines\n- Phone validation at checkout\n- The cancel prompt\n\n**Not tested:**\n- Search, sort and paging\n- Saved items and the profile\n- Reload persistence\n- Field labels\n- Email validation. `sam@example` was accepted, but I wasn't sure it should be rejected, so I didn't file it.",
+      "turns": 27,
+      "durationMs": 44369,
+      "tokens": {
+        "input": 15345,
+        "cached": 168617,
+        "output": 5355
+      }
+    },
+    {
+      "calls": 10,
+      "steps": 26,
+      "reports": [
+        {
+          "title": "Cart badge counts lines, not units",
+          "severity": "medium",
+          "expected": "Cart count = units in cart (2)",
+          "actual": "Shows 1 with one line of quantity 2",
+          "evidence": [
+            "link \"Cart (1)\" (current)",
+            "Quantity 2 (6 in stock)"
+          ],
+          "n": 1,
+          "actions": [
+            {
+              "do": "open",
+              "route": "#/"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "link",
+                "name": "View Drift Hammock",
+                "nth": 0
+              }
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Days",
+                "nth": 0
+              },
+              "value": "7"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Quantity",
+                "nth": 0
+              },
+              "value": "2"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Add to cart",
+                "nth": 0
+              }
+            },
+            {
+              "do": "open",
+              "route": "#/cart"
+            }
+          ],
+          "afterCall": 3
+        },
+        {
+          "title": "No 10% discount for 7-day rental in cart",
+          "severity": "high",
+          "expected": "2×7×$7=$98 less 10% = $88.20",
+          "actual": "Line total $98.00, no discount; tax on 98",
+          "evidence": [
+            "From 2026-06-10 for 7 days",
+            "Line total $98.00",
+            "Subtotal $98.00"
+          ],
+          "n": 2,
+          "actions": [
+            {
+              "do": "open",
+              "route": "#/"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "link",
+                "name": "View Drift Hammock",
+                "nth": 0
+              }
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Days",
+                "nth": 0
+              },
+              "value": "7"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Quantity",
+                "nth": 0
+              },
+              "value": "2"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Add to cart",
+                "nth": 0
+              }
+            },
+            {
+              "do": "open",
+              "route": "#/cart"
+            }
+          ],
+          "afterCall": 3
+        },
+        {
+          "title": "Cart not emptied after booking placed",
+          "severity": "high",
+          "expected": "Cart emptied after placing booking LR-1005",
+          "actual": "Cart still holds the booked Drift Hammock after booking placed",
+          "evidence": [
+            "link \"Cart (1)\" (current)",
+            "Quantity 2 (6 in stock)"
+          ],
+          "n": 3,
+          "actions": [
+            {
+              "do": "open",
+              "route": "#/"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "link",
+                "name": "View Drift Hammock",
+                "nth": 0
+              }
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Days",
+                "nth": 0
+              },
+              "value": "7"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Quantity",
+                "nth": 0
+              },
+              "value": "2"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Add to cart",
+                "nth": 0
+              }
+            },
+            {
+              "do": "open",
+              "route": "#/cart"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "link",
+                "name": "Go to checkout",
+                "nth": 0
+              }
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "Name",
+                "nth": 0
+              },
+              "value": "Sam"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "Email",
+                "nth": 0
+              },
+              "value": "sam@example"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "Phone",
+                "nth": 0
+              },
+              "value": "123456789"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "checkbox",
+                "name": "I agree to the rental terms",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Place booking",
+                "nth": 0
+              }
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "Phone",
+                "nth": 0
+              },
+              "value": "1234567890"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Place booking",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "link",
+                "name": "See your bookings",
+                "nth": 0
+              }
+            },
+            {
+              "do": "open",
+              "route": "#/cart"
+            }
+          ],
+          "afterCall": 8
+        },
+        {
+          "title": "Email without a domain dot accepted at checkout",
+          "severity": "medium",
+          "expected": "Email like sam@example.com required; sam@example rejected",
+          "actual": "Booking placed using email sam@example, no error shown",
+          "evidence": [
+            "heading \"Booking LR-1006 placed\""
+          ],
+          "n": 4,
+          "actions": [
+            {
+              "do": "open",
+              "route": "#/"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "link",
+                "name": "View Drift Hammock",
+                "nth": 0
+              }
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Days",
+                "nth": 0
+              },
+              "value": "7"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Quantity",
+                "nth": 0
+              },
+              "value": "2"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Add to cart",
+                "nth": 0
+              }
+            },
+            {
+              "do": "open",
+              "route": "#/cart"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "link",
+                "name": "Go to checkout",
+                "nth": 0
+              }
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "Name",
+                "nth": 0
+              },
+              "value": "Sam"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "Email",
+                "nth": 0
+              },
+              "value": "sam@example"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "Phone",
+                "nth": 0
+              },
+              "value": "123456789"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "checkbox",
+                "name": "I agree to the rental terms",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Place booking",
+                "nth": 0
+              }
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "Phone",
+                "nth": 0
+              },
+              "value": "1234567890"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Place booking",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "link",
+                "name": "See your bookings",
+                "nth": 0
+              }
+            },
+            {
+              "do": "open",
+              "route": "#/cart"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "link",
+                "name": "Go to checkout",
+                "nth": 0
+              }
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "Name",
+                "nth": 0
+              },
+              "value": "Sam"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "Email",
+                "nth": 0
+              },
+              "value": "sam@example"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "Phone",
+                "nth": 0
+              },
+              "value": "1234567890"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "checkbox",
+                "name": "I agree to the rental terms",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Place booking",
+                "nth": 0
+              }
+            }
+          ],
+          "afterCall": 9
+        },
+        {
+          "title": "Tax excludes delivery fee",
+          "severity": "high",
+          "expected": "Tax 12% of (88.20+15)=103.20 → $12.38; total $115.58",
+          "actual": "Tax computed on 88.20 only: $10.58, total $113.78",
+          "evidence": [
+            "Promo discount -$9.80",
+            "Delivery $15.00",
+            "Tax (12%) $10.58",
+            "Total $113.78"
+          ],
+          "n": 5,
+          "actions": [
+            {
+              "do": "open",
+              "route": "#/"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "link",
+                "name": "View Drift Hammock",
+                "nth": 0
+              }
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Days",
+                "nth": 0
+              },
+              "value": "7"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Quantity",
+                "nth": 0
+              },
+              "value": "2"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Add to cart",
+                "nth": 0
+              }
+            },
+            {
+              "do": "open",
+              "route": "#/cart"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "link",
+                "name": "Go to checkout",
+                "nth": 0
+              }
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "Name",
+                "nth": 0
+              },
+              "value": "Sam"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "Email",
+                "nth": 0
+              },
+              "value": "sam@example"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "Phone",
+                "nth": 0
+              },
+              "value": "123456789"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "checkbox",
+                "name": "I agree to the rental terms",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Place booking",
+                "nth": 0
+              }
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "Phone",
+                "nth": 0
+              },
+              "value": "1234567890"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Place booking",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "link",
+                "name": "See your bookings",
+                "nth": 0
+              }
+            },
+            {
+              "do": "open",
+              "route": "#/cart"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "link",
+                "name": "Go to checkout",
+                "nth": 0
+              }
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "Name",
+                "nth": 0
+              },
+              "value": "Sam"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "Email",
+                "nth": 0
+              },
+              "value": "sam@example"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "Phone",
+                "nth": 0
+              },
+              "value": "1234567890"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "checkbox",
+                "name": "I agree to the rental terms",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Place booking",
+                "nth": 0
+              }
+            },
+            {
+              "do": "open",
+              "route": "#/cart"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "radio",
+                "name": "Delivery",
+                "nth": 0
+              }
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "",
+                "nth": 0
+              },
+              "value": "LAKE10"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Apply code",
+                "nth": 0
+              }
+            }
+          ],
+          "afterCall": 10
+        }
+      ],
+      "charter": "booking",
+      "title": "Checkout and booking",
+      "summary": "I filed 5 bugs, all in the cart and checkout flow. I used about 10 of the 40 steps.\n\n- **Cart count:** the Cart badge counts lines, not units. It shows 1 for one line with quantity 2.\n- **7-day discount:** a 7-day rental gets no 10% discount. The line total was $98.00 instead of $88.20.\n- **Cart not emptied:** the cart keeps its items after a booking is placed.\n- **Email check:** `sam@example` was accepted and the booking went through.\n- **Tax on delivery:** tax leaves out the delivery fee. With LAKE10 and delivery it showed $10.58 instead of $12.38.\n\nI didn't get to cancellation, search, sort or paging, FIRST20, profile prefill, saved items, or the delivery address requirement. I also didn't check that new bookings appear first under Bookings. I didn't check the free-delivery threshold either.",
+      "turns": 18,
+      "durationMs": 25408,
+      "tokens": {
+        "input": 7576,
+        "cached": 71867,
+        "output": 3341
+      }
+    },
+    {
+      "calls": 15,
+      "steps": 35,
+      "reports": [
+        {
+          "title": "Saved items are lost after page reload",
+          "severity": "high",
+          "expected": "Saved items are kept when the page is reloaded.",
+          "actual": "After saving Cedar Tent (Saved (1)) and reloading, Saved shows 0 and the list is empty.",
+          "evidence": [
+            "Saved (0)",
+            "Nothing saved yet."
+          ],
+          "n": 1,
+          "actions": [
+            {
+              "do": "open",
+              "route": "#/"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Save Cedar Tent",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Save Drift Hammock",
+                "nth": 0
+              }
+            },
+            {
+              "do": "reload"
+            },
+            {
+              "do": "open",
+              "route": "#/saved"
+            },
+            {
+              "do": "open",
+              "route": "#/"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Save Cedar Tent",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "link",
+                "name": "Saved (1)",
+                "nth": 0
+              }
+            },
+            {
+              "do": "reload"
+            }
+          ],
+          "afterCall": 4
+        },
+        {
+          "title": "Cart count shows lines, not units",
+          "severity": "medium",
+          "expected": "Cart number is the number of units (2).",
+          "actual": "One line with quantity 2 shows Cart (1).",
+          "evidence": [
+            "Cart (1)",
+            "Quantity 2 (6 in stock)"
+          ],
+          "n": 2,
+          "actions": [
+            {
+              "do": "open",
+              "route": "#/"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Save Cedar Tent",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Save Drift Hammock",
+                "nth": 0
+              }
+            },
+            {
+              "do": "reload"
+            },
+            {
+              "do": "open",
+              "route": "#/saved"
+            },
+            {
+              "do": "open",
+              "route": "#/"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Save Cedar Tent",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "link",
+                "name": "Saved (1)",
+                "nth": 0
+              }
+            },
+            {
+              "do": "reload"
+            },
+            {
+              "do": "open",
+              "route": "#/profile"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "Name",
+                "nth": 0
+              },
+              "value": "Sam Lee"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "Email",
+                "nth": 0
+              },
+              "value": "sam@example.com"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "Phone",
+                "nth": 0
+              },
+              "value": "5551234567"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "Address",
+                "nth": 0
+              },
+              "value": "1 Lake Rd"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Save profile",
+                "nth": 0
+              }
+            },
+            {
+              "do": "reload"
+            },
+            {
+              "do": "open",
+              "route": "#/"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "link",
+                "name": "View Drift Hammock",
+                "nth": 0
+              }
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "date",
+                "name": "Start date",
+                "nth": 0
+              },
+              "value": "2026-06-12"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Days",
+                "nth": 0
+              },
+              "value": "7"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Quantity",
+                "nth": 0
+              },
+              "value": "2"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Add to cart",
+                "nth": 0
+              }
+            },
+            {
+              "do": "open",
+              "route": "#/cart"
+            }
+          ],
+          "afterCall": 8
+        },
+        {
+          "title": "No 10% discount on 7-day rental",
+          "severity": "high",
+          "expected": "2 × 7 days × $7 = $98, less 10% = $88.20.",
+          "actual": "Line total is $98.00 with no discount.",
+          "evidence": [
+            "From 2026-06-12 for 7 days",
+            "Line total $98.00"
+          ],
+          "n": 3,
+          "actions": [
+            {
+              "do": "open",
+              "route": "#/"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Save Cedar Tent",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Save Drift Hammock",
+                "nth": 0
+              }
+            },
+            {
+              "do": "reload"
+            },
+            {
+              "do": "open",
+              "route": "#/saved"
+            },
+            {
+              "do": "open",
+              "route": "#/"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Save Cedar Tent",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "link",
+                "name": "Saved (1)",
+                "nth": 0
+              }
+            },
+            {
+              "do": "reload"
+            },
+            {
+              "do": "open",
+              "route": "#/profile"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "Name",
+                "nth": 0
+              },
+              "value": "Sam Lee"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "Email",
+                "nth": 0
+              },
+              "value": "sam@example.com"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "Phone",
+                "nth": 0
+              },
+              "value": "5551234567"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "Address",
+                "nth": 0
+              },
+              "value": "1 Lake Rd"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Save profile",
+                "nth": 0
+              }
+            },
+            {
+              "do": "reload"
+            },
+            {
+              "do": "open",
+              "route": "#/"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "link",
+                "name": "View Drift Hammock",
+                "nth": 0
+              }
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "date",
+                "name": "Start date",
+                "nth": 0
+              },
+              "value": "2026-06-12"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Days",
+                "nth": 0
+              },
+              "value": "7"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Quantity",
+                "nth": 0
+              },
+              "value": "2"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Add to cart",
+                "nth": 0
+              }
+            },
+            {
+              "do": "open",
+              "route": "#/cart"
+            }
+          ],
+          "afterCall": 8
+        },
+        {
+          "title": "Cart not emptied after booking placed",
+          "severity": "high",
+          "expected": "Cart is emptied after placing a booking.",
+          "actual": "After booking LR-1005, cart still contains Drift Hammock and Cart (1).",
+          "evidence": [
+            "Cart (1)",
+            "Quantity 2 (6 in stock)"
+          ],
+          "n": 4,
+          "actions": [
+            {
+              "do": "open",
+              "route": "#/"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Save Cedar Tent",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Save Drift Hammock",
+                "nth": 0
+              }
+            },
+            {
+              "do": "reload"
+            },
+            {
+              "do": "open",
+              "route": "#/saved"
+            },
+            {
+              "do": "open",
+              "route": "#/"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Save Cedar Tent",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "link",
+                "name": "Saved (1)",
+                "nth": 0
+              }
+            },
+            {
+              "do": "reload"
+            },
+            {
+              "do": "open",
+              "route": "#/profile"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "Name",
+                "nth": 0
+              },
+              "value": "Sam Lee"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "Email",
+                "nth": 0
+              },
+              "value": "sam@example.com"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "Phone",
+                "nth": 0
+              },
+              "value": "5551234567"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "Address",
+                "nth": 0
+              },
+              "value": "1 Lake Rd"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Save profile",
+                "nth": 0
+              }
+            },
+            {
+              "do": "reload"
+            },
+            {
+              "do": "open",
+              "route": "#/"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "link",
+                "name": "View Drift Hammock",
+                "nth": 0
+              }
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "date",
+                "name": "Start date",
+                "nth": 0
+              },
+              "value": "2026-06-12"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Days",
+                "nth": 0
+              },
+              "value": "7"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Quantity",
+                "nth": 0
+              },
+              "value": "2"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Add to cart",
+                "nth": 0
+              }
+            },
+            {
+              "do": "open",
+              "route": "#/cart"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "link",
+                "name": "Go to checkout",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "checkbox",
+                "name": "I agree to the rental terms",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Place booking",
+                "nth": 0
+              }
+            },
+            {
+              "do": "reload"
+            },
+            {
+              "do": "open",
+              "route": "#/bookings"
+            },
+            {
+              "do": "open",
+              "route": "#/cart"
+            }
+          ],
+          "afterCall": 12
+        },
+        {
+          "title": "Cancelling 1 day before start offers full refund",
+          "severity": "high",
+          "expected": "Booking starting tomorrow (2026-06-11): half refund, $50.40.",
+          "actual": "Confirmation says full $100.80 back.",
+          "evidence": [
+            "Cancel LR-1003? You will get $100.80 back."
+          ],
+          "n": 5,
+          "actions": [
+            {
+              "do": "open",
+              "route": "#/"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Save Cedar Tent",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Save Drift Hammock",
+                "nth": 0
+              }
+            },
+            {
+              "do": "reload"
+            },
+            {
+              "do": "open",
+              "route": "#/saved"
+            },
+            {
+              "do": "open",
+              "route": "#/"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Save Cedar Tent",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "link",
+                "name": "Saved (1)",
+                "nth": 0
+              }
+            },
+            {
+              "do": "reload"
+            },
+            {
+              "do": "open",
+              "route": "#/profile"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "Name",
+                "nth": 0
+              },
+              "value": "Sam Lee"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "Email",
+                "nth": 0
+              },
+              "value": "sam@example.com"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "Phone",
+                "nth": 0
+              },
+              "value": "5551234567"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "Address",
+                "nth": 0
+              },
+              "value": "1 Lake Rd"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Save profile",
+                "nth": 0
+              }
+            },
+            {
+              "do": "reload"
+            },
+            {
+              "do": "open",
+              "route": "#/"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "link",
+                "name": "View Drift Hammock",
+                "nth": 0
+              }
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "date",
+                "name": "Start date",
+                "nth": 0
+              },
+              "value": "2026-06-12"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Days",
+                "nth": 0
+              },
+              "value": "7"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Quantity",
+                "nth": 0
+              },
+              "value": "2"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Add to cart",
+                "nth": 0
+              }
+            },
+            {
+              "do": "open",
+              "route": "#/cart"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "link",
+                "name": "Go to checkout",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "checkbox",
+                "name": "I agree to the rental terms",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Place booking",
+                "nth": 0
+              }
+            },
+            {
+              "do": "reload"
+            },
+            {
+              "do": "open",
+              "route": "#/bookings"
+            },
+            {
+              "do": "open",
+              "route": "#/cart"
+            },
+            {
+              "do": "open",
+              "route": "#/bookings"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Cancel LR-1003",
+                "nth": 0
+              }
+            }
+          ],
+          "afterCall": 13
+        },
+        {
+          "title": "\"Keep\" button cancels the booking",
+          "severity": "high",
+          "expected": "Keep leaves the booking unchanged; nothing is cancelled without yes.",
+          "actual": "Clicked \"Keep LR-1003\"; booking LR-1003 shows as cancelled and refunded.",
+          "evidence": [
+            "Cancelled. $100.80 refunded."
+          ],
+          "n": 6,
+          "actions": [
+            {
+              "do": "open",
+              "route": "#/"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Save Cedar Tent",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Save Drift Hammock",
+                "nth": 0
+              }
+            },
+            {
+              "do": "reload"
+            },
+            {
+              "do": "open",
+              "route": "#/saved"
+            },
+            {
+              "do": "open",
+              "route": "#/"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Save Cedar Tent",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "link",
+                "name": "Saved (1)",
+                "nth": 0
+              }
+            },
+            {
+              "do": "reload"
+            },
+            {
+              "do": "open",
+              "route": "#/profile"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "Name",
+                "nth": 0
+              },
+              "value": "Sam Lee"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "Email",
+                "nth": 0
+              },
+              "value": "sam@example.com"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "Phone",
+                "nth": 0
+              },
+              "value": "5551234567"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "textbox",
+                "name": "Address",
+                "nth": 0
+              },
+              "value": "1 Lake Rd"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Save profile",
+                "nth": 0
+              }
+            },
+            {
+              "do": "reload"
+            },
+            {
+              "do": "open",
+              "route": "#/"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "link",
+                "name": "View Drift Hammock",
+                "nth": 0
+              }
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "date",
+                "name": "Start date",
+                "nth": 0
+              },
+              "value": "2026-06-12"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Days",
+                "nth": 0
+              },
+              "value": "7"
+            },
+            {
+              "do": "fill",
+              "target": {
+                "role": "spinbutton",
+                "name": "Quantity",
+                "nth": 0
+              },
+              "value": "2"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Add to cart",
+                "nth": 0
+              }
+            },
+            {
+              "do": "open",
+              "route": "#/cart"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "link",
+                "name": "Go to checkout",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "checkbox",
+                "name": "I agree to the rental terms",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Place booking",
+                "nth": 0
+              }
+            },
+            {
+              "do": "reload"
+            },
+            {
+              "do": "open",
+              "route": "#/bookings"
+            },
+            {
+              "do": "open",
+              "route": "#/cart"
+            },
+            {
+              "do": "open",
+              "route": "#/bookings"
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Cancel LR-1003",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Keep LR-1003",
+                "nth": 0
+              }
+            },
+            {
+              "do": "click",
+              "target": {
+                "role": "button",
+                "name": "Cancel LR-1004",
+                "nth": 0
+              }
+            }
+          ],
+          "afterCall": 14
+        }
+      ],
+      "charter": "account",
+      "title": "Cancelling and your things",
+      "summary": "I filed 6 bugs and ran out of time before covering everything.\n\n- **Saved items:** they're lost on reload.\n- **Cart count:** it shows lines instead of units.\n- **Pricing:** a 7-day rental gets no 10% discount.\n- **Booking:** the cart isn't emptied after a booking is placed.\n- **Cancelling:** a booking that starts tomorrow offers a full refund instead of half. \"Keep\" cancels the booking.\n\nThe profile saved and was kept after reload.\n\nI didn't get to:\n- promo codes\n- delivery\n- search, category and sort\n- checkout validation\n- the cancel rules for a booking 2 or more days out (full refund), or cancelling twice\n- field labels",
+      "turns": 22,
+      "durationMs": 26762,
+      "tokens": {
+        "input": 8795,
+        "cached": 85491,
+        "output": 3296
+      }
+    }
+  ]
+}

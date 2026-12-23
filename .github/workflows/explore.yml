@@ -1,0 +1,88 @@
+name: Explore (live)
+
+# Runs the explorer with Claude Code on the owner's plan (CLAUDE_CODE_OAUTH_TOKEN), never an API key
+# (REQ-EXP-003). The explorer gets a browser on the demo app and nothing else.
+#
+# - Label a pull request "token-check": one tiny call that only shows the token works.
+# - Label it "explore-live": one round on both builds, judged and committed to the PR branch.
+# - Run it by hand on main: the same round, kept as a build artifact.
+
+on:
+  pull_request:
+    types: [labeled]
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Claude model
+        default: claude-sonnet-5-6
+
+concurrency:
+  group: explore-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  explore:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.pull_request.head.repo.full_name == github.repository &&
+       (github.event.label.name == 'token-check' || github.event.label.name == 'explore-live'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: write
+    env:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      MODEL: ${{ inputs.model || 'claude-sonnet-5-6' }}
+    steps:
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code@2.1.357
+      - name: Check the token
+        run: |
+          if [ -z "$CLAUDE_CODE_OAUTH_TOKEN" ]; then
+            echo "::error::Add the CLAUDE_CODE_OAUTH_TOKEN repository secret (claude setup-token) first."
+            exit 1
+          fi
+          claude -p "Reply with the word ready." --model haiku --tools "" --no-session-persistence || {
+            echo "::error::Claude Code did not accept CLAUDE_CODE_OAUTH_TOKEN. The line above says why."
+            exit 1
+          }
+      - uses: actions/checkout@v4
+        if: github.event.label.name != 'token-check'
+        with:
+          ref: ${{ github.head_ref || github.ref }}
+      - uses: actions/setup-node@v4
+        if: github.event.label.name != 'token-check'
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install
+        if: github.event.label.name != 'token-check'
+        run: npm ci && npx playwright install --with-deps chromium-headless-shell
+      - name: Explore
+        id: explore
+        if: github.event.label.name != 'token-check'
+        run: npm run explore -- --model "$MODEL"
+      # A session that broke off is recorded too, so the round is judged and kept either way.
+      - name: Judge the reports by replay
+        if: always() && steps.explore.outcome != 'skipped'
+        run: |
+          npm run score
+          cat reports/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.explore.outcome != 'skipped'
+        with:
+          name: runs
+          path: runs
+      - name: Commit the round to the PR branch
+        if: always() && steps.explore.outcome != 'skipped' && github.event_name == 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add runs
+          if git diff --cached --quiet; then echo "Nothing was recorded."; exit 0; fi
+          git commit -m "chore: record a live exploration round" -m "Recorded by the Explore (live) workflow (run ${{ github.run_id }})."
+          git pull --rebase origin "${{ github.head_ref }}"
+          git push origin "HEAD:${{ github.head_ref }}"

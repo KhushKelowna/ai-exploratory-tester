@@ -45,3 +45,41 @@ How the demo app, the answer key, the explorer and the scorer must behave. Test 
   reproduced.
 - **REQ-SCORE-005** **Undecided**: replays can't pin it on one bug. It counts as neither a catch nor a
   false alarm and is listed for a person to rule on.
+- **REQ-SCORE-006** The scorer never guesses. When fixing any of several bugs makes the evidence go
+  away, the report is undecided, even if its title makes the bug obvious to a reader.
+
+## Explorer (REQ-EXP)
+
+- **REQ-EXP-001** A round has four charters (finding gear, the cart, booking, your things), each a
+  separate session on each build. The brief is word for word the same for both builds. It gives the
+  shop's rules and says the app may have many bugs or none.
+- **REQ-EXP-002** The explorer has two tools: `use_app` does up to 10 steps and returns the page as
+  text, and `report_bug` files a report. A session has 40 uses of the app.
+- **REQ-EXP-003** Claude runs through the Claude Code CLI on `CLAUDE_CODE_OAUTH_TOKEN`. The run
+  refuses to start if `ANTHROPIC_API_KEY` is set.
+- **REQ-EXP-004** A report is filed only if its evidence is on the current page. It gets a screenshot.
+- **REQ-EXP-005** Every session is recorded under `runs/`, including one that broke off. A round is
+  never edited or thrown away because its result is poor.
+- **REQ-EXP-006** A report has at most 15 recorded steps. A longer one is sent back with a request to
+  start over and repeat only what is needed.
+- **REQ-EXP-007** The brief and tools have a version, recorded with each round. A change to them is
+  about how to test in general. It never draws on the answer key.
+
+## Blindness (REQ-BLIND)
+
+- **REQ-BLIND-001** The explorer runs in an empty folder with no built-in tools: no files, no
+  commands, no web. Its only tools are the browser server's, and the run fails if it had any other.
+- **REQ-BLIND-002** The browser opens only the app's own pages. Page source and other sites are
+  out of reach.
+- **REQ-BLIND-003** Everything the explorer was sent is searched for bug names and titles from the
+  answer key. One hit fails the round.
+- **REQ-BLIND-004** Nothing the browser server imports reads the answer key.
+
+## Result (REQ-RESULT)
+
+- **REQ-RESULT-001** A round reports planted bugs caught and missed, by difficulty, and false alarms
+  on the app with bugs and on the bug-free copy.
+- **REQ-RESULT-002** A second report of the same bug is a repeat: neither a catch nor a false alarm.
+- **REQ-RESULT-003** Verdicts are committed with the round, and CI replays every report to check them.
+- **REQ-RESULT-004** A person can rule on a report in `rulings.yaml` with a reason. The result shows
+  which reports were ruled on. A real defect nobody planted is counted on its own.

@@ -12,5 +12,7 @@ export interface Claim {
 
 export async function judgeReport(shared: { browser: Browser; html: string }, build: string, claim: Claim): Promise<Verdict> {
   const [reported, clean] = await Promise.all([replay(shared, build, claim.actions), replay(shared, "clean", claim.actions)]);
-  return judge(claim.evidence, { reported, clean, without: (bug) => replay(shared, `planted-without:${bug}`, claim.actions) }, BUG_IDS);
+  // Fixing a bug whose switch was never looked at would replay exactly the same, so it is skipped.
+  const relevant = BUG_IDS.filter((bug) => reported.asked.has(bug));
+  return judge(claim.evidence, { reported, clean, without: (bug) => replay(shared, `planted-without:${bug}`, claim.actions) }, relevant);
 }

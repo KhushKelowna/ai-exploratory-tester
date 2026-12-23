@@ -28,4 +28,9 @@ describe("judge", () => {
   it("REQ-SCORE-005: leaves it undecided when the fixed build never reached the page", async () => {
     expect(await run(page("bad"), page("good"), { "past-date": page("other", 2) })).toMatchObject({ kind: "undecided", why: "paths-split", bugs: ["past-date"] });
   });
+
+  it("REQ-SCORE-006: never guesses between a bug that changes an amount and one that opens the page", async () => {
+    // Both are needed for "Cart (1)" on a booking made with a bad email, whichever one the report is about.
+    expect(await run(page("bad"), page("good"), { "saved-lost": page("Cart (0)"), "past-date": page("Checkout") })).toMatchObject({ kind: "undecided", why: "several-bugs" });
+  });
 });
