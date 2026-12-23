@@ -1,0 +1,250 @@
+# The planted bugs. The explorer never sees this file: it runs with browser tools only, in an empty
+# folder, and nothing under scripts/explore or src/explorer reads it (REQ-BLIND).
+#
+# `proof` is a scripted way to show the bug. CI replays every proof and checks that the scorer pins it
+# on exactly this bug (REQ-KEY-003). Steps: open, reload, click [role, name], fill/choose [role, name, value].
+# difficulty: easy = seen by using the page once; medium = needs a deliberate second step; hard = needs
+# a boundary or a sum worked out by hand.
+
+- id: search-case
+  title: Search only finds words typed with the right capitals
+  area: Finding gear
+  difficulty: easy
+  rule: Capital letters don't matter in a search.
+  proof:
+    steps: [{ fill: [searchbox, Search, KAYAK] }]
+    evidence: ["0 items found"]
+
+- id: count-ignores-filter
+  title: The number of items found stays at 14 when a category is chosen
+  area: Finding gear
+  difficulty: easy
+  rule: The number above the list is how many items match.
+  proof:
+    steps: [{ choose: [combobox, Category, Kayaks] }]
+    evidence: ["14 items found"]
+
+- id: price-sort-text
+  title: Sorting by price puts $110 before $12
+  area: Finding gear
+  difficulty: medium
+  rule: Search, category and sort work together.
+  proof:
+    steps: [{ choose: [combobox, Sort by, "Price: low to high"] }]
+    evidence: ["$110.00 a day", "$12.00 a day"]
+
+- id: filter-keeps-page
+  title: Choosing a category from page 2 shows an empty list
+  area: Finding gear
+  difficulty: medium
+  rule: A new search, category or sort starts again at page 1.
+  proof:
+    steps: [{ click: [button, Next page] }, { choose: [combobox, Category, Kayaks] }]
+    evidence: ["Page 2 of 1"]
+
+- id: item-page-crash
+  title: The Glide Race Board page is blank
+  area: Finding gear
+  difficulty: medium
+  rule: Every item has its own page with its description, price and stock.
+  proof:
+    steps: [{ click: [link, View Glide Race Board] }]
+    evidence: ["(nothing below the menu)"]
+
+- id: past-date
+  title: A rental can start in the past
+  area: Renting
+  difficulty: medium
+  rule: A rental starts today or later.
+  proof:
+    steps:
+      - click: [link, View Cedar Tent]
+      - fill: [date, Start date, "2026-06-01"]
+      - click: [button, Add to cart]
+    evidence: ["Added 1 × Cedar Tent, 2026-06-01 for 1 day."]
+
+- id: weekly-boundary
+  title: The weekly discount is missing at exactly 7 days
+  area: Renting
+  difficulty: hard
+  rule: Rentals of 7 days or more get 10% off that item.
+  proof:
+    steps: [{ click: [link, View Cedar Tent] }, { fill: [spinbutton, Days, "7"] }]
+    evidence: ["Price before tax $224.00"]
+
+- id: badge-counts-lines
+  title: The number beside Cart counts lines, not units
+  area: Cart and price
+  difficulty: easy
+  rule: The number beside Cart is how many units are in it.
+  proof:
+    steps:
+      - click: [link, View Cedar Tent]
+      - fill: [spinbutton, Quantity, "3"]
+      - click: [button, Add to cart]
+    evidence: ["Cart (1)"]
+
+- id: cart-over-stock
+  title: The cart lets the quantity go past what is in stock
+  area: Cart and price
+  difficulty: medium
+  rule: You can rent up to the number in stock on each cart line.
+  proof:
+    steps:
+      - open: "#/item/osprey-touring"
+      - fill: [spinbutton, Quantity, "2"]
+      - click: [button, Add to cart]
+      - open: "#/cart"
+      - click: [button, One more Osprey Touring]
+    evidence: ["Quantity 3 (2 in stock)"]
+
+- id: remove-wrong-line
+  title: Remove takes out the last line in the cart, not the chosen one
+  area: Cart and price
+  difficulty: easy
+  rule: Remove takes out the item it names.
+  proof:
+    steps:
+      - open: "#/item/cedar-tent"
+      - click: [button, Add to cart]
+      - open: "#/item/ember-stove"
+      - click: [button, Add to cart]
+      - open: "#/cart"
+      - click: [button, Remove Cedar Tent]
+    evidence: ['heading "Cedar Tent"']
+
+- id: promo-stacks
+  title: The same promo code can be used again and again
+  area: Cart and price
+  difficulty: medium
+  rule: One promo code at a time, used once.
+  proof:
+    steps:
+      - open: "#/item/cedar-tent"
+      - click: [button, Add to cart]
+      - open: "#/cart"
+      # The field has no label (promo-unlabelled), so it is filled by its empty name.
+      - fill: [textbox, "", LAKE10]
+      - click: [button, Apply code]
+      - fill: [textbox, "", LAKE10]
+      - click: [button, Apply code]
+    evidence: ["Promo discount -$6.40"]
+
+- id: promo-unlabelled
+  title: The promo code field has no label for screen readers
+  area: Your things
+  difficulty: hard
+  rule: Every field has a label that a screen reader can read.
+  proof:
+    steps:
+      - open: "#/item/cedar-tent"
+      - click: [button, Add to cart]
+      - open: "#/cart"
+    evidence: ['textbox ""']
+
+- id: free-delivery-before-discount
+  title: Free delivery is decided before the promo discount is taken off
+  area: Cart and price
+  difficulty: hard
+  rule: Delivery is free when the subtotal after the promo discount is $150 or more.
+  proof:
+    steps:
+      - open: "#/item/cedar-tent"
+      - fill: [spinbutton, Quantity, "5"]
+      - click: [button, Add to cart]
+      - open: "#/cart"
+      - fill: [textbox, "", FIRST20]
+      - click: [button, Apply code]
+      - click: [radio, Delivery]
+    evidence: ["Delivery Free"]
+
+- id: delivery-untaxed
+  title: Tax leaves out the delivery charge
+  area: Cart and price
+  difficulty: hard
+  rule: Tax is 12% of everything you pay, delivery included.
+  proof:
+    steps:
+      - open: "#/item/cedar-tent"
+      - click: [button, Add to cart]
+      - open: "#/cart"
+      - click: [radio, Delivery]
+    evidence: ["Tax (12%) $3.84"]
+
+- id: email-no-domain
+  title: An email address with no domain ending is accepted
+  area: Booking
+  difficulty: medium
+  rule: We need an email address such as sam@example.com.
+  proof:
+    steps:
+      - open: "#/profile"
+      - fill: [textbox, Email, sam@example]
+      - click: [button, Save profile]
+    evidence: ["Profile saved."]
+
+- id: address-optional
+  title: A delivery can be booked with no address
+  area: Booking
+  difficulty: medium
+  rule: Delivery also needs an address.
+  proof:
+    steps:
+      - open: "#/item/cedar-tent"
+      - click: [button, Add to cart]
+      - open: "#/cart"
+      - click: [radio, Delivery]
+      - open: "#/checkout"
+      - fill: [textbox, Name, Sam Lee]
+      - fill: [textbox, Email, sam@example.com]
+      - fill: [textbox, Phone, 250 555 0100]
+      - click: [checkbox, I agree to the rental terms]
+      - click: [button, Place booking]
+    evidence: ["Booking LR-1005 placed"]
+
+- id: cart-not-cleared
+  title: The cart is still full after booking
+  area: Booking
+  difficulty: easy
+  rule: When a booking is placed, the cart is emptied.
+  proof:
+    steps:
+      - open: "#/item/cedar-tent"
+      - click: [button, Add to cart]
+      - open: "#/checkout"
+      - fill: [textbox, Name, Sam Lee]
+      - fill: [textbox, Email, sam@example.com]
+      - fill: [textbox, Phone, 250 555 0100]
+      - click: [checkbox, I agree to the rental terms]
+      - click: [button, Place booking]
+    evidence: ["Cart (1)", "Booking LR-1005 placed"]
+
+- id: late-refund-full
+  title: Cancelling 1 day before gives a full refund instead of half
+  area: Cancelling
+  difficulty: medium
+  rule: Cancel 1 day before the start for half.
+  proof:
+    steps: [{ open: "#/bookings" }, { click: [button, Cancel LR-1003] }]
+    evidence: ["You will get $100.80 back."]
+
+- id: keep-cancels
+  title: Keep cancels the booking anyway
+  area: Cancelling
+  difficulty: medium
+  rule: Nothing changes unless you say yes.
+  proof:
+    steps:
+      - open: "#/bookings"
+      - click: [button, Cancel LR-1004]
+      - click: [button, Keep LR-1004]
+    evidence: ["Cancelled. $156.80 refunded."]
+
+- id: saved-lost
+  title: Saved items are gone after a reload
+  area: Your things
+  difficulty: medium
+  rule: Your saved items are kept when you reload the page.
+  proof:
+    steps: [{ click: [button, Save Cedar Tent] }, { reload: true }]
+    evidence: ["Saved (0)"]
