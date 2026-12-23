@@ -9,8 +9,8 @@ import { describeAction, modelName, resultsPage, type Round } from "./site.ts";
 const key = parseAnswerKey(parse(readFileSync(new URL("../../answer-key/bugs.yaml", import.meta.url), "utf8")));
 const report = (n: number, title: string) => ({ n, title, severity: "low" as const, expected: "As the rules say.", actual: "Not that.", evidence: ["Cart (1)"], actions: [], afterCall: 1 });
 const run = (build: Run["build"], reports: ReturnType<typeof report>[]): Run => ({
-  round: "r1", build, model: "claude-sonnet-5-6", startedAt: "2026-12-23T00:00:00Z", appCommit: "abc",
-  sessions: [{ charter: "cart", title: "Cart", summary: "Tested it.", calls: 1, steps: 2, turns: 3, durationMs: 1000, tokens: { input: 1, cached: 1, output: 1 }, reports }],
+  round: "r1", build, model: "claude-sonnet-5-6", startedAt: "2026-12-23T00:00:00Z", appCommit: "abc", brief: 2,
+  sessions: [{ charter: "cart", title: "Cart", summary: "**Tested** it.\n- One <i>thing</i>", calls: 1, steps: 2, turns: 3, durationMs: 1000, tokens: { input: 1, cached: 1, output: 1 }, reports }],
 });
 const judged: Judged[] = [
   { id: "planted/cart/1", verdict: { kind: "caught", bug: "badge-counts-lines" } },
@@ -40,6 +40,7 @@ describe("results page", () => {
     const html = resultsPage([round], key, "");
     expect(html).toContain("Badge is &lt;b&gt;wrong&lt;/b&gt;");
     expect(html).not.toContain("<b>wrong</b>");
+    expect(html).toContain("<p>Tested it.</p><p>• One &lt;i&gt;thing&lt;/i&gt;</p>");
   });
 
   it("REQ-SITE-003: lists every round once there is more than one", () => {

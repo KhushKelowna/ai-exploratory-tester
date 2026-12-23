@@ -92,21 +92,23 @@ function group(title: string, intro: string, items: readonly string[]): string {
   return items.length === 0 ? "" : `<section class="group"><h2>${title}</h2><p class="intro">${intro}</p>${items.join("")}</section>`;
 }
 
-const minutes = (ms: number) => Math.max(1, Math.round(ms / 60_000));
+/** The model's summary as plain paragraphs: its Markdown marks are dropped, its words kept. */
+const summaryHtml = (summary: string) =>
+  summary.split(/\n+/).map((line) => line.replace(/\*\*|`|^#+\s*/g, "").replace(/^\s*[-*]\s+/, "• ").trim()).filter(Boolean).map((line) => `<p>${esc(line)}</p>`).join("");
 
 function sessionsHtml(round: Round): string {
   const rows = round.runs.flatMap((run) =>
-    run.sessions.map((s) => `<tr><td>${esc(s.title)}</td><td>${run.build === "clean" ? "Bug-free copy" : "App with bugs"}</td><td class="n">${s.calls}</td><td class="n">${s.steps}</td><td class="n">${s.reports.length}</td><td class="n">${minutes(s.durationMs)}</td><td>${esc(s.summary || "No summary.")}${s.error ? ` <b>This session broke off early.</b>` : ""}</td></tr>`),
+    run.sessions.map((s) => `<tr><td>${esc(s.title)}${s.error ? "<br><b>Broke off early</b>" : ""}</td><td>${run.build === "clean" ? "Bug-free copy" : "App with bugs"}</td><td class="n">${s.steps}</td><td class="n">${s.reports.length}</td><td class="n">${Math.round(s.durationMs / 1000)}</td><td><details><summary>Read it</summary>${summaryHtml(s.summary || "None.")}</details></td></tr>`),
   );
   return `<section class="group"><h2>What each session did</h2>
-<p class="intro">Claude worked through four missions on each build. It was never told which build it was on, or that bugs had been planted. The summaries are its own words.</p>
-<div class="scroll"><table><thead><tr><th>Mission</th><th>Build</th><th class="n">Uses of the app</th><th class="n">Steps</th><th class="n">Reports</th><th class="n">Minutes</th><th>Claude's summary</th></tr></thead><tbody>${rows.join("")}</tbody></table></div></section>`;
+<p class="intro">Claude worked through four missions on each build, with the same brief both times. Its summaries are in its own words.</p>
+<div class="scroll"><table><thead><tr><th>Mission</th><th>Build</th><th class="n">Steps</th><th class="n">Reports</th><th class="n">Seconds</th><th>Claude's summary</th></tr></thead><tbody>${rows.join("")}</tbody></table></div></section>`;
 }
 
 function roundsHtml(rounds: readonly Round[]): string {
   if (rounds.length < 2) return "";
-  const rows = rounds.map((r) => `<tr><td>${esc(r.name)}</td><td>${esc(modelName(r.runs[0]?.model ?? ""))}</td><td class="n">${r.score.caught.length} of ${r.score.planted}</td><td class="n">${r.score.falseAlarms}</td><td class="n">${r.score.cleanFalseAlarms}</td><td class="n">${r.score.undecided}</td></tr>`);
-  return `<section class="group"><h2>Every round</h2><p class="intro">All recorded rounds, good and bad. The page above shows the latest.</p><div class="scroll"><table><thead><tr><th>Round</th><th>Model</th><th class="n">Caught</th><th class="n">False alarms</th><th class="n">On the bug-free copy</th><th class="n">Undecided</th></tr></thead><tbody>${rows.join("")}</tbody></table></div></section>`;
+  const rows = rounds.map((r) => `<tr><td>${esc(r.name)}</td><td>${esc(modelName(r.runs[0]?.model ?? ""))}</td><td class="n">${r.runs[0]?.brief ?? 1}</td><td class="n">${r.score.caught.length} of ${r.score.planted}</td><td class="n">${r.score.falseAlarms}</td><td class="n">${r.score.cleanFalseAlarms}</td><td class="n">${r.score.undecided}</td></tr>`);
+  return `<section class="group"><h2>Every round</h2><p class="intro">All recorded rounds, good and bad. The page above shows the latest. Brief is the version of the instructions and tools Claude was given.</p><div class="scroll"><table><thead><tr><th>Round</th><th>Model</th><th class="n">Brief</th><th class="n">Caught</th><th class="n">False alarms</th><th class="n">On the bug-free copy</th><th class="n">Undecided</th></tr></thead><tbody>${rows.join("")}</tbody></table></div></section>`;
 }
 
 const UNDECIDED = {
@@ -162,7 +164,8 @@ export function resultsPage(rounds: readonly Round[], key: readonly PlantedBug[]
 <p>No model marks this work. The steps of each report are recorded by the browser, then replayed on other builds of the same app:</p>
 <ul><li>If fixing exactly one planted bug makes the evidence disappear, that bug was <b>caught</b>.</li>
 <li>If the bug-free copy shows the same thing, the report was a <b>false alarm</b>.</li>
-<li>If replay can't settle it, the report is <b>undecided</b> and counts as neither.</li></ul></section>
+<li>If fixing several bugs changes the evidence, the one that takes it away completely gets the credit. A fix that only changes an amount doesn't count.</li>
+<li>If replay still can't settle it, the report is <b>undecided</b> and counts as neither.</li></ul></section>
 ${group("What Claude caught", "Its first report of each planted bug, in its own words.", pick("caught").map((f) => reportHtml(round, f, planted(f))))}
 ${missed.length > 0 ? `<section class="group"><h2>What Claude missed</h2><ul class="plain">${missed.join("")}</ul></section>` : ""}
 ${group("False alarms", "Reports of behaviour that is correct, or that couldn't be reproduced.", [...pick("false-alarm", "planted"), ...pick("false-alarm", "clean")].map((f) => reportHtml(round, f, `<p class="planted">${f.scored.id.startsWith("clean/") ? "Filed on the bug-free copy." : "Filed on the app with bugs."}</p>`)))}
