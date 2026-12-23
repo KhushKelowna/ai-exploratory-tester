@@ -14,7 +14,8 @@
     "app": "tsx scripts/build-app.ts",
     "validate": "tsx scripts/validate.ts",
     "explore": "tsx scripts/explore.ts",
-    "score": "tsx scripts/score.ts"
+    "score": "tsx scripts/score.ts",
+    "site": "tsx scripts/build-site.ts"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
