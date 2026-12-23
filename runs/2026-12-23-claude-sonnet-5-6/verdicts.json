@@ -1,0 +1,401 @@
+[
+  {
+    "id": "planted/finding/1",
+    "verdict": {
+      "kind": "caught",
+      "bug": "filter-keeps-page"
+    }
+  },
+  {
+    "id": "planted/finding/2",
+    "verdict": {
+      "kind": "caught",
+      "bug": "price-sort-text"
+    }
+  },
+  {
+    "id": "planted/finding/3",
+    "verdict": {
+      "kind": "caught",
+      "bug": "search-case"
+    }
+  },
+  {
+    "id": "planted/finding/4",
+    "verdict": {
+      "kind": "caught",
+      "bug": "filter-keeps-page"
+    }
+  },
+  {
+    "id": "planted/finding/5",
+    "verdict": {
+      "kind": "caught",
+      "bug": "count-ignores-filter"
+    }
+  },
+  {
+    "id": "planted/finding/6",
+    "verdict": {
+      "kind": "caught",
+      "bug": "search-case"
+    }
+  },
+  {
+    "id": "planted/finding/7",
+    "verdict": {
+      "kind": "caught",
+      "bug": "item-page-crash"
+    }
+  },
+  {
+    "id": "planted/finding/8",
+    "verdict": {
+      "kind": "caught",
+      "bug": "weekly-boundary"
+    }
+  },
+  {
+    "id": "planted/finding/9",
+    "verdict": {
+      "kind": "caught",
+      "bug": "badge-counts-lines"
+    }
+  },
+  {
+    "id": "planted/finding/10",
+    "verdict": {
+      "kind": "caught",
+      "bug": "promo-unlabelled"
+    }
+  },
+  {
+    "id": "planted/finding/11",
+    "verdict": {
+      "kind": "caught",
+      "bug": "saved-lost"
+    }
+  },
+  {
+    "id": "planted/cart/1",
+    "verdict": {
+      "kind": "caught",
+      "bug": "weekly-boundary"
+    }
+  },
+  {
+    "id": "planted/cart/2",
+    "verdict": {
+      "kind": "caught",
+      "bug": "badge-counts-lines"
+    }
+  },
+  {
+    "id": "planted/cart/3",
+    "verdict": {
+      "kind": "caught",
+      "bug": "promo-unlabelled"
+    }
+  },
+  {
+    "id": "planted/cart/4",
+    "verdict": {
+      "kind": "caught",
+      "bug": "free-delivery-before-discount"
+    }
+  },
+  {
+    "id": "planted/cart/5",
+    "verdict": {
+      "kind": "caught",
+      "bug": "cart-over-stock"
+    }
+  },
+  {
+    "id": "planted/cart/6",
+    "verdict": {
+      "kind": "caught",
+      "bug": "past-date"
+    }
+  },
+  {
+    "id": "planted/cart/7",
+    "verdict": {
+      "kind": "caught",
+      "bug": "email-no-domain"
+    }
+  },
+  {
+    "id": "planted/cart/8",
+    "verdict": {
+      "kind": "false-alarm",
+      "why": "same-in-clean-app"
+    }
+  },
+  {
+    "id": "planted/cart/9",
+    "verdict": {
+      "kind": "caught",
+      "bug": "delivery-untaxed"
+    }
+  },
+  {
+    "id": "planted/cart/10",
+    "verdict": {
+      "kind": "caught",
+      "bug": "address-optional"
+    }
+  },
+  {
+    "id": "planted/cart/11",
+    "verdict": {
+      "kind": "caught",
+      "bug": "late-refund-full"
+    }
+  },
+  {
+    "id": "planted/cart/12",
+    "verdict": {
+      "kind": "caught",
+      "bug": "keep-cancels"
+    }
+  },
+  {
+    "id": "planted/cart/13",
+    "verdict": {
+      "kind": "caught",
+      "bug": "promo-stacks"
+    }
+  },
+  {
+    "id": "planted/cart/14",
+    "verdict": {
+      "kind": "caught",
+      "bug": "filter-keeps-page"
+    }
+  },
+  {
+    "id": "planted/cart/15",
+    "verdict": {
+      "kind": "caught",
+      "bug": "search-case"
+    }
+  },
+  {
+    "id": "planted/cart/16",
+    "verdict": {
+      "kind": "caught",
+      "bug": "saved-lost"
+    }
+  },
+  {
+    "id": "planted/booking/1",
+    "verdict": {
+      "kind": "caught",
+      "bug": "promo-unlabelled"
+    }
+  },
+  {
+    "id": "planted/booking/2",
+    "verdict": {
+      "kind": "caught",
+      "bug": "free-delivery-before-discount"
+    }
+  },
+  {
+    "id": "planted/booking/3",
+    "verdict": {
+      "kind": "caught",
+      "bug": "cart-not-cleared"
+    }
+  },
+  {
+    "id": "planted/booking/4",
+    "verdict": {
+      "kind": "caught",
+      "bug": "address-optional"
+    }
+  },
+  {
+    "id": "planted/booking/5",
+    "verdict": {
+      "kind": "caught",
+      "bug": "delivery-untaxed"
+    }
+  },
+  {
+    "id": "planted/booking/6",
+    "verdict": {
+      "kind": "caught",
+      "bug": "email-no-domain"
+    }
+  },
+  {
+    "id": "planted/booking/7",
+    "verdict": {
+      "kind": "caught",
+      "bug": "weekly-boundary"
+    }
+  },
+  {
+    "id": "planted/booking/8",
+    "verdict": {
+      "kind": "caught",
+      "bug": "badge-counts-lines"
+    }
+  },
+  {
+    "id": "planted/booking/9",
+    "verdict": {
+      "kind": "caught",
+      "bug": "past-date"
+    }
+  },
+  {
+    "id": "planted/booking/10",
+    "verdict": {
+      "kind": "caught",
+      "bug": "late-refund-full"
+    }
+  },
+  {
+    "id": "planted/booking/11",
+    "verdict": {
+      "kind": "caught",
+      "bug": "keep-cancels"
+    }
+  },
+  {
+    "id": "planted/booking/12",
+    "verdict": {
+      "kind": "caught",
+      "bug": "search-case"
+    }
+  },
+  {
+    "id": "planted/booking/13",
+    "verdict": {
+      "kind": "caught",
+      "bug": "filter-keeps-page"
+    }
+  },
+  {
+    "id": "planted/booking/14",
+    "verdict": {
+      "kind": "caught",
+      "bug": "count-ignores-filter"
+    }
+  },
+  {
+    "id": "planted/account/1",
+    "verdict": {
+      "kind": "caught",
+      "bug": "badge-counts-lines"
+    }
+  },
+  {
+    "id": "planted/account/2",
+    "verdict": {
+      "kind": "caught",
+      "bug": "promo-unlabelled"
+    }
+  },
+  {
+    "id": "planted/account/3",
+    "verdict": {
+      "kind": "caught",
+      "bug": "weekly-boundary"
+    }
+  },
+  {
+    "id": "planted/account/4",
+    "verdict": {
+      "kind": "caught",
+      "bug": "saved-lost"
+    }
+  },
+  {
+    "id": "planted/account/5",
+    "verdict": {
+      "kind": "caught",
+      "bug": "email-no-domain"
+    }
+  },
+  {
+    "id": "planted/account/6",
+    "verdict": {
+      "kind": "caught",
+      "bug": "email-no-domain"
+    }
+  },
+  {
+    "id": "planted/account/7",
+    "verdict": {
+      "kind": "caught",
+      "bug": "late-refund-full"
+    }
+  },
+  {
+    "id": "planted/account/8",
+    "verdict": {
+      "kind": "caught",
+      "bug": "keep-cancels"
+    }
+  },
+  {
+    "id": "planted/account/9",
+    "verdict": {
+      "kind": "caught",
+      "bug": "delivery-untaxed"
+    }
+  },
+  {
+    "id": "planted/account/10",
+    "verdict": {
+      "kind": "caught",
+      "bug": "address-optional"
+    }
+  },
+  {
+    "id": "planted/account/11",
+    "verdict": {
+      "kind": "caught",
+      "bug": "cart-over-stock"
+    }
+  },
+  {
+    "id": "planted/account/12",
+    "verdict": {
+      "kind": "caught",
+      "bug": "free-delivery-before-discount"
+    }
+  },
+  {
+    "id": "planted/account/13",
+    "verdict": {
+      "kind": "caught",
+      "bug": "promo-stacks"
+    }
+  },
+  {
+    "id": "planted/account/14",
+    "verdict": {
+      "kind": "caught",
+      "bug": "filter-keeps-page"
+    }
+  },
+  {
+    "id": "planted/account/15",
+    "verdict": {
+      "kind": "caught",
+      "bug": "count-ignores-filter"
+    }
+  },
+  {
+    "id": "planted/account/16",
+    "verdict": {
+      "kind": "caught",
+      "bug": "search-case"
+    }
+  }
+]

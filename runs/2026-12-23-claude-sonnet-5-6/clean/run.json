@@ -1,0 +1,70 @@
+{
+  "round": "2026-12-23-claude-sonnet-5-6",
+  "build": "clean",
+  "model": "claude-sonnet-5-6",
+  "startedAt": "2026-12-23T08:24:14.891Z",
+  "appCommit": "20227e8ae3ce98f8b8e3f613c8dd0054c3c62ed8",
+  "brief": 2,
+  "sessions": [
+    {
+      "calls": 34,
+      "steps": 80,
+      "reports": [],
+      "charter": "finding",
+      "title": "Finding gear",
+      "summary": "I found no bugs against the shop's rules, so I filed no reports. I tested search, categories, sorting, paging, several item pages, saving and reloading, rental limits and cart totals (34 of 40 uses). Not reached: some item pages, promo codes, delivery, checkout, bookings, cancelling, profile and screen-reader labels beyond the pages seen.",
+      "turns": 35,
+      "durationMs": 53313,
+      "tokens": {
+        "input": 18373,
+        "cached": 229872,
+        "output": 5757
+      }
+    },
+    {
+      "calls": 36,
+      "steps": 148,
+      "reports": [],
+      "charter": "cart",
+      "title": "Renting and the cart",
+      "summary": "I found no bugs, so I filed none. I tested rental dates, lengths and quantities, the weekly discount, stock limits, both promo codes, delivery thresholds, tax and totals, checkout validation, booking, cancellations, reloads and saved profile details. Search, sort and saving got only light checks. I didn't check the How it works page, paging after a new search, exactly $150 after a promo discount, or booking a second time with a previously used code.",
+      "turns": 37,
+      "durationMs": 82244,
+      "tokens": {
+        "input": 20537,
+        "cached": 400367,
+        "output": 8693
+      }
+    },
+    {
+      "calls": 35,
+      "steps": 151,
+      "reports": [],
+      "charter": "booking",
+      "title": "Checkout and booking",
+      "summary": "I found no bugs and filed none.\n\n**Tested:** checkout validation, profile prefill, weekly discount, promos, delivery thresholds, tax and totals, placing bookings, cart clearing, booking order, refunds, reload persistence, date, length and stock limits, and brief search, sort and saved checks.\n\n**Not tested:** promo exactly at the $150 free-delivery limit (only without a promo), most pagination resets, editing or removing saved items, and screen reader labels beyond the pages visited. \"-$0.00\" shows when FIRST20's minimum isn't met; cosmetic, not filed.",
+      "turns": 36,
+      "durationMs": 83009,
+      "tokens": {
+        "input": 21400,
+        "cached": 390633,
+        "output": 8991
+      }
+    },
+    {
+      "calls": 35,
+      "steps": 169,
+      "reports": [],
+      "charter": "account",
+      "title": "Cancelling and your things",
+      "summary": "I found no bugs, so I filed no reports. I tested bookings, full and half refunds, cancel confirmation, saved items, profile prefill, reload persistence, checkout validation, promos, delivery and mixed-date orders. Not tried: the How it works page, screen-reader labels beyond those shown, and most search and paging cases.",
+      "turns": 36,
+      "durationMs": 79512,
+      "tokens": {
+        "input": 21828,
+        "cached": 333683,
+        "output": 8739
+      }
+    }
+  ]
+}
