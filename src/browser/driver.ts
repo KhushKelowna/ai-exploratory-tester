@@ -15,6 +15,10 @@ export class Driver {
   private page: Page | null = null;
   private errors: string[] = [];
   private nodes: PageNode[] = [];
+  /** Every bug switch the app has looked at since the last reset. Never shown to the explorer. */
+  readonly asked = new Set<string>();
+  /** Skips Playwright's wait for elements to stop moving. Nothing in the app moves. */
+  quick = false;
   private readonly browser: Browser;
   private readonly html: string;
   private readonly build: string;
@@ -54,6 +58,7 @@ export class Driver {
     this.page = await this.context.newPage();
     this.page.setDefaultTimeout(ACTION_TIMEOUT_MS);
     this.errors = [];
+    this.asked.clear();
     this.page.on("pageerror", (error) => this.errors.push(`page error: ${error.name}: ${error.message}`));
     await this.page.goto(HOST);
     await this.read();
@@ -62,6 +67,7 @@ export class Driver {
   /** The page as lines of text, plus any script errors since the last action. */
   async read(): Promise<string[]> {
     this.nodes = await this.live.evaluate(readPage);
+    for (const bug of await this.live.evaluate(() => [...globalThis.LAKESIDE_ASKED])) this.asked.add(bug);
     return this.lines();
   }
 
@@ -86,7 +92,7 @@ export class Driver {
       const field = this.live.locator(`[data-ref="${findTarget(this.nodes, action.target)?.ref ?? ""}"]`);
       if (action.do === "click") {
         // A person can click a disabled button: nothing happens.
-        if (await field.isEnabled()) await field.click();
+        if (await field.isEnabled()) await field.click({ force: this.quick });
       } else if (action.do === "fill") await field.fill(action.value);
       else await field.selectOption({ label: action.value });
     }
@@ -111,6 +117,8 @@ export interface Replay {
   lines: string[];
   /** Actions that couldn't be done in this build. */
   failed: number;
+  /** The bug switches the app looked at on the way. */
+  asked: ReadonlySet<string>;
 }
 
 let running = 0;
@@ -136,10 +144,11 @@ export function replay(shared: { browser: Browser; html: string }, build: string
 
 async function replayNow(shared: { browser: Browser; html: string }, build: string, actions: readonly Action[]): Promise<Replay> {
   const driver = await Driver.open(shared, build);
+  driver.quick = true;
   let failed = 0;
   try {
     for (const action of actions) await driver.act(action).catch(() => { failed += 1; });
-    return { lines: await driver.read(), failed };
+    return { lines: await driver.read(), failed, asked: driver.asked };
   } finally {
     await driver.close();
   }
