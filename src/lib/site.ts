@@ -112,7 +112,7 @@ function roundsHtml(rounds: readonly Round[]): string {
 }
 
 const UNDECIDED = {
-  "several-bugs": "Fixing any one of several planted bugs makes this evidence go away, so replay can't say which one it is.",
+  "several-bugs": "Fixing any one of several planted bugs makes this evidence go away, so replay can't say which one the report is about.",
   "no-single-bug": "The bug-free copy doesn't show this, but no single fix removes it either.",
   "paths-split": "With the bug fixed, the recorded steps no longer lead to this page, so replay can't compare them.",
 } as const;
@@ -164,17 +164,16 @@ export function resultsPage(rounds: readonly Round[], key: readonly PlantedBug[]
 <p>No model marks this work. The steps of each report are recorded by the browser, then replayed on other builds of the same app:</p>
 <ul><li>If fixing exactly one planted bug makes the evidence disappear, that bug was <b>caught</b>.</li>
 <li>If the bug-free copy shows the same thing, the report was a <b>false alarm</b>.</li>
-<li>If fixing several bugs changes the evidence, the one that takes it away completely gets the credit. A fix that only changes an amount doesn't count.</li>
-<li>If replay still can't settle it, the report is <b>undecided</b> and counts as neither.</li></ul></section>
+<li>If replay can't pin it on one bug, the report is <b>undecided</b> and counts as neither.</li></ul></section>
 ${group("What Claude caught", "Its first report of each planted bug, in its own words.", pick("caught").map((f) => reportHtml(round, f, planted(f))))}
 ${missed.length > 0 ? `<section class="group"><h2>What Claude missed</h2><ul class="plain">${missed.join("")}</ul></section>` : ""}
-${group("False alarms", "Reports of behaviour that is correct, or that couldn't be reproduced.", [...pick("false-alarm", "planted"), ...pick("false-alarm", "clean")].map((f) => reportHtml(round, f, `<p class="planted">${f.scored.id.startsWith("clean/") ? "Filed on the bug-free copy." : "Filed on the app with bugs."}</p>`)))}
+${group("False alarms", "Reports whose evidence the bug-free app shows too, or that couldn't be reproduced.", [...pick("false-alarm", "planted"), ...pick("false-alarm", "clean")].map((f) => reportHtml(round, f, `<p class="planted">${f.scored.id.startsWith("clean/") ? "Filed on the bug-free copy." : "Filed on the app with bugs."}</p>`)))}
 ${group("Real bugs nobody planted", "Defects in the demo app itself, confirmed by a person.", pick("unplanted-bug").map((f) => reportHtml(round, f, "")))}
-${group("Undecided", "Replay couldn't pin these on one bug.", pick("undecided").map((f) => {
+${group("Undecided", "Replay couldn't pin these on one bug, usually because the evidence depends on two bugs at once.", pick("undecided").map((f) => {
     const why = round.undecided[f.scored.id];
     return reportHtml(round, f, why ? `<p class="planted">${UNDECIDED[why]}</p>` : "");
   }))}
-${group("Repeats", "Further reports of a bug it had already caught in another session.", pick("duplicate").map((f) => reportHtml(round, f, planted(f))))}
+${group("Repeats", "Further reports of a bug that was already caught. The four sessions don't know about each other.", pick("duplicate").map((f) => reportHtml(round, f, planted(f))))}
 ${sessionsHtml(round)}
 ${roundsHtml(rounds)}
 </main>

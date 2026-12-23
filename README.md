@@ -10,7 +10,27 @@ false alarms it raises.
 
 ## Results
 
-RESULTS
+Latest round, 23 December 2026, Claude Sonnet 5.6:
+
+| | |
+| --- | --- |
+| Planted bugs caught | **19 of 20** (easy 4 of 5, medium 11 of 11, hard 4 of 4) |
+| False alarms on the app with bugs | **1** in 57 reports |
+| False alarms on the bug-free copy | **0** in 548 steps |
+| Undecided | 6 |
+
+- **The miss says the most.** Remove takes out the wrong item from the cart, and no report or summary
+  mentions it. It is the only planted bug that no written rule covers. Claude tested what the rules
+  say very thoroughly, and the one thing they leave out got past it.
+- **The false alarm is about a real bug.** Claude reported that checkout accepts `sam@example`, which
+  is true, but quoted a line the bug-free app shows too. The scorer goes by evidence, so it counts.
+- **It noticed a bug nobody planted.** On the bug-free copy it mentioned that the cart showed
+  "-$0.00" when a promo code gave no discount. It didn't file it, but it was right, and it is fixed.
+
+The first round caught 6 of 20, with 9 undecided and no false alarms. Its reports ran to 60 steps and
+mixed bugs together, so replay often couldn't tell which one they showed. For the second round, reports
+were capped at 15 steps, Claude was asked to try every rule before stopping, and the model moved from
+Sonnet 5.5 to 5.6. All of that changed at once, so the gain can't be put down to any one of them.
 
 ## How it works
 
