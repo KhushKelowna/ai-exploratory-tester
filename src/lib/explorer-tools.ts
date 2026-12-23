@@ -4,6 +4,8 @@ import { formatNode, hasEvidence, ROUTE, type Action, type PageNode } from "./sn
 
 export const MAX_CALLS = 40;
 export const MAX_STEPS = 10;
+/** A report with a longer recording is sent back: replay can only settle short, direct ones (REQ-EXP-006). */
+export const MAX_REPORT_STEPS = 15;
 
 const StepSchema = z.strictObject({
   do: z.enum(["open", "reload", "click", "fill", "choose"]),
@@ -58,6 +60,12 @@ export function evidenceProblem(page: readonly string[], evidence: readonly stri
   return "Not filed: the evidence isn't on the current page, in that order. Copy whole lines from the page as it is now, top to bottom. If the page has moved on, repeat the steps first.";
 }
 
+/** The recording since the last fresh start is the repro, so it has to be short (REQ-EXP-006). */
+export function recordingProblem(steps: number): string | null {
+  if (steps <= MAX_REPORT_STEPS) return null;
+  return `Not filed: ${steps} steps are recorded since you last started over, and a report can have at most ${MAX_REPORT_STEPS}. Call use_app with start_over and only the steps that show this bug, then file it.`;
+}
+
 const text = (description: string) => ({ type: "string", description });
 
 export const TOOLS = [
@@ -95,7 +103,7 @@ export const TOOLS = [
   {
     name: "report_bug",
     description:
-      "File one bug, while the page that shows it is open. Your steps since you last started over are attached for you, so start over and repeat only what is needed first.",
+      `File one bug, while the page that shows it is open. If you see two problems, file two reports. Your steps since you last started over are attached for you (at most ${MAX_REPORT_STEPS}), so start over and repeat only what is needed first.`,
     inputSchema: {
       type: "object",
       required: ["title", "severity", "expected", "actual", "evidence"],
@@ -110,7 +118,7 @@ export const TOOLS = [
           minItems: 1,
           maxItems: 4,
           items: { type: "string" },
-          description: "1 to 4 lines copied from the current page, top to bottom, that would not be there if the app worked. Quote as few as you can.",
+          description: "1 to 4 lines copied from the current page, top to bottom, that would not be there if the app worked. Quote as few as you can, and none that show a different problem.",
         },
       },
     },

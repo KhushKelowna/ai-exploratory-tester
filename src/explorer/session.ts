@@ -1,5 +1,5 @@
 /** One explorer session: runs its steps, keeps the recording and files its reports (REQ-EXP, REQ-REC-001). */
-import { evidenceProblem, MAX_CALLS, ReportSchema, resolveStep, UseAppSchema, type ReportInput } from "../lib/explorer-tools.ts";
+import { evidenceProblem, MAX_CALLS, recordingProblem, ReportSchema, resolveStep, UseAppSchema, type ReportInput } from "../lib/explorer-tools.ts";
 import type { ToolResult } from "../lib/mcp.ts";
 import type { Action, PageNode } from "../lib/snapshot.ts";
 
@@ -75,7 +75,7 @@ export class Session {
   private async report(input: unknown): Promise<ToolResult> {
     const parsed = ReportSchema.safeParse(input);
     if (!parsed.success) return { text: `Not filed: ${parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; ")}`, isError: true };
-    const problem = evidenceProblem(this.app.lines(), parsed.data.evidence);
+    const problem = recordingProblem(this.actions.length) ?? evidenceProblem(this.app.lines(), parsed.data.evidence);
     if (problem) return { text: problem, isError: true };
     const n = this.log.reports.length + 1;
     this.log.reports.push({ ...parsed.data, n, actions: [...this.actions], afterCall: this.log.calls });

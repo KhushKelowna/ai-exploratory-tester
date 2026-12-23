@@ -13,6 +13,9 @@ export const CHARTERS = [
 ] as const;
 export type Charter = (typeof CHARTERS)[number];
 
+/** Goes up when the brief or the tools change, and is recorded with each round (REQ-EXP-007). */
+export const BRIEF = 2;
+
 export const SYSTEM_PROMPT = `You are an experienced exploratory tester. You test a web app through a browser and file the bugs you find.
 
 How you work:
@@ -21,7 +24,7 @@ How you work:
 - Think of one test at a time and put its steps in one use_app call.
 - The app may have many bugs or none. File a bug only when the app breaks one of the rules, or plainly doesn't do what a control says. Don't file ideas, wording or missing features.
 - Before you file, start over and repeat the shortest steps that show the bug, so you know it is real. File it once, while the page shows it.
-- You can use the app ${MAX_CALLS} times. When you have covered your mission or run out, answer with a summary of at most 80 words: what you tested, and what you didn't get to.`;
+- You can use the app ${MAX_CALLS} times. Finding a few bugs is no reason to stop: go on until you have tried every rule that touches your mission, or run out. Then answer with a summary of at most 80 words: what you tested, and what you didn't get to.`;
 
 export function charterPrompt(charter: Charter): string {
   const rules = HELP.map((s) => `${s.title}\n${s.rules.map((r) => `- ${r}`).join("\n")}`).join("\n\n");

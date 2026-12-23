@@ -14,7 +14,7 @@ on:
     inputs:
       model:
         description: Claude model
-        default: sonnet
+        default: claude-sonnet-5-6
 
 concurrency:
   group: explore-${{ github.ref }}
@@ -35,10 +35,10 @@ jobs:
       contents: write
     env:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-      MODEL: ${{ inputs.model || 'sonnet' }}
+      MODEL: ${{ inputs.model || 'claude-sonnet-5-6' }}
     steps:
       - name: Install Claude Code
-        run: npm install -g @anthropic-ai/claude-code@2.1.353
+        run: npm install -g @anthropic-ai/claude-code@2.1.357
       - name: Check the token
         run: |
           if [ -z "$CLAUDE_CODE_OAUTH_TOKEN" ]; then

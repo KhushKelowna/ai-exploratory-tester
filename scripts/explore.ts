@@ -2,7 +2,7 @@
  * Runs the explorer live on both builds and records the round (REQ-EXP). Needs Claude Code signed in,
  * which in GitHub Actions means CLAUDE_CODE_OAUTH_TOKEN.
  *
- *   npm run explore -- --model sonnet [--round 2026-12-23-sonnet] [--charters cart,booking] [--builds planted]
+ *   npm run explore -- --model claude-sonnet-5-6 [--round 2026-12-23-first] [--charters cart,booking] [--builds planted]
  */
 import { execFile, spawn } from "node:child_process";
 import { existsSync } from "node:fs";
@@ -10,7 +10,7 @@ import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promi
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parseArgs, promisify } from "node:util";
-import { CHARTERS, charterPrompt, SYSTEM_PROMPT, type Charter } from "../src/lib/charters.ts";
+import { BRIEF, CHARTERS, charterPrompt, SYSTEM_PROMPT, type Charter } from "../src/lib/charters.ts";
 import { checkEnvironment, claudeArgs, leaks, readClaudeStream, type ClaudeOutcome } from "../src/lib/claude-run.ts";
 import { SERVER_NAME } from "../src/lib/mcp.ts";
 import { RunSchema, SessionLogSchema, type RecordedSession, type Run } from "../src/lib/run-file.ts";
@@ -22,7 +22,7 @@ const AT_ONCE = 2;
 
 const { values } = parseArgs({
   options: {
-    model: { type: "string", default: "sonnet" },
+    model: { type: "string", default: "claude-sonnet-5-6" },
     round: { type: "string" },
     charters: { type: "string", default: CHARTERS.map((c) => c.id).join(",") },
     builds: { type: "string", default: "planted,clean" },
@@ -111,7 +111,7 @@ for (const build of builds) {
   const mine = done.filter((d) => d.build === build);
   const sessions = charters.flatMap((c) => mine.filter((d) => d.session.charter === c.id).map((d) => d.session));
   const model = mine.find((d) => d.model !== "unknown")?.model ?? values.model;
-  const run: Run = RunSchema.parse({ round, build, model, startedAt, appCommit: commit.trim(), sessions });
+  const run: Run = RunSchema.parse({ round, build, model, startedAt, appCommit: commit.trim(), brief: BRIEF, sessions });
   await mkdir(at(`runs/${round}/${build}`), { recursive: true });
   await writeFile(at(`runs/${round}/${build}/run.json`), `${JSON.stringify(run, null, 2)}\n`);
 }
