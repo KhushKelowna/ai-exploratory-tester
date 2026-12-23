@@ -112,7 +112,7 @@ const cartLine = (line: CartLine, index: number, has: Has) => {
 
 function totalsHtml(state: State, has: Has): string {
   const t = cartTotals(state.cart, state.promos, state.delivery, has);
-  const promo = state.promos.length > 0 ? `<p>Promo discount <b>-${money(t.promoCents)}</b></p>` : "";
+  const promo = t.promoCents > 0 ? `<p>Promo discount <b>-${money(t.promoCents)}</b></p>` : "";
   return `<div class="money"><p>Subtotal <b>${money(t.subtotalCents)}</b></p>${promo}<p>${state.delivery === "pickup" ? "Pickup" : "Delivery"} <b>${t.deliveryCents === 0 ? "Free" : money(t.deliveryCents)}</b></p><p>Tax (12%) <b>${money(t.taxCents)}</b></p><p class="sum">Total <b>${money(t.totalCents)}</b></p></div>`;
 }
 

@@ -29,16 +29,8 @@ describe("judge", () => {
     expect(await run(page("bad"), page("good"), { "past-date": page("other", 2) })).toMatchObject({ kind: "undecided", why: "paths-split", bugs: ["past-date"] });
   });
 
-  it("REQ-SCORE-006: among several fixes, credits the only one that removes more than an amount", async () => {
-    const said = (line: string, failed = 0): ReplayResult => ({ lines: [line], failed });
-    const cancelled = said("Cancelled. $100.80 refunded.");
-    const settle = (keepFailed: number) =>
-      judge(cancelled.lines, {
-        reported: cancelled,
-        clean: said("Cancel LR-1003"),
-        without: (bug) => Promise.resolve(bug === "past-date" ? said("Cancelled. $50.40 refunded.") : bug === "keep-cancels" ? said("Cancel LR-1003", keepFailed) : cancelled),
-      }, BUGS);
-    expect(await settle(0)).toEqual({ kind: "caught", bug: "keep-cancels" });
-    expect(await settle(1)).toMatchObject({ kind: "undecided", why: "paths-split" });
+  it("REQ-SCORE-006: never guesses between a bug that changes an amount and one that opens the page", async () => {
+    // Both are needed for "Cart (1)" on a booking made with a bad email, whichever one the report is about.
+    expect(await run(page("bad"), page("good"), { "saved-lost": page("Cart (0)"), "past-date": page("Checkout") })).toMatchObject({ kind: "undecided", why: "several-bugs" });
   });
 });

@@ -45,9 +45,8 @@ How the demo app, the answer key, the explorer and the scorer must behave. Test 
   reproduced.
 - **REQ-SCORE-005** **Undecided**: replays can't pin it on one bug. It counts as neither a catch nor a
   false alarm and is listed for a person to rule on.
-- **REQ-SCORE-006** When several fixes change the evidence, the bug caught is the only one whose fix
-  takes the quoted lines away. A fix that just changes a number in them doesn't count. If that
-  leaves none or several, or the fixed build couldn't repeat the steps, the report is undecided.
+- **REQ-SCORE-006** The scorer never guesses. When fixing any of several bugs makes the evidence go
+  away, the report is undecided, even if its title makes the bug obvious to a reader.
 
 ## Explorer (REQ-EXP)
 

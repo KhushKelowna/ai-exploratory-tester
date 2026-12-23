@@ -61,6 +61,3 @@ export function hasEvidence(page: readonly string[], evidence: readonly string[]
   }
   return evidence.length > 0;
 }
-
-/** The line with every number replaced, to tell a changed amount from a line that is gone (REQ-SCORE-006). */
-export const maskNumbers = (line: string) => line.replace(/\d[\d,.]*\d|\d/g, "#");
