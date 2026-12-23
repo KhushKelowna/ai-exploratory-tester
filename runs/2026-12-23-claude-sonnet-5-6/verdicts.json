@@ -121,8 +121,12 @@
   {
     "id": "planted/cart/7",
     "verdict": {
-      "kind": "caught",
-      "bug": "email-no-domain"
+      "kind": "undecided",
+      "why": "several-bugs",
+      "bugs": [
+        "email-no-domain",
+        "cart-not-cleared"
+      ]
     }
   },
   {
@@ -142,8 +146,12 @@
   {
     "id": "planted/cart/10",
     "verdict": {
-      "kind": "caught",
-      "bug": "address-optional"
+      "kind": "undecided",
+      "why": "several-bugs",
+      "bugs": [
+        "delivery-untaxed",
+        "address-optional"
+      ]
     }
   },
   {
@@ -156,8 +164,12 @@
   {
     "id": "planted/cart/12",
     "verdict": {
-      "kind": "caught",
-      "bug": "keep-cancels"
+      "kind": "undecided",
+      "why": "several-bugs",
+      "bugs": [
+        "late-refund-full",
+        "keep-cancels"
+      ]
     }
   },
   {
@@ -317,8 +329,12 @@
   {
     "id": "planted/account/5",
     "verdict": {
-      "kind": "caught",
-      "bug": "email-no-domain"
+      "kind": "undecided",
+      "why": "several-bugs",
+      "bugs": [
+        "email-no-domain",
+        "cart-not-cleared"
+      ]
     }
   },
   {
@@ -352,8 +368,12 @@
   {
     "id": "planted/account/10",
     "verdict": {
-      "kind": "caught",
-      "bug": "address-optional"
+      "kind": "undecided",
+      "why": "several-bugs",
+      "bugs": [
+        "delivery-untaxed",
+        "address-optional"
+      ]
     }
   },
   {
@@ -380,8 +400,12 @@
   {
     "id": "planted/account/14",
     "verdict": {
-      "kind": "caught",
-      "bug": "filter-keeps-page"
+      "kind": "undecided",
+      "why": "several-bugs",
+      "bugs": [
+        "count-ignores-filter",
+        "filter-keeps-page"
+      ]
     }
   },
   {

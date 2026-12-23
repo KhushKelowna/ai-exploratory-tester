@@ -2,8 +2,12 @@
   {
     "id": "planted/finding/1",
     "verdict": {
-      "kind": "caught",
-      "bug": "filter-keeps-page"
+      "kind": "undecided",
+      "why": "several-bugs",
+      "bugs": [
+        "count-ignores-filter",
+        "filter-keeps-page"
+      ]
     }
   },
   {
@@ -55,8 +59,13 @@
   {
     "id": "planted/cart/5",
     "verdict": {
-      "kind": "caught",
-      "bug": "cart-not-cleared"
+      "kind": "undecided",
+      "why": "several-bugs",
+      "bugs": [
+        "past-date",
+        "badge-counts-lines",
+        "cart-not-cleared"
+      ]
     }
   },
   {
@@ -83,8 +92,12 @@
   {
     "id": "planted/booking/3",
     "verdict": {
-      "kind": "caught",
-      "bug": "cart-not-cleared"
+      "kind": "undecided",
+      "why": "several-bugs",
+      "bugs": [
+        "badge-counts-lines",
+        "cart-not-cleared"
+      ]
     }
   },
   {
@@ -102,8 +115,10 @@
     "id": "planted/booking/5",
     "verdict": {
       "kind": "undecided",
-      "why": "paths-split",
+      "why": "several-bugs",
       "bugs": [
+        "weekly-boundary",
+        "delivery-untaxed",
         "cart-not-cleared"
       ]
     }
@@ -135,8 +150,12 @@
   {
     "id": "planted/account/4",
     "verdict": {
-      "kind": "caught",
-      "bug": "cart-not-cleared"
+      "kind": "undecided",
+      "why": "several-bugs",
+      "bugs": [
+        "badge-counts-lines",
+        "cart-not-cleared"
+      ]
     }
   },
   {
@@ -149,8 +168,12 @@
   {
     "id": "planted/account/6",
     "verdict": {
-      "kind": "caught",
-      "bug": "keep-cancels"
+      "kind": "undecided",
+      "why": "several-bugs",
+      "bugs": [
+        "late-refund-full",
+        "keep-cancels"
+      ]
     }
   }
 ]

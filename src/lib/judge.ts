@@ -3,7 +3,7 @@
  * catch only if fixing one planted bug makes its evidence go away.
  */
 import type { BugId } from "../app/bugs.ts";
-import { hasEvidence, maskNumbers } from "./snapshot.ts";
+import { hasEvidence } from "./snapshot.ts";
 
 export interface ReplayResult {
   lines: readonly string[];
@@ -34,12 +34,8 @@ export async function judge(evidence: readonly string[], replays: Replays, bugs:
   const causes = fixes.filter(({ fixed }) => !hasEvidence(fixed.lines, evidence));
   if (causes.length === 0) return { kind: "undecided", why: "no-single-bug", bugs: [] };
 
-  // When several fixes change the evidence, some may only change an amount in it. The bug behind the
-  // report is the one whose fix takes the quoted lines away altogether, if there is just one (REQ-SCORE-006).
-  const masked = evidence.map(maskNumbers);
-  const decisive = causes.length === 1 ? causes : causes.filter(({ fixed }) => !hasEvidence(fixed.lines.map(maskNumbers), masked));
-  const [cause] = decisive;
-  if (!cause || decisive.length > 1) return { kind: "undecided", why: "several-bugs", bugs: causes.map((c) => c.bug) };
+  const [cause] = causes;
+  if (!cause || causes.length > 1) return { kind: "undecided", why: "several-bugs", bugs: causes.map((c) => c.bug) };
   // An earlier step no longer worked, so the evidence may be gone only because the page was never reached.
   if (cause.fixed.failed > reported.failed) return { kind: "undecided", why: "paths-split", bugs: [cause.bug] };
   return { kind: "caught", bug: cause.bug };
