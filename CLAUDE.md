@@ -14,7 +14,9 @@ bugs it catches, how many it misses and how many false alarms it raises.
 
 - The explorer must never see the answer key, the source, or which build it is on. Nothing the
   explorer runs may import `answer-key/` or `src/lib/answer-key.ts`.
-- Never change the prompt, the page view, a bug's difficulty or its proof to make a run score better.
+- A change to the brief, the tools or the page view must be about testing in general, never about a
+  planted bug. Raise `BRIEF` in `src/lib/charters.ts`, and keep every earlier round.
+- Never change a bug's difficulty or its proof to make a run score better.
 - Verdicts come from replays (`src/lib/judge.ts`), never from a model.
 - A finding in the clean build may be a real bug: check it, fix the app, and say so.
 - Everything is synthetic. Never add real company data.

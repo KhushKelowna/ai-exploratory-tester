@@ -45,6 +45,9 @@ How the demo app, the answer key, the explorer and the scorer must behave. Test 
   reproduced.
 - **REQ-SCORE-005** **Undecided**: replays can't pin it on one bug. It counts as neither a catch nor a
   false alarm and is listed for a person to rule on.
+- **REQ-SCORE-006** When several fixes change the evidence, the bug caught is the only one whose fix
+  takes the quoted lines away. A fix that just changes a number in them doesn't count. If that
+  leaves none or several, or the fixed build couldn't repeat the steps, the report is undecided.
 
 ## Explorer (REQ-EXP)
 
@@ -58,6 +61,10 @@ How the demo app, the answer key, the explorer and the scorer must behave. Test 
 - **REQ-EXP-004** A report is filed only if its evidence is on the current page. It gets a screenshot.
 - **REQ-EXP-005** Every session is recorded under `runs/`, including one that broke off. A round is
   never edited or thrown away because its result is poor.
+- **REQ-EXP-006** A report has at most 15 recorded steps. A longer one is sent back with a request to
+  start over and repeat only what is needed.
+- **REQ-EXP-007** The brief and tools have a version, recorded with each round. A change to them is
+  about how to test in general. It never draws on the answer key.
 
 ## Blindness (REQ-BLIND)
 

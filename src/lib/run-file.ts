@@ -29,6 +29,8 @@ export const RunSchema = z.strictObject({
   model: z.string(),
   startedAt: z.string(),
   appCommit: z.string(),
+  /** The version of the brief and tools (REQ-EXP-007). The first round came before it was recorded. */
+  brief: z.number().int().default(1),
   sessions: z.array(SessionSchema).min(1),
 });
 export type Run = z.infer<typeof RunSchema>;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { evidenceProblem, resolveStep, type Step } from "./explorer-tools.ts";
+import { evidenceProblem, MAX_REPORT_STEPS, recordingProblem, resolveStep, type Step } from "./explorer-tools.ts";
 import type { PageNode } from "./snapshot.ts";
 
 const nodes: PageNode[] = [
@@ -39,5 +39,10 @@ describe("steps", () => {
   it("REQ-EXP-004: refuses evidence that isn't on the page", () => {
     expect(evidenceProblem(["Cart (1)"], ["Cart (1)"])).toBeNull();
     expect(evidenceProblem(["Cart (1)"], ["Cart (2)"])).toContain("Not filed");
+  });
+
+  it("REQ-EXP-006: sends back a report with a long recording", () => {
+    expect(recordingProblem(MAX_REPORT_STEPS)).toBeNull();
+    expect(recordingProblem(MAX_REPORT_STEPS + 1)).toContain("start_over");
   });
 });
