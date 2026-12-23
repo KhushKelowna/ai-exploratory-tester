@@ -2,13 +2,17 @@
 @media (prefers-color-scheme: dark) { :root { --bg: #0d1716; --panel: #152321; --ink: #e6efec; --soft: #9fb2ad; --line: #2a3c39; --good: #6fd3a5; --good-bg: #163a2c; --bad: #ff9a70; --head: #081110; } }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 "Avenir Next", "Segoe UI", Ubuntu, "Helvetica Neue", sans-serif; }
-header { background: var(--head); color: var(--head-ink); padding: 64px max(24px, calc((100vw - 1080px) / 2)) 48px; }
+header { background: var(--head); color: var(--head-ink); padding: 64px max(24px, calc((100vw - 1080px) / 2)) 48px; display: grid; grid-template-columns: 1.35fr 1fr; gap: 56px; align-items: center; }
+figure { margin: 0; }
+figure img { width: 100%; height: auto; display: block; border-radius: 8px; }
+figcaption { margin-top: 10px; font-size: 14px; color: var(--head-soft); }
+figcaption a { color: var(--head-ink); }
 main, footer { max-width: 1128px; margin: 0 auto; padding: 0 24px; }
 h1, h2, h3, p, ul, ol, dl, pre { margin: 0; }
 h1 { font-size: clamp(34px, 5.6vw, 60px); line-height: 1.04; letter-spacing: -0.035em; max-width: 17ch; text-wrap: balance; }
-header > p { margin-top: 20px; max-width: 60ch; color: var(--head-soft); font-size: 18px; }
-.stats { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 40px; margin-top: 32px; }
-.stats li { display: flex; align-items: baseline; gap: 10px; color: var(--head-soft); max-width: 230px; line-height: 1.3; }
+header h1 + p { margin-top: 20px; max-width: 56ch; color: var(--head-soft); font-size: 18px; }
+.stats { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 32px; margin-top: 32px; }
+.stats li { display: flex; align-items: baseline; gap: 10px; color: var(--head-soft); max-width: 180px; line-height: 1.3; }
 .stats b { font-size: 40px; line-height: 1; color: var(--head-ink); font-variant-numeric: tabular-nums; }
 header .links { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; font-size: 16px; margin-top: 32px; }
 .links a { color: var(--head-ink); }
@@ -54,4 +58,4 @@ td:first-child, td:nth-child(2) { white-space: nowrap; }
 td:last-child:not(.n) { min-width: 320px; }
 footer { color: var(--soft); padding-top: 56px; padding-bottom: 48px; }
 footer a, main a { color: inherit; }
-@media (max-width: 860px) { header { padding-top: 44px; } .board, .report { grid-template-columns: 1fr; } .report { gap: 16px; } dl { grid-template-columns: 1fr; gap: 0; } dd { margin-bottom: 8px; } }
+@media (max-width: 860px) { header { padding-top: 44px; grid-template-columns: 1fr; gap: 36px; } .board, .report { grid-template-columns: 1fr; } .report { gap: 16px; } dl { grid-template-columns: 1fr; gap: 0; } dd { margin-bottom: 8px; } }

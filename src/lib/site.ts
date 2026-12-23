@@ -126,6 +126,11 @@ export function resultsPage(rounds: readonly Round[], key: readonly PlantedBug[]
   const model = modelName(round.runs[0]?.model ?? "Claude");
   const stat = (n: number, text: string) => `<li><b>${n}</b> ${text}</li>`;
 
+  const [first] = pick("caught");
+  const hero = first
+    ? `<figure><img src="${shot(round, first.scored.id)}" alt="The rental shop as Claude saw it when it filed a report" width="1100" height="900"><figcaption>One of its reports: “<a href="#${anchor(first.scored.id)}">${esc(first.report.title)}</a>”</figcaption></figure>`
+    : "";
+
   const missed = score.missed.map((id) => {
     const bug = bugOf(id);
     return bug ? `<li><b>${esc(bug.title)}.</b> The rule: ${esc(bug.rule)}</li>` : "";
@@ -141,16 +146,16 @@ export function resultsPage(rounds: readonly Round[], key: readonly PlantedBug[]
 <style>${style}</style>
 </head>
 <body>
-<header>
+<header><div>
   <h1>Claude found ${score.caught.length} of ${score.planted} bugs we hid in an app</h1>
-  <p>${esc(model)} explored a small rental shop through a browser, with the shop's rules in hand and no hint that anything was wrong. Every report it filed was then checked by replay.</p>
+  <p>${esc(model)} explored a small rental shop through a browser, with the shop's rules in hand. It wasn't told whether the app had any bugs. Every report it filed was then checked by replay.</p>
   <ul class="stats">
     ${stat(score.missed.length, `planted ${score.missed.length === 1 ? "bug" : "bugs"} missed`)}
     ${stat(score.falseAlarms, `false ${score.falseAlarms === 1 ? "alarm" : "alarms"} on the app with bugs`)}
     ${stat(score.cleanFalseAlarms, `false ${score.cleanFalseAlarms === 1 ? "alarm" : "alarms"} on a bug-free copy`)}
   </ul>
   <p class="links"><a class="main" href="app/">Try the app with the bugs</a><a href="app/?build=clean">Bug-free copy</a><a href="${REPO}">Source on GitHub</a></p>
-</header>
+</div>${hero}</header>
 <main>
 <section class="group"><h2>The planted bugs</h2>${board(round, key)}</section>
 <section class="group how"><h2>How a report is judged</h2>
