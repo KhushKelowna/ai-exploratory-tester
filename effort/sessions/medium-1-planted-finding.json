@@ -1,0 +1,432 @@
+{
+ "effort": "medium",
+ "repeat": 1,
+ "build": "planted",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T01:26:58.294Z",
+ "appCommit": "9c87faa4d1de8197723364f2b5b353ef70bc81b4",
+ "brief": 2,
+ "session": {
+  "calls": 35,
+  "steps": 61,
+  "reports": [
+   {
+    "title": "Changing sort does not return the list to page 1",
+    "severity": "medium",
+    "expected": "A new search, category or sort starts again at page 1.",
+    "actual": "On page 2, choosing Sort by \"Price: low to high\" keeps the list on page 2.",
+    "evidence": [
+     "Page 2 of 3"
+    ],
+    "n": 1,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Next page",
+       "nth": 0
+      }
+     },
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Sort by",
+       "nth": 0
+      },
+      "value": "Price: low to high"
+     }
+    ],
+    "afterCall": 5
+   },
+   {
+    "title": "Price sort orders prices as text, so $7 and $70 come after $65",
+    "severity": "high",
+    "expected": "Sort by \"Price: low to high\" lists items by numeric price, with $7 (Drift Hammock) first.",
+    "actual": "$7.00 Drift Hammock is listed on page 2 after $65.00 Ridge Runner and before $70.00 Loon Tandem.",
+    "evidence": [
+     "$65.00 a day",
+     "$7.00 a day",
+     "$70.00 a day"
+    ],
+    "n": 2,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Next page",
+       "nth": 0
+      }
+     },
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Sort by",
+       "nth": 0
+      },
+      "value": "Price: low to high"
+     }
+    ],
+    "afterCall": 5
+   },
+   {
+    "title": "Search is case sensitive: \"BOARD\" finds nothing while \"board\" finds 3 items",
+    "severity": "high",
+    "expected": "Capital letters don't matter, so \"BOARD\" lists the three board items.",
+    "actual": "\"BOARD\" returns 0 items.",
+    "evidence": [
+     "searchbox \"Search\" = \"BOARD\"",
+     "0 items found"
+    ],
+    "n": 3,
+    "actions": [
+     {
+      "do": "fill",
+      "target": {
+       "role": "searchbox",
+       "name": "Search",
+       "nth": 0
+      },
+      "value": "BOARD"
+     }
+    ],
+    "afterCall": 9
+   },
+   {
+    "title": "Search does not look in item descriptions",
+    "severity": "medium",
+    "expected": "Search looks in names and descriptions, so \"pump\" finds Calm Water Board (\"...Pump included.\").",
+    "actual": "\"pump\" returns no items, though Calm Water Board's description contains it.",
+    "evidence": [
+     "searchbox \"Search\" = \"pump\"",
+     "0 items found"
+    ],
+    "n": 4,
+    "actions": [
+     {
+      "do": "fill",
+      "target": {
+       "role": "searchbox",
+       "name": "Search",
+       "nth": 0
+      },
+      "value": "pump"
+     }
+    ],
+    "afterCall": 14
+   },
+   {
+    "title": "Item count ignores search and category when nothing matches: says \"14 items found\" over an empty list",
+    "severity": "medium",
+    "expected": "The number above the list is how many items match: 0 for search \"board\" in Kayaks.",
+    "actual": "The list is empty but the count says \"14 items found\".",
+    "evidence": [
+     "searchbox \"Search\" = \"board\"",
+     "14 items found"
+    ],
+    "n": 5,
+    "actions": [
+     {
+      "do": "fill",
+      "target": {
+       "role": "searchbox",
+       "name": "Search",
+       "nth": 0
+      },
+      "value": "board"
+     },
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Category",
+       "nth": 0
+      },
+      "value": "Kayaks"
+     }
+    ],
+    "afterCall": 15
+   },
+   {
+    "title": "Changing category keeps the old page number, showing an empty \"Page 3 of 1\"",
+    "severity": "high",
+    "expected": "A new category starts at page 1 and lists the Camping items.",
+    "actual": "Choosing Camping from page 3 shows no items and \"Page 3 of 1\".",
+    "evidence": [
+     "combobox \"Category\" = \"Camping\" options: All | Bikes | Kayaks | Paddleboards | Camping",
+     "Page 3 of 1"
+    ],
+    "n": 6,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Next page",
+       "nth": 0
+      }
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Next page",
+       "nth": 0
+      }
+     },
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Category",
+       "nth": 0
+      },
+      "value": "Camping"
+     }
+    ],
+    "afterCall": 19
+   },
+   {
+    "title": "Cart badge counts lines, not units",
+    "severity": "medium",
+    "expected": "The number beside Cart is how many units are in it: 6.",
+    "actual": "With 6 Drift Hammocks in the cart the header shows \"Cart (1)\".",
+    "evidence": [
+     "link \"Cart (1)\" (current)",
+     "Quantity 6 (6 in stock)"
+    ],
+    "n": 7,
+    "actions": [
+     {
+      "do": "open",
+      "route": "#/item/drift-hammock"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Days",
+       "nth": 0
+      },
+      "value": "7"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Quantity",
+       "nth": 0
+      },
+      "value": "6"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "open",
+      "route": "#/cart"
+     }
+    ],
+    "afterCall": 25
+   },
+   {
+    "title": "Promo code field on the cart has no accessible label",
+    "severity": "low",
+    "expected": "Every field has a label that a screen reader can read.",
+    "actual": "The promo code textbox has an empty accessible name; \"Promo code\" is only nearby text.",
+    "evidence": [
+     "textbox \"\" = \"\""
+    ],
+    "n": 8,
+    "actions": [
+     {
+      "do": "open",
+      "route": "#/item/drift-hammock"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Days",
+       "nth": 0
+      },
+      "value": "7"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Quantity",
+       "nth": 0
+      },
+      "value": "6"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "open",
+      "route": "#/cart"
+     }
+    ],
+    "afterCall": 25
+   },
+   {
+    "title": "No 10% weekly discount for a rental of exactly 7 days",
+    "severity": "high",
+    "expected": "Rentals of 7 days or more get 10% off: $49.00 less $4.90 = $44.10.",
+    "actual": "At 7 days the price is $49.00 with no discount. At 8 days the discount appears.",
+    "evidence": [
+     "1 × 7 days at $7.00 $49.00",
+     "Price before tax $49.00"
+    ],
+    "n": 9,
+    "actions": [
+     {
+      "do": "open",
+      "route": "#/item/drift-hammock"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Days",
+       "nth": 0
+      },
+      "value": "7"
+     }
+    ],
+    "afterCall": 27
+   },
+   {
+    "title": "Saved items are lost when the page is reloaded",
+    "severity": "high",
+    "expected": "Saved items are kept when you reload the page; Cedar Tent stays saved.",
+    "actual": "After a reload the header shows \"Saved (0)\" and the Saved page is empty.",
+    "evidence": [
+     "link \"Saved (0)\" (current)",
+     "Nothing saved yet."
+    ],
+    "n": 10,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Save Cedar Tent",
+       "nth": 0
+      }
+     },
+     {
+      "do": "open",
+      "route": "#/saved"
+     },
+     {
+      "do": "reload"
+     }
+    ],
+    "afterCall": 34
+   }
+  ],
+  "charter": "finding",
+  "title": "Finding gear",
+  "summary": "Filed 10 bugs: price sort, page reset (sort, category), search (capitals, descriptions), item count, cart badge, unlabeled promo field, 7-day discount, lost saved items.\n\nCorrection to report 5: the count ignores category even when items match (Kayaks shows 14, not 3). Search also keeps the old page (\"Page 3 of 1\").\n\nTested search, categories, sorting, paging, several item pages and Saved. Not covered: every item page, promos, delivery, checkout, bookings, cancelling, profile.",
+  "turns": 46,
+  "durationMs": 71881,
+  "tokens": {
+   "input": 22385,
+   "cached": 299729,
+   "output": 8231
+  },
+  "listPriceUsd": 0.20171490000000003
+ },
+ "verdicts": [
+  {
+   "id": "planted/finding/1",
+   "verdict": {
+    "kind": "caught",
+    "bug": "filter-keeps-page"
+   }
+  },
+  {
+   "id": "planted/finding/2",
+   "verdict": {
+    "kind": "undecided",
+    "why": "several-bugs",
+    "bugs": [
+     "price-sort-text",
+     "filter-keeps-page"
+    ]
+   }
+  },
+  {
+   "id": "planted/finding/3",
+   "verdict": {
+    "kind": "caught",
+    "bug": "search-case"
+   }
+  },
+  {
+   "id": "planted/finding/4",
+   "verdict": {
+    "kind": "caught",
+    "bug": "search-case"
+   }
+  },
+  {
+   "id": "planted/finding/5",
+   "verdict": {
+    "kind": "caught",
+    "bug": "count-ignores-filter"
+   }
+  },
+  {
+   "id": "planted/finding/6",
+   "verdict": {
+    "kind": "caught",
+    "bug": "filter-keeps-page"
+   }
+  },
+  {
+   "id": "planted/finding/7",
+   "verdict": {
+    "kind": "caught",
+    "bug": "badge-counts-lines"
+   }
+  },
+  {
+   "id": "planted/finding/8",
+   "verdict": {
+    "kind": "caught",
+    "bug": "promo-unlabelled"
+   }
+  },
+  {
+   "id": "planted/finding/9",
+   "verdict": {
+    "kind": "caught",
+    "bug": "weekly-boundary"
+   }
+  },
+  {
+   "id": "planted/finding/10",
+   "verdict": {
+    "kind": "caught",
+    "bug": "saved-lost"
+   }
+  }
+ ]
+}
