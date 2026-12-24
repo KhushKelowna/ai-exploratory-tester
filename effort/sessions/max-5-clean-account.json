@@ -1,0 +1,26 @@
+{
+ "effort": "max",
+ "repeat": 5,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T16:01:10.389Z",
+ "appCommit": "7efa1a7052d159e2c07feecf936f929a0d6b9e8b",
+ "brief": 2,
+ "session": {
+  "calls": 40,
+  "steps": 167,
+  "reports": [],
+  "charter": "account",
+  "title": "Cancelling and your things",
+  "summary": "No bugs found in 40 uses, so none filed.\n\n**Tested:** bookings (validation, profile prefill, ordering, cart emptying), cancelling (full and half refunds, start-day block, mixed dates, keeping a booking), saved items, profile, and persistence after reload, including emptied states. Spot-checked date, duration, stock, promo and delivery limits, search capitals and spaces, and sort paging.\n\n**Not reached:** category filtering, description search, FIRST20 at exactly $100, zero days or quantity, successful cart-line merging.",
+  "turns": 41,
+  "durationMs": 153431,
+  "tokens": {
+   "input": 31379,
+   "cached": 635496,
+   "output": 19340
+  },
+  "listPriceUsd": 0.3823016
+ },
+ "verdicts": []
+}
