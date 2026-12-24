@@ -5,7 +5,7 @@ import { compareLevels } from "../src/lib/effort.ts";
 import { effortPage } from "../src/lib/effort-page.ts";
 import { scoreRound } from "../src/lib/score.ts";
 import { resultsPage, type Round } from "../src/lib/site.ts";
-import { at, listRounds, readAnswerKey, readEffortSessions, readFinding, readRulings, readRuns, readVerdicts } from "./files.ts";
+import { at, listRounds, readAnswerKey, readEffortSessions, readFinding, readTitles, readRulings, readRuns, readVerdicts } from "./files.ts";
 
 const key = await readAnswerKey();
 const rounds: Round[] = [];
@@ -22,7 +22,7 @@ await mkdir(at("site/app"), { recursive: true });
 await writeFile(at("site/app/index.html"), await buildApp());
 const style = await readFile(at("src/lib/site.css"), "utf8");
 const sessions = await readEffortSessions();
-const levels = compareLevels(sessions, key);
+const levels = compareLevels(sessions, key, await readTitles());
 await writeFile(at("site/index.html"), resultsPage(rounds, key, style, levels.length > 0));
 if (levels.length > 0) {
   await mkdir(at("site/effort"), { recursive: true });

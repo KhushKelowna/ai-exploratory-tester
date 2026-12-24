@@ -104,6 +104,11 @@ How the demo app, the answer key, the explorer and the scorer must behave. Test 
 - **REQ-EFFORT-007** Usage is shown as what the sessions would cost at API list prices, with tokens and
   time. The page says the runs used a plan and were not billed that way.
 - **REQ-EFFORT-008** Every repeat's result is shown next to the average, so the spread is visible.
+- **REQ-EFFORT-009** Replay stays the official count ("proved"). Next to it stands how many planted bugs
+  were *described*: proved, or named in the title of a report replay couldn't credit. Titles are matched
+  by the patterns in `effort/titles.yaml`, which Claude wrote after reading those reports. For an
+  undecided report the match must be one of the bugs replay suspects. A report that matches nothing is
+  counted as unexplained.
 
 ## Results page (REQ-SITE)
 

@@ -1,0 +1,20 @@
+# Which planted bug a report's title names (REQ-EFFORT-009). Used only for reports that replay could not
+# credit, and never for the official count. Written by Claude after reading every such report.
+- { bug: keep-cancels, pattern: '"Keep".*cancels the booking' }
+- { bug: cart-over-stock, pattern: '(above|past|over|more than).*stock' }
+- { bug: price-sort-text, pattern: 'pric.*(sort|low to high)|sorts? .*prices' }
+- { bug: address-optional, pattern: 'address' }
+- { bug: past-date, pattern: 'start(ing| date)?.*(past|before today|yesterday)' }
+- { bug: late-refund-full, pattern: 'full refund' }
+- { bug: badge-counts-lines, pattern: 'counts lines' }
+- { bug: cart-not-cleared, pattern: "cart.*(not|isn't) (emptied|cleared)" }
+- { bug: email-no-domain, pattern: 'email.*domain' }
+- { bug: free-delivery-before-discount, pattern: 'free delivery' }
+- { bug: count-ignores-filter, pattern: 'count.*(categor|filter)' }
+- { bug: weekly-boundary, pattern: '7 days|7-day|weekly' }
+- { bug: promo-unlabelled, pattern: 'promo code (text )?(field|box).*label' }
+- { bug: saved-lost, pattern: 'saved items.*(lost|gone)' }
+- { bug: delivery-untaxed, pattern: 'tax.*delivery' }
+- { bug: promo-stacks, pattern: 'same promo code' }
+- { bug: search-case, pattern: 'search.*capital' }
+- { bug: filter-keeps-page, pattern: 'keeps? the (current|old|same) page' }

@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
 import { z } from "zod";
 import { parseAnswerKey, type PlantedBug } from "../src/lib/answer-key.ts";
-import { EffortSessionSchema, type EffortSession } from "../src/lib/effort.ts";
+import { EffortSessionSchema, TitlesSchema, type EffortSession, type Titles } from "../src/lib/effort.ts";
 import { RunSchema, type Run } from "../src/lib/run-file.ts";
 import { JudgedSchema, RulingSchema, type Judged, type Ruling } from "../src/lib/score.ts";
 
@@ -48,4 +48,9 @@ const FindingSchema = z.strictObject({ title: z.string().min(1), text: z.array(z
 /** What the effort comparison found, written by a person or Claude after reading the numbers. */
 export async function readFinding(): Promise<z.infer<typeof FindingSchema>> {
   return FindingSchema.parse(parse(await readFile(at("effort/finding.yaml"), "utf8")));
+}
+
+/** The patterns that say which bug a report's title names (REQ-EFFORT-009). */
+export async function readTitles(): Promise<Titles> {
+  return TitlesSchema.parse(parse(await readFile(at("effort/titles.yaml"), "utf8")));
 }

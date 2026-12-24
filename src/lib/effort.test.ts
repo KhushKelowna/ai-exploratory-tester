@@ -4,7 +4,7 @@ import { parse } from "yaml";
 import { parseAnswerKey } from "./answer-key.ts";
 import { EFFORTS } from "./claude-run.ts";
 import { effortPage } from "./effort-page.ts";
-import { compareLevels, completeRepeats, effortText, planJobs, wasInterrupted, type EffortJob, type EffortSession } from "./effort.ts";
+import { compareLevels, completeRepeats, effortText, namedBug, planJobs, wasInterrupted, type EffortJob, type EffortSession } from "./effort.ts";
 
 const key = parseAnswerKey(parse(readFileSync(new URL("../../answer-key/bugs.yaml", import.meta.url), "utf8")));
 const session = (job: EffortJob, extra: Partial<EffortSession> = {}): EffortSession => ({
@@ -27,7 +27,7 @@ describe("the plan", () => {
     expect(completeRepeats(all)).toEqual([1, 2]);
     expect(completeRepeats(all.slice(0, -1))).toEqual([1]);
     expect(completeRepeats([])).toEqual([]);
-    expect(compareLevels([], key)).toEqual([]);
+    expect(compareLevels([], key, [])).toEqual([]);
   });
 });
 
@@ -48,7 +48,7 @@ describe("the comparison", () => {
         ? { verdicts: [{ id: "planted/cart/1", verdict: { kind: "caught", bug: "past-date" } }, { id: "planted/cart/2", verdict: { kind: "caught", bug: "past-date" } }, { id: "planted/cart/3", verdict: { kind: "false-alarm", why: "same-in-clean-app" } }] }
         : {}),
     );
-    const levels = compareLevels(all, key);
+    const levels = compareLevels(all, key, []);
     expect(levels.map((l) => l.effort)).toEqual([...EFFORTS]);
     const max = levels.at(-1);
     expect(max?.repeats.map((r) => r.score.caught.length)).toEqual([0, 1]);
@@ -61,13 +61,25 @@ describe("the comparison", () => {
 
 describe("the page", () => {
   it("REQ-EFFORT-007, REQ-EFFORT-008: shows every repeat and says usage wasn't billed", () => {
-    const levels = compareLevels(planJobs(2).map((j) => session(j)), key);
+    const levels = compareLevels(planJobs(2).map((j) => session(j)), key, []);
     const html = effortPage(levels, key, "claude-sonnet-5-6", { title: "A <b>finding</b>", text: ["Why."] }, "");
     expect(html).toContain("A &lt;b&gt;finding&lt;/b&gt;");
-    expect(html).toContain("0 of 20 caught in 2 repeats");
+    expect(html).toContain("0 of 20 proved in 2 repeats");
     expect(html).toContain("weren't billed that way");
     expect(html).toContain("80 sessions in all");
     expect(html.match(/<i><\/i>/g)).toHaveLength(10);
     expect(() => effortPage([], key, "x", { title: "t", text: ["t"] }, "")).toThrow("No repeat");
+  });
+});
+
+describe("bugs a report describes", () => {
+  it("REQ-EFFORT-009: credits a title only when replay still suspects that bug", () => {
+    const titles = [{ bug: "address-optional" as const, pattern: "address" }];
+    const undecided = (bugs: ("address-optional" | "past-date")[]) => ({ kind: "undecided" as const, why: "several-bugs" as const, bugs });
+    expect(namedBug("Booked with no Address", undecided(["past-date", "address-optional"]), titles)).toBe("address-optional");
+    expect(namedBug("Booked with no address", undecided(["past-date"]), titles)).toBeNull();
+    expect(namedBug("Booked with no address", { kind: "false-alarm", why: "same-in-clean-app" }, titles)).toBe("address-optional");
+    expect(namedBug("Something else", { kind: "false-alarm", why: "same-in-clean-app" }, titles)).toBeNull();
+    expect(namedBug("Something else", { kind: "caught", bug: "past-date" }, titles)).toBe("past-date");
   });
 });

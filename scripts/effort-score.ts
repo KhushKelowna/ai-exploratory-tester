@@ -7,7 +7,7 @@ import { parseArgs } from "node:util";
 import { Driver } from "../src/browser/driver.ts";
 import { judgeReport } from "../src/browser/judge-report.ts";
 import { compareLevels, effortText, jobName } from "../src/lib/effort.ts";
-import { at, readAnswerKey, readEffortSessions } from "./files.ts";
+import { at, readAnswerKey, readEffortSessions, readTitles } from "./files.ts";
 
 const { values } = parseArgs({ options: { check: { type: "boolean", default: false }, level: { type: "string" }, half: { type: "string" } } });
 const sessions = await readEffortSessions();
@@ -24,7 +24,7 @@ if (values.check) {
     await shared.browser.close();
   }
 }
-const text = effortText(compareLevels(sessions, await readAnswerKey()));
+const text = effortText(compareLevels(sessions, await readAnswerKey(), await readTitles()));
 await mkdir(at("reports"), { recursive: true });
 await writeFile(at("reports/effort.md"), text);
 console.log(text);
