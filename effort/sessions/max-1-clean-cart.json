@@ -1,0 +1,26 @@
+{
+ "effort": "max",
+ "repeat": 1,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T01:35:23.577Z",
+ "appCommit": "e933ae4e9c3ba7d59d16f8e93b721ed975fc82dc",
+ "brief": 2,
+ "session": {
+  "calls": 40,
+  "steps": 141,
+  "reports": [],
+  "charter": "cart",
+  "title": "Renting and the cart",
+  "summary": "No bugs filed; I used all 40 uses. Dates, length and stock limits, weekly discount, line merging, promos, delivery, tax, checkout, profile fill, a full refund, search, sorting and saved items behaved.\n\nOne judgement call: FIRST20 worked again after a booking had used it. I read \"used once\" as once per booking; if it means once ever, that's a bug.\n\nNot checked: exactly $150 after discount, confirming a half refund, the two-day cancellation boundary, high-to-low sort, category filtering.",
+  "turns": 41,
+  "durationMs": 132910,
+  "tokens": {
+   "input": 28239,
+   "cached": 610601,
+   "output": 16610
+  },
+  "listPriceUsd": 0.3399561
+ },
+ "verdicts": []
+}

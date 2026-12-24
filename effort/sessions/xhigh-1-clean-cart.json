@@ -1,0 +1,26 @@
+{
+ "effort": "xhigh",
+ "repeat": 1,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T01:34:57.001Z",
+ "appCommit": "e933ae4e9c3ba7d59d16f8e93b721ed975fc82dc",
+ "brief": 2,
+ "session": {
+  "calls": 40,
+  "steps": 156,
+  "reports": [],
+  "charter": "cart",
+  "title": "Renting and the cart",
+  "summary": "No bugs filed: everything I tried followed the rules.\n\n**Tested:** rental date, length and quantity limits, weekly discount, line merging, both promo codes, the $100 and $150 thresholds, tax and totals, checkout validation, booking and reloading. Spot-checked cancelling, search, sort, category, saving and profile pre-fill.\n\n**Not tried:** \"One less\", removing a promo code, over-stock quantity with nothing already in the cart, confirming a half refund, unsaving and a full screen-reader label check.",
+  "turns": 41,
+  "durationMs": 109910,
+  "tokens": {
+   "input": 25394,
+   "cached": 512274,
+   "output": 12603
+  },
+  "listPriceUsd": 0.2786853999999999
+ },
+ "verdicts": []
+}
