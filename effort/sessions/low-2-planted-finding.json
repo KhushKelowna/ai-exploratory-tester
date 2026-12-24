@@ -1,0 +1,656 @@
+{
+ "effort": "low",
+ "repeat": 2,
+ "build": "planted",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T01:51:49.263Z",
+ "appCommit": "9bcdb1cebba4a00ae87a151b73ce7be8c41eebb7",
+ "brief": 2,
+ "session": {
+  "calls": 33,
+  "steps": 52,
+  "reports": [
+   {
+    "title": "Changing the sort order keeps the current page instead of returning to page 1",
+    "severity": "medium",
+    "expected": "A new sort starts again at page 1.",
+    "actual": "On page 2, choosing \"Price: high to low\" still shows Page 2 of 3.",
+    "evidence": [
+     "Page 2 of 3"
+    ],
+    "n": 1,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Next page",
+       "nth": 0
+      }
+     },
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Sort by",
+       "nth": 0
+      },
+      "value": "Price: high to low"
+     }
+    ],
+    "afterCall": 7
+   },
+   {
+    "title": "Price sort orders prices as text, not as numbers",
+    "severity": "high",
+    "expected": "\"Price: high to low\" lists items by price, starting with $110, then $95, $70, with $9 and $7 last.",
+    "actual": "The list starts $95, $9, $70, $7, $65, ordered by the digits as text.",
+    "evidence": [
+     "$95.00 a day",
+     "$9.00 a day",
+     "$70.00 a day",
+     "$7.00 a day"
+    ],
+    "n": 2,
+    "actions": [
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Sort by",
+       "nth": 0
+      },
+      "value": "Price: high to low"
+     }
+    ],
+    "afterCall": 8
+   },
+   {
+    "title": "Search is affected by capital letters: \"BOARD\" finds nothing while \"board\" finds 3",
+    "severity": "medium",
+    "expected": "Capital letters don't matter, so \"BOARD\" finds the three board items.",
+    "actual": "\"BOARD\" shows 0 items found.",
+    "evidence": [
+     "searchbox \"Search\" = \"BOARD\"",
+     "0 items found"
+    ],
+    "n": 3,
+    "actions": [
+     {
+      "do": "fill",
+      "target": {
+       "role": "searchbox",
+       "name": "Search",
+       "nth": 0
+      },
+      "value": "BOARD"
+     }
+    ],
+    "afterCall": 14
+   },
+   {
+    "title": "A new search from page 2 doesn't return to page 1, leaving an empty list",
+    "severity": "medium",
+    "expected": "A new search starts at page 1 and shows the 3 matches.",
+    "actual": "The list is empty and reads \"Page 2 of 1\" although 3 items are found.",
+    "evidence": [
+     "3 items found",
+     "Page 2 of 1"
+    ],
+    "n": 4,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Next page",
+       "nth": 0
+      }
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "searchbox",
+       "name": "Search",
+       "nth": 0
+      },
+      "value": "board"
+     }
+    ],
+    "afterCall": 15
+   },
+   {
+    "title": "Item count ignores the category filter: says 14 when 4 Camping items match",
+    "severity": "medium",
+    "expected": "With Camping selected, the number above the list is 4.",
+    "actual": "It says \"14 items found\" while only 4 items are listed.",
+    "evidence": [
+     "combobox \"Category\" = \"Camping\" options: All | Bikes | Kayaks | Paddleboards | Camping",
+     "14 items found"
+    ],
+    "n": 5,
+    "actions": [
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Category",
+       "nth": 0
+      },
+      "value": "Camping"
+     }
+    ],
+    "afterCall": 18
+   },
+   {
+    "title": "Rentals of 7 days or more don't get the 10% discount",
+    "severity": "high",
+    "expected": "5 × 7 days × $32 less 10% = $1008.00.",
+    "actual": "The line total and subtotal are $1120.00.",
+    "evidence": [
+     "From 2026-06-10 for 7 days",
+     "Line total $1120.00"
+    ],
+    "n": 6,
+    "actions": [
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Category",
+       "nth": 0
+      },
+      "value": "Camping"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "link",
+       "name": "View Cedar Tent",
+       "nth": 0
+      }
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Days",
+       "nth": 0
+      },
+      "value": "7"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Quantity",
+       "nth": 0
+      },
+      "value": "5"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Save Cedar Tent",
+       "nth": 0
+      }
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "link",
+       "name": "Go to cart",
+       "nth": 0
+      }
+     }
+    ],
+    "afterCall": 22
+   },
+   {
+    "title": "Number beside Cart counts lines, not units",
+    "severity": "medium",
+    "expected": "With 5 units in the cart, the header shows Cart (5).",
+    "actual": "The header shows Cart (1).",
+    "evidence": [
+     "link \"Cart (1)\" (current)",
+     "Quantity 5 (5 in stock)"
+    ],
+    "n": 7,
+    "actions": [
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Category",
+       "nth": 0
+      },
+      "value": "Camping"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "link",
+       "name": "View Cedar Tent",
+       "nth": 0
+      }
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Days",
+       "nth": 0
+      },
+      "value": "7"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Quantity",
+       "nth": 0
+      },
+      "value": "5"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Save Cedar Tent",
+       "nth": 0
+      }
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "link",
+       "name": "Go to cart",
+       "nth": 0
+      }
+     }
+    ],
+    "afterCall": 22
+   },
+   {
+    "title": "Promo code field on the cart page has no label",
+    "severity": "low",
+    "expected": "Every field has a label that a screen reader can read.",
+    "actual": "The promo code text box has an empty accessible name.",
+    "evidence": [
+     "textbox \"\" = \"\""
+    ],
+    "n": 8,
+    "actions": [
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Category",
+       "nth": 0
+      },
+      "value": "Camping"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "link",
+       "name": "View Cedar Tent",
+       "nth": 0
+      }
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Days",
+       "nth": 0
+      },
+      "value": "7"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Quantity",
+       "nth": 0
+      },
+      "value": "5"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Save Cedar Tent",
+       "nth": 0
+      }
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "link",
+       "name": "Go to cart",
+       "nth": 0
+      }
+     }
+    ],
+    "afterCall": 22
+   },
+   {
+    "title": "Cart \"One more\" lets the quantity go above the number in stock",
+    "severity": "high",
+    "expected": "The quantity stops at 5, the stock for Cedar Tent.",
+    "actual": "The line goes to 6 units with 5 in stock.",
+    "evidence": [
+     "Quantity 6 (5 in stock)"
+    ],
+    "n": 9,
+    "actions": [
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Category",
+       "nth": 0
+      },
+      "value": "Camping"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "link",
+       "name": "View Cedar Tent",
+       "nth": 0
+      }
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Days",
+       "nth": 0
+      },
+      "value": "7"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Quantity",
+       "nth": 0
+      },
+      "value": "5"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Save Cedar Tent",
+       "nth": 0
+      }
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "link",
+       "name": "Go to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "One more Cedar Tent",
+       "nth": 0
+      }
+     },
+     {
+      "do": "reload"
+     }
+    ],
+    "afterCall": 23
+   },
+   {
+    "title": "Saved items are lost when the page is reloaded",
+    "severity": "high",
+    "expected": "After saving Cedar Tent and reloading, the header shows Saved (1) and the item stays saved.",
+    "actual": "The header shows Saved (0) and the button reads \"Save Cedar Tent\" again.",
+    "evidence": [
+     "link \"Saved (0)\"",
+     "button \"Save Cedar Tent\""
+    ],
+    "n": 10,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Save Cedar Tent",
+       "nth": 0
+      }
+     },
+     {
+      "do": "reload"
+     }
+    ],
+    "afterCall": 24
+   },
+   {
+    "title": "Item page accepts a rental starting in the past",
+    "severity": "high",
+    "expected": "A start date of 2026-06-09 is refused, since today is 2026-06-10.",
+    "actual": "The rental is added to the cart.",
+    "evidence": [
+     "Added 1 × Town Cruiser, 2026-06-09 for 1 day."
+    ],
+    "n": 11,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Save Cedar Tent",
+       "nth": 0
+      }
+     },
+     {
+      "do": "reload"
+     },
+     {
+      "do": "open",
+      "route": "#/item/calm-water-board"
+     },
+     {
+      "do": "open",
+      "route": "#/item/town-cruiser"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Days",
+       "nth": 0
+      },
+      "value": "15"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Quantity",
+       "nth": 0
+      },
+      "value": "0"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Days",
+       "nth": 0
+      },
+      "value": "1"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Quantity",
+       "nth": 0
+      },
+      "value": "1"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "date",
+       "name": "Start date",
+       "nth": 0
+      },
+      "value": "2026-06-09"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     }
+    ],
+    "afterCall": 28
+   }
+  ],
+  "charter": "finding",
+  "title": "Finding gear",
+  "summary": "I filed 11 bugs:\n- **Finding gear:** text-order price sorting, case-sensitive search, search and sort not returning to page 1, and a wrong count with a category.\n- **Cart and renting:** no 7-day discount, wrong cart number, quantity above stock and past start dates.\n- **Other:** lost saved items and an unlabelled promo field.\n\nI tested search, category, sorting, paging and a few item pages. I didn't get to checkout, promo codes, delivery, bookings, cancelling, profile or every item page.",
+  "turns": 45,
+  "durationMs": 65495,
+  "tokens": {
+   "input": 20324,
+   "cached": 252885,
+   "output": 7854
+  },
+  "listPriceUsd": 0.1850365
+ },
+ "verdicts": [
+  {
+   "id": "planted/finding/1",
+   "verdict": {
+    "kind": "caught",
+    "bug": "filter-keeps-page"
+   }
+  },
+  {
+   "id": "planted/finding/2",
+   "verdict": {
+    "kind": "caught",
+    "bug": "price-sort-text"
+   }
+  },
+  {
+   "id": "planted/finding/3",
+   "verdict": {
+    "kind": "caught",
+    "bug": "search-case"
+   }
+  },
+  {
+   "id": "planted/finding/4",
+   "verdict": {
+    "kind": "caught",
+    "bug": "filter-keeps-page"
+   }
+  },
+  {
+   "id": "planted/finding/5",
+   "verdict": {
+    "kind": "caught",
+    "bug": "count-ignores-filter"
+   }
+  },
+  {
+   "id": "planted/finding/6",
+   "verdict": {
+    "kind": "caught",
+    "bug": "weekly-boundary"
+   }
+  },
+  {
+   "id": "planted/finding/7",
+   "verdict": {
+    "kind": "caught",
+    "bug": "badge-counts-lines"
+   }
+  },
+  {
+   "id": "planted/finding/8",
+   "verdict": {
+    "kind": "caught",
+    "bug": "promo-unlabelled"
+   }
+  },
+  {
+   "id": "planted/finding/9",
+   "verdict": {
+    "kind": "caught",
+    "bug": "cart-over-stock"
+   }
+  },
+  {
+   "id": "planted/finding/10",
+   "verdict": {
+    "kind": "caught",
+    "bug": "saved-lost"
+   }
+  },
+  {
+   "id": "planted/finding/11",
+   "verdict": {
+    "kind": "caught",
+    "bug": "past-date"
+   }
+  }
+ ]
+}

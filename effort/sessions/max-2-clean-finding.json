@@ -1,0 +1,26 @@
+{
+ "effort": "max",
+ "repeat": 2,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T01:54:34.071Z",
+ "appCommit": "9bcdb1cebba4a00ae87a151b73ce7be8c41eebb7",
+ "brief": 2,
+ "session": {
+  "calls": 40,
+  "steps": 84,
+  "reports": [],
+  "charter": "finding",
+  "title": "Finding gear",
+  "summary": "I found no bugs, so I filed none. I tested search (capitals, spaces, descriptions, no matches), combined filtering and sorting, page resets, all 14 item pages against the list, saving, reload, rental limits and weekly discounts. Everything I checked followed the rules.\n\nI didn't try the Camping filter on its own, pages 2–3 sorted low to high, Previous page, exactly 6 or 7 results, the cart page, checkout, bookings, cancelling or profile. I've used all 40 app uses.",
+  "turns": 41,
+  "durationMs": 111154,
+  "tokens": {
+   "input": 24905,
+   "cached": 461043,
+   "output": 13818
+  },
+  "listPriceUsd": 0.28377230000000003
+ },
+ "verdicts": []
+}

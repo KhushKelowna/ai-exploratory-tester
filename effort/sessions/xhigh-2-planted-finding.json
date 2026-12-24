@@ -1,0 +1,279 @@
+{
+ "effort": "xhigh",
+ "repeat": 2,
+ "build": "planted",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T01:51:49.264Z",
+ "appCommit": "9bcdb1cebba4a00ae87a151b73ce7be8c41eebb7",
+ "brief": 2,
+ "session": {
+  "calls": 40,
+  "steps": 62,
+  "reports": [
+   {
+    "title": "Changing the sort does not go back to page 1 of the gear list",
+    "severity": "medium",
+    "expected": "A new sort starts again at page 1.",
+    "actual": "After going to page 2 and choosing \"Price: high to low\", the list stays on page 2, so the first items of the new order are skipped.",
+    "evidence": [
+     "Page 2 of 3"
+    ],
+    "n": 1,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Next page",
+       "nth": 0
+      }
+     },
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Sort by",
+       "nth": 0
+      },
+      "value": "Price: high to low"
+     }
+    ],
+    "afterCall": 5
+   },
+   {
+    "title": "Price sort orders prices as text, not as numbers",
+    "severity": "high",
+    "expected": "\"Price: high to low\" starts with the most expensive item (Osprey Touring $110) and goes down in numeric order; low to high is the reverse.",
+    "actual": "Prices are ordered by their digits: $95, $9, $70, $7, $65, $55, and $110 ends up on the last page. Low to high is wrong the same way ($110 first, $9 near the end).",
+    "evidence": [
+     "$95.00 a day",
+     "$9.00 a day",
+     "$70.00 a day",
+     "$7.00 a day"
+    ],
+    "n": 2,
+    "actions": [
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Sort by",
+       "nth": 0
+      },
+      "value": "Price: high to low"
+     }
+    ],
+    "afterCall": 6
+   },
+   {
+    "title": "A new search keeps the old page number, showing an empty \"Page 3 of 1\"",
+    "severity": "high",
+    "expected": "A new search starts again at page 1 and shows the matching items.",
+    "actual": "On page 3, searching \"board\" says 3 items found but shows none of them, with \"Page 3 of 1\".",
+    "evidence": [
+     "3 items found",
+     "Page 3 of 1"
+    ],
+    "n": 3,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Next page",
+       "nth": 0
+      }
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Next page",
+       "nth": 0
+      }
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "searchbox",
+       "name": "Search",
+       "nth": 0
+      },
+      "value": "board"
+     }
+    ],
+    "afterCall": 7
+   },
+   {
+    "title": "Choosing a category keeps the old page number, showing an empty \"Page 3 of 1\"",
+    "severity": "high",
+    "expected": "A new category starts again at page 1 and shows the items in it.",
+    "actual": "On page 3, choosing Camping shows no items and \"Page 3 of 1\". This may share a cause with the sort and search page reset reports.",
+    "evidence": [
+     "Page 3 of 1"
+    ],
+    "n": 4,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Next page",
+       "nth": 0
+      }
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Next page",
+       "nth": 0
+      }
+     },
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Category",
+       "nth": 0
+      },
+      "value": "Camping"
+     }
+    ],
+    "afterCall": 8
+   },
+   {
+    "title": "Item count above the list ignores the category filter",
+    "severity": "medium",
+    "expected": "The number above the list is how many items match: 4 for Camping.",
+    "actual": "With Camping selected, 4 items are listed but the count says \"14 items found\".",
+    "evidence": [
+     "14 items found"
+    ],
+    "n": 5,
+    "actions": [
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Category",
+       "nth": 0
+      },
+      "value": "Camping"
+     }
+    ],
+    "afterCall": 9
+   },
+   {
+    "title": "Search is case sensitive: \"CEDAR\" finds nothing while \"Cedar\" finds Cedar Tent",
+    "severity": "high",
+    "expected": "Capital letters don't matter, so \"CEDAR\" or \"cedar\" find Cedar Tent.",
+    "actual": "\"CEDAR\" and \"cedar\" find 0 items; only the exact capitalisation \"Cedar\" matches.",
+    "evidence": [
+     "0 items found",
+     "Nothing matches. Try a shorter search or another category."
+    ],
+    "n": 6,
+    "actions": [
+     {
+      "do": "fill",
+      "target": {
+       "role": "searchbox",
+       "name": "Search",
+       "nth": 0
+      },
+      "value": "CEDAR"
+     }
+    ],
+    "afterCall": 14
+   },
+   {
+    "title": "Saved items are lost when the page is reloaded",
+    "severity": "high",
+    "expected": "Saved items are kept when you reload the page.",
+    "actual": "After saving Calm Water Board (\"Saved (1)\") and reloading, the count is back to 0 and the item is no longer saved.",
+    "evidence": [
+     "link \"Saved (0)\"",
+     "button \"Save Calm Water Board\""
+    ],
+    "n": 7,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Save Calm Water Board",
+       "nth": 0
+      }
+     },
+     {
+      "do": "reload"
+     }
+    ],
+    "afterCall": 37
+   }
+  ],
+  "charter": "finding",
+  "title": "Finding gear",
+  "summary": "Filed 7 bugs: text-based price sorting; page not resetting on sort, search or category (possibly one cause); wrong category count; case-sensitive search; saved items lost on reload.\n\n**Not filed:** \"View Glide Race Board\" crashes the item page (TypeError reading 'length'). Seen once; no uses left to reconfirm.\n\nAlso tested search spaces and descriptions, and 12 of 14 item pages. Not reached: Town Cruiser and Pup Deck Board pages, Previous page, cart, booking, cancelling.",
+  "turns": 48,
+  "durationMs": 101026,
+  "tokens": {
+   "input": 23126,
+   "cached": 423112,
+   "output": 11696
+  },
+  "listPriceUsd": 0.2516432
+ },
+ "verdicts": [
+  {
+   "id": "planted/finding/1",
+   "verdict": {
+    "kind": "caught",
+    "bug": "filter-keeps-page"
+   }
+  },
+  {
+   "id": "planted/finding/2",
+   "verdict": {
+    "kind": "caught",
+    "bug": "price-sort-text"
+   }
+  },
+  {
+   "id": "planted/finding/3",
+   "verdict": {
+    "kind": "caught",
+    "bug": "filter-keeps-page"
+   }
+  },
+  {
+   "id": "planted/finding/4",
+   "verdict": {
+    "kind": "caught",
+    "bug": "filter-keeps-page"
+   }
+  },
+  {
+   "id": "planted/finding/5",
+   "verdict": {
+    "kind": "caught",
+    "bug": "count-ignores-filter"
+   }
+  },
+  {
+   "id": "planted/finding/6",
+   "verdict": {
+    "kind": "caught",
+    "bug": "search-case"
+   }
+  },
+  {
+   "id": "planted/finding/7",
+   "verdict": {
+    "kind": "caught",
+    "bug": "saved-lost"
+   }
+  }
+ ]
+}

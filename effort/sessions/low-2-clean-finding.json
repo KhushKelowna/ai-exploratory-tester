@@ -1,0 +1,26 @@
+{
+ "effort": "low",
+ "repeat": 2,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T01:53:19.072Z",
+ "appCommit": "9bcdb1cebba4a00ae87a151b73ce7be8c41eebb7",
+ "brief": 2,
+ "session": {
+  "calls": 37,
+  "steps": 72,
+  "reports": [],
+  "charter": "finding",
+  "title": "Finding gear",
+  "summary": "I found no bugs, so I filed nothing.\n\n**Tested:** search (case, outer spaces, descriptions, no matches), category, all sorts, combinations, paging and page reset, item pages opened via View, saving with reload, and date, day and stock limits plus one cart total.\n\n**Not covered:** not every item page (e.g. Osprey's neighbours were sampled, not exhaustively compared with the list), promo codes, delivery, checkout, bookings, cancelling, profile and screen-reader labels beyond what I saw.",
+  "turns": 38,
+  "durationMs": 45641,
+  "tokens": {
+   "input": 16725,
+   "cached": 173406,
+   "output": 4883
+  },
+  "listPriceUsd": 0.1329986
+ },
+ "verdicts": []
+}

@@ -1,0 +1,290 @@
+{
+ "effort": "medium",
+ "repeat": 2,
+ "build": "planted",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T01:51:49.264Z",
+ "appCommit": "9bcdb1cebba4a00ae87a151b73ce7be8c41eebb7",
+ "brief": 2,
+ "session": {
+  "calls": 39,
+  "steps": 71,
+  "reports": [
+   {
+    "title": "Changing the sort does not return the list to page 1",
+    "severity": "medium",
+    "expected": "A new sort starts again at page 1.",
+    "actual": "On page 2, choosing \"Price: high to low\" re-sorts but stays on page 2 of 3.",
+    "evidence": [
+     "Page 2 of 3"
+    ],
+    "n": 1,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Next page",
+       "nth": 0
+      }
+     },
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Sort by",
+       "nth": 0
+      },
+      "value": "Price: high to low"
+     }
+    ],
+    "afterCall": 4
+   },
+   {
+    "title": "Sort by price puts $110 item as the cheapest",
+    "severity": "high",
+    "expected": "\"Price: low to high\" lists items in ascending price, with $110 last.",
+    "actual": "Osprey Touring at $110 is listed first, before the $12 item; prices appear to be compared as text.",
+    "evidence": [
+     "heading \"Osprey Touring\"",
+     "$110.00 a day",
+     "heading \"North Sleeping Bag\"",
+     "$12.00 a day"
+    ],
+    "n": 2,
+    "actions": [
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Sort by",
+       "nth": 0
+      },
+      "value": "Price: low to high"
+     }
+    ],
+    "afterCall": 6
+   },
+   {
+    "title": "Search is case-sensitive: \"cedar\" does not find Cedar Tent",
+    "severity": "high",
+    "expected": "Capital letters don't matter, so \"cedar\" finds Cedar Tent.",
+    "actual": "\"cedar\" gives 0 items, while \"Cedar\" finds Cedar Tent. \"TENT\" also finds nothing.",
+    "evidence": [
+     "searchbox \"Search\" = \"cedar\"",
+     "0 items found"
+    ],
+    "n": 3,
+    "actions": [
+     {
+      "do": "fill",
+      "target": {
+       "role": "searchbox",
+       "name": "Search",
+       "nth": 0
+      },
+      "value": "cedar"
+     }
+    ],
+    "afterCall": 13
+   },
+   {
+    "title": "Choosing a category on a later page leaves an empty \"Page 2 of 1\" list",
+    "severity": "medium",
+    "expected": "A new category starts again at page 1 and shows the matching items.",
+    "actual": "After going to page 2 and choosing Camping, no items are shown and the pager reads \"Page 2 of 1\".",
+    "evidence": [
+     "Page 2 of 1"
+    ],
+    "n": 4,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Next page",
+       "nth": 0
+      }
+     },
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Category",
+       "nth": 0
+      },
+      "value": "Camping"
+     }
+    ],
+    "afterCall": 16
+   },
+   {
+    "title": "Item count above the list ignores the category filter",
+    "severity": "medium",
+    "expected": "The number above the list is how many items match: 3 for Kayaks.",
+    "actual": "With Kayaks selected, 3 items are listed but it says \"14 items found\".",
+    "evidence": [
+     "14 items found"
+    ],
+    "n": 5,
+    "actions": [
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Category",
+       "nth": 0
+      },
+      "value": "Kayaks"
+     }
+    ],
+    "afterCall": 17
+   },
+   {
+    "title": "Glide Race Board item page is blank with a TypeError",
+    "severity": "high",
+    "expected": "Every item has its own page with description, price and stock.",
+    "actual": "Clicking \"View Glide Race Board\" shows only the menu and a page error, so it can't be rented.",
+    "evidence": [
+     "page error: TypeError: Cannot read properties of undefined (reading 'length')"
+    ],
+    "n": 6,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "link",
+       "name": "View Glide Race Board",
+       "nth": 0
+      }
+     }
+    ],
+    "afterCall": 23
+   },
+   {
+    "title": "Searching from page 2 stays on page 2 and hides the match",
+    "severity": "medium",
+    "expected": "A new search starts again at page 1 and shows the matching item.",
+    "actual": "Searching \"Volt\" from page 2 says \"1 item found\" but shows no item, with \"Page 2 of 1\".",
+    "evidence": [
+     "1 item found",
+     "Page 2 of 1"
+    ],
+    "n": 7,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Next page",
+       "nth": 0
+      }
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "searchbox",
+       "name": "Search",
+       "nth": 0
+      },
+      "value": "Volt"
+     }
+    ],
+    "afterCall": 30
+   },
+   {
+    "title": "Saved items are lost when the page is reloaded",
+    "severity": "high",
+    "expected": "Saved items are kept on reload, so it still shows Saved (1) with Cedar Tent saved.",
+    "actual": "After saving Cedar Tent and reloading, the count is back to Saved (0) and the item is unsaved.",
+    "evidence": [
+     "link \"Saved (0)\""
+    ],
+    "n": 8,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Save Cedar Tent",
+       "nth": 0
+      }
+     },
+     {
+      "do": "reload"
+     }
+    ],
+    "afterCall": 34
+   }
+  ],
+  "charter": "finding",
+  "title": "Finding gear",
+  "summary": "I filed 8 bugs: price sorting is wrong; search is case-sensitive; sort, category and search each keep the old page; the count ignores category; Glide Race Board's page crashes; saved items vanish on reload.\n\nTested search, categories, sorting, paging, saving and many item pages. Not checked: Loon Tandem, Ridge Runner, some other item pages, renting limits, cart, checkout, cancelling and profile.",
+  "turns": 48,
+  "durationMs": 70534,
+  "tokens": {
+   "input": 22088,
+   "cached": 324995,
+   "output": 7964
+  },
+  "listPriceUsd": 0.20037950000000002
+ },
+ "verdicts": [
+  {
+   "id": "planted/finding/1",
+   "verdict": {
+    "kind": "caught",
+    "bug": "filter-keeps-page"
+   }
+  },
+  {
+   "id": "planted/finding/2",
+   "verdict": {
+    "kind": "caught",
+    "bug": "price-sort-text"
+   }
+  },
+  {
+   "id": "planted/finding/3",
+   "verdict": {
+    "kind": "caught",
+    "bug": "search-case"
+   }
+  },
+  {
+   "id": "planted/finding/4",
+   "verdict": {
+    "kind": "caught",
+    "bug": "filter-keeps-page"
+   }
+  },
+  {
+   "id": "planted/finding/5",
+   "verdict": {
+    "kind": "caught",
+    "bug": "count-ignores-filter"
+   }
+  },
+  {
+   "id": "planted/finding/6",
+   "verdict": {
+    "kind": "caught",
+    "bug": "item-page-crash"
+   }
+  },
+  {
+   "id": "planted/finding/7",
+   "verdict": {
+    "kind": "caught",
+    "bug": "filter-keeps-page"
+   }
+  },
+  {
+   "id": "planted/finding/8",
+   "verdict": {
+    "kind": "caught",
+    "bug": "saved-lost"
+   }
+  }
+ ]
+}
