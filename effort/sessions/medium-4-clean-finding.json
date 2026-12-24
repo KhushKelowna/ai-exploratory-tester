@@ -1,0 +1,26 @@
+{
+ "effort": "medium",
+ "repeat": 4,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T06:39:50.384Z",
+ "appCommit": "2f7798fc4f066f535ab2ffc89a33b6f31004c4e8",
+ "brief": 2,
+ "session": {
+  "calls": 37,
+  "steps": 72,
+  "reports": [],
+  "charter": "finding",
+  "title": "Finding gear",
+  "summary": "I found no bugs in the gear-finding features, so I filed no reports.\n\n**Tested:** name and description search (capitals, outer spaces, no matches), all three sorts, category combined with search and sort, paging, page reset after a new sort, category or search, 13 item pages, saving, and one add-to-cart.\n\n**Not tested:** Volt Hill's add-to-cart, rental date, length and quantity limits, promo codes, delivery, checkout, cancelling and screen-reader labels. I opened all 14 item pages except none for price or stock mismatches.",
+  "turns": 38,
+  "durationMs": 45825,
+  "tokens": {
+   "input": 18016,
+   "cached": 168920,
+   "output": 5170
+  },
+  "listPriceUsd": 0.14058400000000001
+ },
+ "verdicts": []
+}

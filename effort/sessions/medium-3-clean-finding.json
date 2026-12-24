@@ -1,0 +1,26 @@
+{
+ "effort": "medium",
+ "repeat": 3,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T06:15:20.297Z",
+ "appCommit": "1f344ce90fcda1cc78814e59d607c07f5daa8e57",
+ "brief": 2,
+ "session": {
+  "calls": 36,
+  "steps": 82,
+  "reports": [],
+  "charter": "finding",
+  "title": "Finding gear",
+  "summary": "I found no bugs and filed none, using 36 of 40 actions.\n\nTested: search (capitals, spaces, descriptions), category and sort combined, counts, paging and page resets, item pages, saving and reload, cart stock cap, weekly discount, and rejection of past dates and 15 days.\n\nNot tested: promo codes, delivery threshold, checkout, profile, bookings, cancellation, screen-reader labels, or Town Cruiser, Drift Hammock and Ember Stove item pages.",
+  "turns": 37,
+  "durationMs": 55195,
+  "tokens": {
+   "input": 18414,
+   "cached": 263058,
+   "output": 5781
+  },
+  "listPriceUsd": 0.1576718
+ },
+ "verdicts": []
+}

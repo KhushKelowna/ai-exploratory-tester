@@ -1,0 +1,26 @@
+{
+ "effort": "max",
+ "repeat": 2,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T05:57:47.893Z",
+ "appCommit": "149e272e61bf47bc9d7a18b894665a883a503a35",
+ "brief": 2,
+ "session": {
+  "calls": 40,
+  "steps": 169,
+  "reports": [],
+  "charter": "cart",
+  "title": "Renting and the cart",
+  "summary": "I found no bugs, so I filed nothing. All 40 app uses are spent.\n\n**Tested:** date, length and stock limits, line merging, weekly discount, both promo codes, $100 and $150 thresholds, delivery, tax, cart, checkout, booking, cancellation and reload.\n\n**Judgement call:** LAKE10 was accepted again after a booking used it. I read \"used once\" as once per order; if it means once per customer, that's a bug.\n\n**Not tested:** category filter, high-to-low sort, description search, Saved and How it works pages, completing a half-refund cancellation.",
+  "turns": 41,
+  "durationMs": 194617,
+  "tokens": {
+   "input": 39021,
+   "cached": 689631,
+   "output": 26181
+  },
+  "listPriceUsd": 0.48669710000000005
+ },
+ "verdicts": []
+}

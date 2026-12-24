@@ -1,0 +1,26 @@
+{
+ "effort": "xhigh",
+ "repeat": 2,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T05:57:46.807Z",
+ "appCommit": "149e272e61bf47bc9d7a18b894665a883a503a35",
+ "brief": 2,
+ "session": {
+  "calls": 39,
+  "steps": 151,
+  "reports": [],
+  "charter": "cart",
+  "title": "Renting and the cart",
+  "summary": "I found no bugs, so I filed none. Dates, lengths, stock limits, cart merging, weekly discount, LAKE10/FIRST20, delivery at $150, tax, checkout validation, booking, refunds and reload persistence matched the rules where tested.\n\nOne question: FIRST20 could be applied to a new cart after earlier bookings used it. I read \"used once\" as not stacking; if it means once per customer, that's a bug.\n\nNot tested: category filtering, high-to-low sorting, How it works, double-clicking Place booking.",
+  "turns": 40,
+  "durationMs": 98519,
+  "tokens": {
+   "input": 23500,
+   "cached": 493721,
+   "output": 10509
+  },
+  "listPriceUsd": 0.24830610000000003
+ },
+ "verdicts": []
+}

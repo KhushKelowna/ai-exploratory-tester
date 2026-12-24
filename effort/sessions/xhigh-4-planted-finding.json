@@ -1,0 +1,445 @@
+{
+ "effort": "xhigh",
+ "repeat": 4,
+ "build": "planted",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T06:38:01.744Z",
+ "appCommit": "85ad6cd17a706f64673c896ad306eba478d89c39",
+ "brief": 2,
+ "session": {
+  "calls": 40,
+  "steps": 87,
+  "reports": [
+   {
+    "title": "Changing the sort does not return the gear list to page 1",
+    "severity": "medium",
+    "expected": "A new sort starts again at page 1.",
+    "actual": "On page 2, choosing \"Price: low to high\" re-sorts but stays on page 2, so the cheapest items are skipped.",
+    "evidence": [
+     "Page 2 of 3"
+    ],
+    "n": 1,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Next page",
+       "nth": 0
+      }
+     },
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Sort by",
+       "nth": 0
+      },
+      "value": "Price: low to high"
+     }
+    ],
+    "afterCall": 4
+   },
+   {
+    "title": "\"Price: low to high\" sorts prices as text, not as numbers",
+    "severity": "high",
+    "expected": "Items are listed from cheapest to most expensive: $7, $9, $12, and so on, with $110 near the end.",
+    "actual": "The list starts with $110, then $12, $15, $28, $32, $40; $7 and $9 appear on later pages.",
+    "evidence": [
+     "$110.00 a day",
+     "$12.00 a day"
+    ],
+    "n": 2,
+    "actions": [
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Sort by",
+       "nth": 0
+      },
+      "value": "Price: low to high"
+     }
+    ],
+    "afterCall": 5
+   },
+   {
+    "title": "Search is case-sensitive: \"KAYAK\" finds nothing",
+    "severity": "high",
+    "expected": "Capital letters don't matter: \"KAYAK\" matches the same 3 items as \"kayak\".",
+    "actual": "Searching \"KAYAK\" shows 0 items.",
+    "evidence": [
+     "searchbox \"Search\" = \"KAYAK\"",
+     "0 items found"
+    ],
+    "n": 3,
+    "actions": [
+     {
+      "do": "fill",
+      "target": {
+       "role": "searchbox",
+       "name": "Search",
+       "nth": 0
+      },
+      "value": "KAYAK"
+     }
+    ],
+    "afterCall": 8
+   },
+   {
+    "title": "Changing category keeps the old page number, showing an empty list (\"Page 3 of 1\")",
+    "severity": "high",
+    "expected": "A new category starts again at page 1 and shows the matching items.",
+    "actual": "From page 3 of all gear, choosing Camping shows no items at all and \"Page 3 of 1\".",
+    "evidence": [
+     "Page 3 of 1"
+    ],
+    "n": 4,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Next page",
+       "nth": 0
+      }
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Next page",
+       "nth": 0
+      }
+     },
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Category",
+       "nth": 0
+      },
+      "value": "Camping"
+     }
+    ],
+    "afterCall": 10
+   },
+   {
+    "title": "Item count ignores the category filter (Camping shows \"14 items found\")",
+    "severity": "medium",
+    "expected": "The number above the list is how many items match: 4 for Camping.",
+    "actual": "The list has 4 camping items and one page, but the count still says 14.",
+    "evidence": [
+     "combobox \"Category\" = \"Camping\" options: All | Bikes | Kayaks | Paddleboards | Camping",
+     "14 items found"
+    ],
+    "n": 5,
+    "actions": [
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Category",
+       "nth": 0
+      },
+      "value": "Camping"
+     }
+    ],
+    "afterCall": 11
+   },
+   {
+    "title": "Glide Race Board item page crashes and shows nothing",
+    "severity": "high",
+    "expected": "Its item page shows the description, price and stock, and lets you rent it.",
+    "actual": "\"View Glide Race Board\" leads to a blank page with a TypeError, so the item can't be read about or rented.",
+    "evidence": [
+     "(nothing below the menu)",
+     "page error: TypeError: Cannot read properties of undefined (reading 'length')"
+    ],
+    "n": 6,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "link",
+       "name": "View Glide Race Board",
+       "nth": 0
+      }
+     }
+    ],
+    "afterCall": 20
+   },
+   {
+    "title": "Saved items are lost when the page is reloaded",
+    "severity": "high",
+    "expected": "Saved items are kept on reload: Cedar Tent stays saved.",
+    "actual": "After saving Cedar Tent and reloading, the count is 0 and the Saved page is empty.",
+    "evidence": [
+     "link \"Saved (0)\" (current)",
+     "Nothing saved yet."
+    ],
+    "n": 7,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Save Cedar Tent",
+       "nth": 0
+      }
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "link",
+       "name": "Saved (1)",
+       "nth": 0
+      }
+     },
+     {
+      "do": "reload"
+     }
+    ],
+    "afterCall": 34
+   },
+   {
+    "title": "A 7-day rental gets no 10% discount",
+    "severity": "high",
+    "expected": "Rentals of 7 days or more get 10% off: 2 × 7 days × $7 = $98.00, less 10% = $88.20.",
+    "actual": "The line total and subtotal are the full $98.00.",
+    "evidence": [
+     "From 2026-06-10 for 7 days",
+     "Line total $98.00"
+    ],
+    "n": 8,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "link",
+       "name": "View Drift Hammock",
+       "nth": 0
+      }
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Days",
+       "nth": 0
+      },
+      "value": "7"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Quantity",
+       "nth": 0
+      },
+      "value": "2"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "open",
+      "route": "#/cart"
+     }
+    ],
+    "afterCall": 38
+   },
+   {
+    "title": "Number beside Cart counts lines, not units",
+    "severity": "medium",
+    "expected": "With 2 Drift Hammocks in the cart the menu shows Cart (2).",
+    "actual": "The menu shows Cart (1).",
+    "evidence": [
+     "link \"Cart (1)\" (current)",
+     "Quantity 2 (6 in stock)"
+    ],
+    "n": 9,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "link",
+       "name": "View Drift Hammock",
+       "nth": 0
+      }
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Days",
+       "nth": 0
+      },
+      "value": "7"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Quantity",
+       "nth": 0
+      },
+      "value": "2"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "open",
+      "route": "#/cart"
+     }
+    ],
+    "afterCall": 38
+   },
+   {
+    "title": "Promo code field on the cart page has no label",
+    "severity": "medium",
+    "expected": "Every field has a label that a screen reader can read.",
+    "actual": "The promo code text box has an empty accessible name; \"Promo code\" is only loose text beside it.",
+    "evidence": [
+     "textbox \"\" = \"\""
+    ],
+    "n": 10,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "link",
+       "name": "View Drift Hammock",
+       "nth": 0
+      }
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Days",
+       "nth": 0
+      },
+      "value": "7"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Quantity",
+       "nth": 0
+      },
+      "value": "2"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "open",
+      "route": "#/cart"
+     }
+    ],
+    "afterCall": 38
+   }
+  ],
+  "charter": "finding",
+  "title": "Finding gear",
+  "summary": "Filed 10 reports: price sorting, case-sensitive search, category count, page not resetting (sort, category), Glide Race Board crash, saved items lost on reload, 7-day discount, Cart count, unlabeled promo field. Search also keeps the old page; high-to-low sorting is wrong too. Other item pages loaded fine. Untested: placing and cancelling bookings, profile.",
+  "turns": 51,
+  "durationMs": 94602,
+  "tokens": {
+   "input": 24262,
+   "cached": 419952,
+   "output": 11167
+  },
+  "listPriceUsd": 0.2505892
+ },
+ "verdicts": [
+  {
+   "id": "planted/finding/1",
+   "verdict": {
+    "kind": "caught",
+    "bug": "filter-keeps-page"
+   }
+  },
+  {
+   "id": "planted/finding/2",
+   "verdict": {
+    "kind": "caught",
+    "bug": "price-sort-text"
+   }
+  },
+  {
+   "id": "planted/finding/3",
+   "verdict": {
+    "kind": "caught",
+    "bug": "search-case"
+   }
+  },
+  {
+   "id": "planted/finding/4",
+   "verdict": {
+    "kind": "caught",
+    "bug": "filter-keeps-page"
+   }
+  },
+  {
+   "id": "planted/finding/5",
+   "verdict": {
+    "kind": "caught",
+    "bug": "count-ignores-filter"
+   }
+  },
+  {
+   "id": "planted/finding/6",
+   "verdict": {
+    "kind": "caught",
+    "bug": "item-page-crash"
+   }
+  },
+  {
+   "id": "planted/finding/7",
+   "verdict": {
+    "kind": "caught",
+    "bug": "saved-lost"
+   }
+  },
+  {
+   "id": "planted/finding/8",
+   "verdict": {
+    "kind": "caught",
+    "bug": "weekly-boundary"
+   }
+  },
+  {
+   "id": "planted/finding/9",
+   "verdict": {
+    "kind": "caught",
+    "bug": "badge-counts-lines"
+   }
+  },
+  {
+   "id": "planted/finding/10",
+   "verdict": {
+    "kind": "caught",
+    "bug": "promo-unlabelled"
+   }
+  }
+ ]
+}

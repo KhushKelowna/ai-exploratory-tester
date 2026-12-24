@@ -1,0 +1,26 @@
+{
+ "effort": "xhigh",
+ "repeat": 2,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T06:10:41.140Z",
+ "appCommit": "9b6533957c837d182fc3a6bd409147341b631b9a",
+ "brief": 2,
+ "session": {
+  "calls": 37,
+  "steps": 137,
+  "reports": [],
+  "charter": "account",
+  "title": "Cancelling and your things",
+  "summary": "**No bugs found or filed** (37 of 40 app uses).\n\n**Tested:** booking, half, full and blocked cancellations, the confirmation prompt, saved items, profile prefill, reload persistence, checkout validation, several price calculations, item limits, one search and one combined filter.\n\n**Not tried:** delivery fee near $150 or below, FIRST20 near $100, switching to a different code, exactly 14 days, cart quantity decreases or line removal, two-line carts, the \"How it works\" page, or screen-reader labels beyond the page text.",
+  "turns": 38,
+  "durationMs": 90515,
+  "tokens": {
+   "input": 22153,
+   "cached": 437350,
+   "output": 9581
+  },
+  "listPriceUsd": 0.22800899999999996
+ },
+ "verdicts": []
+}

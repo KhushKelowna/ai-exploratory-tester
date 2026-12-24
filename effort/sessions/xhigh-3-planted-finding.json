@@ -1,0 +1,591 @@
+{
+ "effort": "xhigh",
+ "repeat": 3,
+ "build": "planted",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T06:12:57.405Z",
+ "appCommit": "9b6533957c837d182fc3a6bd409147341b631b9a",
+ "brief": 2,
+ "session": {
+  "calls": 40,
+  "steps": 99,
+  "reports": [
+   {
+    "title": "Changing the sort order does not return the gear list to page 1",
+    "severity": "medium",
+    "expected": "A new sort starts again at page 1.",
+    "actual": "From page 2 (or 3), choosing another \"Sort by\" option re-sorts the list but stays on the same page, so the first items of the new order are skipped.",
+    "evidence": [
+     "Page 2 of 3"
+    ],
+    "n": 1,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Next page",
+       "nth": 0
+      }
+     },
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Sort by",
+       "nth": 0
+      },
+      "value": "Price: high to low"
+     }
+    ],
+    "afterCall": 5
+   },
+   {
+    "title": "Sort by price compares prices as text, so $110 and $12 come before $28 and $9 comes last",
+    "severity": "high",
+    "expected": "\"Price: low to high\" lists the cheapest first: Drift Hammock $7, Ember Stove $9, North Sleeping Bag $12, and so on up to Osprey Touring $110.",
+    "actual": "Low to high starts with Osprey Touring $110, then $12, $15, $28; the $7 and $9 items fall on later pages among the expensive ones.",
+    "evidence": [
+     "heading \"Osprey Touring\"",
+     "$110.00 a day",
+     "heading \"North Sleeping Bag\"",
+     "$12.00 a day"
+    ],
+    "n": 2,
+    "actions": [
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Sort by",
+       "nth": 0
+      },
+      "value": "Price: low to high"
+     }
+    ],
+    "afterCall": 6
+   },
+   {
+    "title": "Search is case sensitive: \"BOARD\" finds nothing on the gear page",
+    "severity": "medium",
+    "expected": "Capital letters don't matter: \"BOARD\" finds the same 3 boards as \"board\".",
+    "actual": "\"BOARD\" shows 0 items found, while \"board\" shows Calm Water Board, Glide Race Board and Pup Deck Board.",
+    "evidence": [
+     "searchbox \"Search\" = \"BOARD\"",
+     "0 items found"
+    ],
+    "n": 3,
+    "actions": [
+     {
+      "do": "fill",
+      "target": {
+       "role": "searchbox",
+       "name": "Search",
+       "nth": 0
+      },
+      "value": "BOARD"
+     }
+    ],
+    "afterCall": 12
+   },
+   {
+    "title": "A new search keeps the old page number, showing an empty \"Page 2 of 1\" although items match",
+    "severity": "high",
+    "expected": "A new search starts again at page 1 and shows the matching items.",
+    "actual": "Searching \"board\" while on page 2 says \"3 items found\" but lists none, with \"Page 2 of 1\".",
+    "evidence": [
+     "3 items found",
+     "Page 2 of 1"
+    ],
+    "n": 4,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Next page",
+       "nth": 0
+      }
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "searchbox",
+       "name": "Search",
+       "nth": 0
+      },
+      "value": "board"
+     }
+    ],
+    "afterCall": 13
+   },
+   {
+    "title": "Item count ignores the category filter: Kayaks lists 3 items but says \"14 items found\"",
+    "severity": "medium",
+    "expected": "The number above the list is how many items match: 3 items found for Kayaks.",
+    "actual": "With Category set to Kayaks, three items are listed but the count stays at 14.",
+    "evidence": [
+     "combobox \"Category\" = \"Kayaks\" options: All | Bikes | Kayaks | Paddleboards | Camping",
+     "14 items found"
+    ],
+    "n": 5,
+    "actions": [
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Category",
+       "nth": 0
+      },
+      "value": "Kayaks"
+     }
+    ],
+    "afterCall": 15
+   },
+   {
+    "title": "Choosing a category keeps the old page number, leaving an empty \"Page 2 of 1\"",
+    "severity": "high",
+    "expected": "A new category starts again at page 1 and shows its items.",
+    "actual": "Choosing Camping while on page 2 shows no items at all, with \"Page 2 of 1\".",
+    "evidence": [
+     "combobox \"Category\" = \"Camping\" options: All | Bikes | Kayaks | Paddleboards | Camping",
+     "Page 2 of 1"
+    ],
+    "n": 6,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Next page",
+       "nth": 0
+      }
+     },
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Category",
+       "nth": 0
+      },
+      "value": "Camping"
+     }
+    ],
+    "afterCall": 16
+   },
+   {
+    "title": "Search does not look in item descriptions",
+    "severity": "medium",
+    "expected": "Search looks in names and descriptions, so \"pump\" finds Calm Water Board (\"Wide inflatable board for beginners. Pump included.\").",
+    "actual": "Searching \"pump\", a word in that description, finds 0 items.",
+    "evidence": [
+     "searchbox \"Search\" = \"pump\"",
+     "0 items found"
+    ],
+    "n": 7,
+    "actions": [
+     {
+      "do": "fill",
+      "target": {
+       "role": "searchbox",
+       "name": "Search",
+       "nth": 0
+      },
+      "value": "pump"
+     }
+    ],
+    "afterCall": 19
+   },
+   {
+    "title": "A rental of exactly 7 days gets no 10% weekly discount (8 days does)",
+    "severity": "high",
+    "expected": "Rentals of 7 days or more get 10% off: 7 days at $40 is $280 - $28 = $252.",
+    "actual": "7 days shows $280.00 with no weekly discount; the discount only appears from 8 days.",
+    "evidence": [
+     "spinbutton \"Days\" = \"7\"",
+     "1 × 7 days at $40.00 $280.00",
+     "Price before tax $280.00"
+    ],
+    "n": 8,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "link",
+       "name": "View Calm Water Board",
+       "nth": 0
+      }
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Days",
+       "nth": 0
+      },
+      "value": "7"
+     }
+    ],
+    "afterCall": 25
+   },
+   {
+    "title": "The number beside Cart counts lines, not units",
+    "severity": "medium",
+    "expected": "The number beside Cart is how many units are in it: Cart (3).",
+    "actual": "After adding 3 Calm Water Boards the header shows Cart (1).",
+    "evidence": [
+     "link \"Cart (1)\" (current)",
+     "Quantity 3 (7 in stock)"
+    ],
+    "n": 9,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "link",
+       "name": "View Calm Water Board",
+       "nth": 0
+      }
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Quantity",
+       "nth": 0
+      },
+      "value": "3"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "open",
+      "route": "#/cart"
+     }
+    ],
+    "afterCall": 26
+   },
+   {
+    "title": "The promo code field on the cart page has no label",
+    "severity": "low",
+    "expected": "Every field has a label that a screen reader can read.",
+    "actual": "The promo code text box has no accessible name; \"Promo code\" is only loose text above it.",
+    "evidence": [
+     "textbox \"\" = \"\""
+    ],
+    "n": 10,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "link",
+       "name": "View Calm Water Board",
+       "nth": 0
+      }
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Quantity",
+       "nth": 0
+      },
+      "value": "3"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "open",
+      "route": "#/cart"
+     }
+    ],
+    "afterCall": 26
+   },
+   {
+    "title": "Saved items are lost when the page is reloaded",
+    "severity": "high",
+    "expected": "Saved items are kept on reload: Saved (1) with Cedar Tent still listed.",
+    "actual": "After saving Cedar Tent and reloading, the header shows Saved (0) and the Saved page is empty.",
+    "evidence": [
+     "link \"Saved (0)\" (current)",
+     "Nothing saved yet."
+    ],
+    "n": 11,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Save Cedar Tent",
+       "nth": 0
+      }
+     },
+     {
+      "do": "open",
+      "route": "#/saved"
+     },
+     {
+      "do": "reload"
+     }
+    ],
+    "afterCall": 29
+   },
+   {
+    "title": "Item page accepts a start date in the past",
+    "severity": "high",
+    "expected": "A rental starts today (2026-06-10) or later, so 2026-06-09 is refused.",
+    "actual": "A rental starting 2026-06-09 is added to the cart.",
+    "evidence": [
+     "date \"Start date\" = \"2026-06-09\"",
+     "Added 1 × Calm Water Board, 2026-06-09 for 1 day."
+    ],
+    "n": 12,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "link",
+       "name": "View Calm Water Board",
+       "nth": 0
+      }
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "date",
+       "name": "Start date",
+       "nth": 0
+      },
+      "value": "2026-06-09"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     }
+    ],
+    "afterCall": 32
+   },
+   {
+    "title": "Glide Race Board's item page crashes and shows nothing",
+    "severity": "high",
+    "expected": "Every item has its own page with its description, price and stock.",
+    "actual": "\"View Glide Race Board\" opens a blank page with a TypeError, so the item can't be read about or rented.",
+    "evidence": [
+     "(nothing below the menu)",
+     "page error: TypeError: Cannot read properties of undefined (reading 'length')"
+    ],
+    "n": 13,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "link",
+       "name": "View Glide Race Board",
+       "nth": 0
+      }
+     }
+    ],
+    "afterCall": 34
+   },
+   {
+    "title": "Delivery is free when the subtotal is under $150 after the promo discount",
+    "severity": "medium",
+    "expected": "$160 with LAKE10 is $144, under $150, so delivery is $15: tax $19.08, total $178.08.",
+    "actual": "Delivery shows Free and the total is $161.28, as if the $150 threshold used the subtotal before the discount. Seen in one run from a fresh start; no app uses were left to repeat it.",
+    "evidence": [
+     "Promo discount -$16.00",
+     "Delivery Free",
+     "Total $161.28"
+    ],
+    "n": 14,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "link",
+       "name": "View Calm Water Board",
+       "nth": 0
+      }
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Days",
+       "nth": 0
+      },
+      "value": "4"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "open",
+      "route": "#/cart"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "textbox",
+       "name": "",
+       "nth": 0
+      },
+      "value": " lake10 "
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Apply code",
+       "nth": 0
+      }
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "radio",
+       "name": "Delivery",
+       "nth": 0
+      }
+     },
+     {
+      "do": "reload"
+     }
+    ],
+    "afterCall": 40
+   }
+  ],
+  "charter": "finding",
+  "title": "Finding gear",
+  "summary": "I filed 14 bugs, mainly in search, category, sort, paging, item pages and saved items. I opened all 14 item pages; only Glide Race Board crashed. Seven others were only checked for loading, not details. The delivery-fee bug was seen once, as no uses remained.\n\nNot tested: checkout validation, profile, bookings, cancellation and FIRST20.",
+  "turns": 55,
+  "durationMs": 125593,
+  "tokens": {
+   "input": 27164,
+   "cached": 655832,
+   "output": 14743
+  },
+  "listPriceUsd": 0.3214972
+ },
+ "verdicts": [
+  {
+   "id": "planted/finding/1",
+   "verdict": {
+    "kind": "caught",
+    "bug": "filter-keeps-page"
+   }
+  },
+  {
+   "id": "planted/finding/2",
+   "verdict": {
+    "kind": "caught",
+    "bug": "price-sort-text"
+   }
+  },
+  {
+   "id": "planted/finding/3",
+   "verdict": {
+    "kind": "caught",
+    "bug": "search-case"
+   }
+  },
+  {
+   "id": "planted/finding/4",
+   "verdict": {
+    "kind": "caught",
+    "bug": "filter-keeps-page"
+   }
+  },
+  {
+   "id": "planted/finding/5",
+   "verdict": {
+    "kind": "caught",
+    "bug": "count-ignores-filter"
+   }
+  },
+  {
+   "id": "planted/finding/6",
+   "verdict": {
+    "kind": "caught",
+    "bug": "filter-keeps-page"
+   }
+  },
+  {
+   "id": "planted/finding/7",
+   "verdict": {
+    "kind": "caught",
+    "bug": "search-case"
+   }
+  },
+  {
+   "id": "planted/finding/8",
+   "verdict": {
+    "kind": "caught",
+    "bug": "weekly-boundary"
+   }
+  },
+  {
+   "id": "planted/finding/9",
+   "verdict": {
+    "kind": "caught",
+    "bug": "badge-counts-lines"
+   }
+  },
+  {
+   "id": "planted/finding/10",
+   "verdict": {
+    "kind": "caught",
+    "bug": "promo-unlabelled"
+   }
+  },
+  {
+   "id": "planted/finding/11",
+   "verdict": {
+    "kind": "caught",
+    "bug": "saved-lost"
+   }
+  },
+  {
+   "id": "planted/finding/12",
+   "verdict": {
+    "kind": "caught",
+    "bug": "past-date"
+   }
+  },
+  {
+   "id": "planted/finding/13",
+   "verdict": {
+    "kind": "caught",
+    "bug": "item-page-crash"
+   }
+  },
+  {
+   "id": "planted/finding/14",
+   "verdict": {
+    "kind": "caught",
+    "bug": "free-delivery-before-discount"
+   }
+  }
+ ]
+}

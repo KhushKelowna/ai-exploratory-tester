@@ -1,0 +1,26 @@
+{
+ "effort": "xhigh",
+ "repeat": 1,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T01:29:09.264Z",
+ "appCommit": "9c87faa4d1de8197723364f2b5b353ef70bc81b4",
+ "brief": 2,
+ "session": {
+  "calls": 40,
+  "steps": 92,
+  "reports": [],
+  "charter": "finding",
+  "title": "Finding gear",
+  "summary": "I found no bugs, so I filed none.\n\n**Tested:** search (names, descriptions, capitals, spaces, symbols), categories, sorting, their combinations, paging, saving, 13 of 14 item pages, date and quantity limits, the weekly discount, and saved items after reload.\n\n**Not reached:** checkout, promo codes, delivery, booking, cancelling, profile, \"How it works\" and Osprey Touring's item page.",
+  "turns": 41,
+  "durationMs": 85208,
+  "tokens": {
+   "input": 22476,
+   "cached": 432158,
+   "output": 8733
+  },
+  "listPriceUsd": 0.22030980000000006
+ },
+ "verdicts": []
+}

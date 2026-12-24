@@ -1,0 +1,26 @@
+{
+ "effort": "high",
+ "repeat": 2,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T06:02:58.007Z",
+ "appCommit": "914a8e43bd2b56128f6790d7b43c7ad9874106cd",
+ "brief": 2,
+ "session": {
+  "calls": 38,
+  "steps": 159,
+  "reports": [],
+  "charter": "booking",
+  "title": "Checkout and booking",
+  "summary": "I found no bugs, so I filed none.\n\n**Tested:** checkout totals, tax, weekly discount, both promo codes, delivery threshold, form validation, profile pre-fill, placing bookings, one cancellation, and brief search, sort and date checks.\n\n**Not reached:** saved items, category filtering, same-day-lines merge, half-refund confirmation through to completion, and screen-reader labels beyond those visible.\n\nOne quirk, not filed: after adding items, \"FIRST20 needs a subtotal of $100.00 or more\" stayed on screen at $128 until reapplied.",
+  "turns": 39,
+  "durationMs": 94117,
+  "tokens": {
+   "input": 22587,
+   "cached": 406823,
+   "output": 10382
+  },
+  "listPriceUsd": 0.23471430000000004
+ },
+ "verdicts": []
+}

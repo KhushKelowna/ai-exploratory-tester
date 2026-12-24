@@ -1,0 +1,26 @@
+{
+ "effort": "low",
+ "repeat": 4,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T10:57:29.885Z",
+ "appCommit": "1d932f538e6f5cd8c146df0e8d7291f30e8cada6",
+ "brief": 2,
+ "session": {
+  "calls": 27,
+  "steps": 134,
+  "reports": [],
+  "charter": "booking",
+  "title": "Checkout and booking",
+  "summary": "I found no bugs. Tested: checkout totals, FIRST20 and LAKE10, the $150 free-delivery limit, weekly discount, field validation, profile prefill, booking, reload, newest-first order, emptied cart, and some cancelling and date limits. Not tested: search, sorting, paging, saved items.",
+  "turns": 28,
+  "durationMs": 69574,
+  "tokens": {
+   "input": 17217,
+   "cached": 233419,
+   "output": 7494
+  },
+  "listPriceUsd": 0.1670499
+ },
+ "verdicts": []
+}

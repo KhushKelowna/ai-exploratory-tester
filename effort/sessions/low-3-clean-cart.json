@@ -1,0 +1,26 @@
+{
+ "effort": "low",
+ "repeat": 3,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T06:21:07.808Z",
+ "appCommit": "0846692c59a719c400365f73e7abc24180ccc1cf",
+ "brief": 2,
+ "session": {
+  "calls": 35,
+  "steps": 131,
+  "reports": [],
+  "charter": "cart",
+  "title": "Renting and the cart",
+  "summary": "I found no bugs against the shop's rules, so I filed none.\n\n**Tested:** dates, lengths, stock limits, weekly discount, line merging, both promo codes, $100 and $150 limits, delivery, tax, checkout validation, booking, cancelling, profile prefill and reload.\n\n**Not fully tried:** category, search and sort combined, unsaving, \"How it works\", and screen-reader labels beyond pages visited. I read \"used once\" as no stacking, so reusing LAKE10 on a later booking wasn't filed.",
+  "turns": 36,
+  "durationMs": 65879,
+  "tokens": {
+   "input": 18985,
+   "cached": 294624,
+   "output": 7070
+  },
+  "listPriceUsd": 0.1759944
+ },
+ "verdicts": []
+}

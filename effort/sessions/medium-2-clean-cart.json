@@ -1,0 +1,26 @@
+{
+ "effort": "medium",
+ "repeat": 2,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T05:56:30.695Z",
+ "appCommit": "149e272e61bf47bc9d7a18b894665a883a503a35",
+ "brief": 2,
+ "session": {
+  "calls": 35,
+  "steps": 135,
+  "reports": [],
+  "charter": "cart",
+  "title": "Renting and the cart",
+  "summary": "I found no bugs, so I filed none. I tested rental dates, lengths, quantities, stock limits, line merging, weekly discount, both promo codes, delivery thresholds, tax and totals, checkout validation, profile prefill, booking and reload. I spot-checked search, saving and cancelling.\n\nNot reached: LAKE10 at exactly $150 after discount, 6-unit page boundaries, category-plus-sort combinations, most item pages, and screen-reader labels beyond the controls I used.",
+  "turns": 36,
+  "durationMs": 74124,
+  "tokens": {
+   "input": 23067,
+   "cached": 351427,
+   "output": 7842
+  },
+  "listPriceUsd": 0.20571469999999997
+ },
+ "verdicts": []
+}

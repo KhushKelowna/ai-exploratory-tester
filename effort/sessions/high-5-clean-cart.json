@@ -1,0 +1,26 @@
+{
+ "effort": "high",
+ "repeat": 5,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T11:16:27.538Z",
+ "appCommit": "7e5671f00d26f8bbf687c142bd7465698ce79c75",
+ "brief": 2,
+ "session": {
+  "calls": 39,
+  "steps": 135,
+  "reports": [],
+  "charter": "cart",
+  "title": "Renting and the cart",
+  "summary": "No bugs filed: everything I checked matched the rules. I tested dates, lengths, quantities, stock limits, line merging, discounts, promo codes, delivery limits, tax, checkout validation, booking, cancellations, profile autofill and reload.\n\nFIRST20 worked again on a second booking. I read \"used once\" as no stacking; please confirm.\n\nI didn't check How it works or screen-reader labels thoroughly, and only briefly checked search, sorting, paging and Saved.",
+  "turns": 40,
+  "durationMs": 93168,
+  "tokens": {
+   "input": 23454,
+   "cached": 532477,
+   "output": 9740
+  },
+  "listPriceUsd": 0.2443077
+ },
+ "verdicts": []
+}

@@ -1,0 +1,26 @@
+{
+ "effort": "high",
+ "repeat": 3,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T06:28:01.474Z",
+ "appCommit": "130d55c21167c8f69ec9766d24ed29419cda2941",
+ "brief": 2,
+ "session": {
+  "calls": 37,
+  "steps": 163,
+  "reports": [],
+  "charter": "booking",
+  "title": "Checkout and booking",
+  "summary": "No bugs filed. Checkout matched the rules: field validation, terms, profile prefill, LAKE10/FIRST20, delivery fee limits, tax, placing bookings, emptied cart and newest-first listing. Date and quantity limits and two cancellation refunds were also right.\n\nLAKE10 was accepted on two separate bookings. I read “used once” as once per order; please confirm.\n\nNot tried or only lightly: category filtering, combined search/sort/paging, screen-reader labels across pages, and repeat-cancel attempts.",
+  "turns": 38,
+  "durationMs": 92305,
+  "tokens": {
+   "input": 22175,
+   "cached": 363841,
+   "output": 10434
+  },
+  "listPriceUsd": 0.2292961
+ },
+ "verdicts": []
+}

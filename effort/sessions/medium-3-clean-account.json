@@ -1,0 +1,26 @@
+{
+ "effort": "medium",
+ "repeat": 3,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T06:34:38.144Z",
+ "appCommit": "85ad6cd17a706f64673c896ad306eba478d89c39",
+ "brief": 2,
+ "session": {
+  "calls": 35,
+  "steps": 145,
+  "reports": [],
+  "charter": "account",
+  "title": "Cancelling and your things",
+  "summary": "I found no bugs, so I filed none.\n\n**Tested:** booking and validation; delivery, promo and tax totals; cancellation refunds (full, half, start day, keeping); saved items; profile and checkout prefill; reload persistence; date, length and stock limits; some search.\n\n**Not reached:** exact $100 and $150 thresholds, the 7-day discount boundary, cancel prompts across a reload, adding below-stock quantities to an existing line, most pagination, and a screen-reader label audit beyond the pages visited.",
+  "turns": 36,
+  "durationMs": 75444,
+  "tokens": {
+   "input": 20254,
+   "cached": 317303,
+   "output": 7709
+  },
+  "listPriceUsd": 0.1897123
+ },
+ "verdicts": []
+}

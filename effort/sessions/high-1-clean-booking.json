@@ -1,0 +1,26 @@
+{
+ "effort": "high",
+ "repeat": 1,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T01:40:47.144Z",
+ "appCommit": "575580dffb5b39c49e9cbdaabfc333201a449ebb",
+ "brief": 2,
+ "session": {
+  "calls": 37,
+  "steps": 145,
+  "reports": [],
+  "charter": "booking",
+  "title": "Checkout and booking",
+  "summary": "No bugs found, so I filed none (37 of 40 uses).\n\n**Tested:** checkout validation, profile autofill, pickup/delivery, both promo codes, $100/$150 limits, tax, weekly discount, date/day/quantity limits, booking, reload, cancellations, search/category/sort and saved items.\n\n**Not tried:** price sorting high-to-low, category combined with search, several item pages, Keep/re-cancel edge cases beyond one.\n\n**Open question:** FIRST20 worked on a second booking. I read \"used once\" as not stacking; if it means once per customer, that's a bug.",
+  "turns": 38,
+  "durationMs": 89443,
+  "tokens": {
+   "input": 22599,
+   "cached": 392748,
+   "output": 9743
+  },
+  "listPriceUsd": 0.2269688
+ },
+ "verdicts": []
+}

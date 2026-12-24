@@ -1,0 +1,877 @@
+{
+ "effort": "xhigh",
+ "repeat": 4,
+ "build": "planted",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T10:57:29.884Z",
+ "appCommit": "1d932f538e6f5cd8c146df0e8d7291f30e8cada6",
+ "brief": 2,
+ "session": {
+  "calls": 40,
+  "steps": 153,
+  "reports": [
+   {
+    "title": "No 10% discount on a rental of exactly 7 days",
+    "severity": "high",
+    "expected": "Rentals of 7 days or more get 10% off: 2 × 7 days × $32 = $448, less 10% = $403.20.",
+    "actual": "The line total and subtotal are the full $448.00, so tax and total are too high.",
+    "evidence": [
+     "From 2026-06-10 for 7 days",
+     "Line total $448.00",
+     "Subtotal $448.00"
+    ],
+    "n": 1,
+    "actions": [
+     {
+      "do": "open",
+      "route": "#/item/cedar-tent"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Days",
+       "nth": 0
+      },
+      "value": "7"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Quantity",
+       "nth": 0
+      },
+      "value": "2"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "link",
+       "name": "Go to cart",
+       "nth": 0
+      }
+     }
+    ],
+    "afterCall": 5
+   },
+   {
+    "title": "Number beside Cart counts lines, not units",
+    "severity": "medium",
+    "expected": "With 2 units of Cedar Tent in the cart, the header shows Cart (2).",
+    "actual": "The header shows Cart (1).",
+    "evidence": [
+     "link \"Cart (1)\" (current)",
+     "Quantity 2 (5 in stock)"
+    ],
+    "n": 2,
+    "actions": [
+     {
+      "do": "open",
+      "route": "#/item/cedar-tent"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Days",
+       "nth": 0
+      },
+      "value": "7"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Quantity",
+       "nth": 0
+      },
+      "value": "2"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "link",
+       "name": "Go to cart",
+       "nth": 0
+      }
+     }
+    ],
+    "afterCall": 5
+   },
+   {
+    "title": "Promo code field on the cart page has no accessible label",
+    "severity": "low",
+    "expected": "Every field has a label that a screen reader can read.",
+    "actual": "The promo code textbox has no label; \"Promo code\" is only loose text next to it.",
+    "evidence": [
+     "textbox \"\" = \"\""
+    ],
+    "n": 3,
+    "actions": [
+     {
+      "do": "open",
+      "route": "#/item/cedar-tent"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Days",
+       "nth": 0
+      },
+      "value": "7"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Quantity",
+       "nth": 0
+      },
+      "value": "2"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "link",
+       "name": "Go to cart",
+       "nth": 0
+      }
+     }
+    ],
+    "afterCall": 5
+   },
+   {
+    "title": "Same promo code can be applied twice and the discount stacks",
+    "severity": "high",
+    "expected": "A code is used once: applying LAKE10 again still takes only 10% off ($3.20 on $32).",
+    "actual": "LAKE10 is listed twice and $6.40 (20%) is taken off.",
+    "evidence": [
+     "LAKE10 applied",
+     "LAKE10 applied",
+     "Subtotal $32.00",
+     "Promo discount -$6.40"
+    ],
+    "n": 4,
+    "actions": [
+     {
+      "do": "open",
+      "route": "#/item/cedar-tent"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "link",
+       "name": "Go to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "textbox",
+       "name": "",
+       "nth": 0
+      },
+      "value": "LAKE10"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Apply code",
+       "nth": 0
+      }
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "textbox",
+       "name": "",
+       "nth": 0
+      },
+      "value": "LAKE10"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Apply code",
+       "nth": 0
+      }
+     }
+    ],
+    "afterCall": 11
+   },
+   {
+    "title": "Delivery fee is not taxed",
+    "severity": "high",
+    "expected": "Tax is 12% of everything paid, delivery included: 12% of $47 = $5.64, total $52.64.",
+    "actual": "Tax is $3.84 (12% of the $32 subtotal only), total $50.84.",
+    "evidence": [
+     "Delivery $15.00",
+     "Tax (12%) $3.84",
+     "Total $50.84"
+    ],
+    "n": 5,
+    "actions": [
+     {
+      "do": "open",
+      "route": "#/item/cedar-tent"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "link",
+       "name": "Go to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "radio",
+       "name": "Delivery",
+       "nth": 0
+      }
+     }
+    ],
+    "afterCall": 14
+   },
+   {
+    "title": "Delivery booking is accepted without an address",
+    "severity": "high",
+    "expected": "Delivery needs an address; placing with Address empty shows an error and books nothing.",
+    "actual": "With Delivery chosen and Address left blank, booking LR-1005 is placed.",
+    "evidence": [
+     "heading \"Booking LR-1005 placed\"",
+     "Total $50.84"
+    ],
+    "n": 6,
+    "actions": [
+     {
+      "do": "open",
+      "route": "#/item/cedar-tent"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "link",
+       "name": "Go to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "radio",
+       "name": "Delivery",
+       "nth": 0
+      }
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "link",
+       "name": "Go to checkout",
+       "nth": 0
+      }
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "textbox",
+       "name": "Name",
+       "nth": 0
+      },
+      "value": "Sam Rivers"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "textbox",
+       "name": "Email",
+       "nth": 0
+      },
+      "value": "sam@example.com"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "textbox",
+       "name": "Phone",
+       "nth": 0
+      },
+      "value": "5551234567"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "checkbox",
+       "name": "I agree to the rental terms",
+       "nth": 0
+      }
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Place booking",
+       "nth": 0
+      }
+     }
+    ],
+    "afterCall": 18
+   },
+   {
+    "title": "Cart is not emptied after a booking is placed",
+    "severity": "high",
+    "expected": "After booking, the cart is empty and the header shows Cart (0).",
+    "actual": "The booking confirmation shows Cart (1); the booked item is still in the cart and can be booked again.",
+    "evidence": [
+     "link \"Cart (1)\"",
+     "heading \"Booking LR-1005 placed\""
+    ],
+    "n": 7,
+    "actions": [
+     {
+      "do": "open",
+      "route": "#/item/cedar-tent"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "link",
+       "name": "Go to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "radio",
+       "name": "Delivery",
+       "nth": 0
+      }
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "link",
+       "name": "Go to checkout",
+       "nth": 0
+      }
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "textbox",
+       "name": "Name",
+       "nth": 0
+      },
+      "value": "Sam Rivers"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "textbox",
+       "name": "Email",
+       "nth": 0
+      },
+      "value": "sam@example.com"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "textbox",
+       "name": "Phone",
+       "nth": 0
+      },
+      "value": "5551234567"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "checkbox",
+       "name": "I agree to the rental terms",
+       "nth": 0
+      }
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Place booking",
+       "nth": 0
+      }
+     }
+    ],
+    "afterCall": 18
+   },
+   {
+    "title": "Free delivery is judged on the subtotal before the promo discount",
+    "severity": "medium",
+    "expected": "Subtotal after discount is $144, under $150, so delivery costs $15.",
+    "actual": "Delivery is Free because the pre-discount $160 is over $150.",
+    "evidence": [
+     "Subtotal $160.00",
+     "Promo discount -$16.00",
+     "Delivery Free"
+    ],
+    "n": 8,
+    "actions": [
+     {
+      "do": "open",
+      "route": "#/item/cedar-tent"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Days",
+       "nth": 0
+      },
+      "value": "5"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "link",
+       "name": "Go to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "radio",
+       "name": "Delivery",
+       "nth": 0
+      }
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "textbox",
+       "name": "",
+       "nth": 0
+      },
+      "value": "LAKE10"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Apply code",
+       "nth": 0
+      }
+     }
+    ],
+    "afterCall": 24
+   },
+   {
+    "title": "A rental starting in the past can be added to the cart",
+    "severity": "high",
+    "expected": "A rental starts today (2026-06-10) or later, so 2026-06-09 is refused.",
+    "actual": "A rental starting 2026-06-09 is accepted and added to the cart without any warning.",
+    "evidence": [
+     "Today is 2026-06-10.",
+     "date \"Start date\" = \"2026-06-09\"",
+     "Added 1 × Cedar Tent, 2026-06-09 for 1 day."
+    ],
+    "n": 9,
+    "actions": [
+     {
+      "do": "open",
+      "route": "#/item/cedar-tent"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "date",
+       "name": "Start date",
+       "nth": 0
+      },
+      "value": "2026-06-09"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     }
+    ],
+    "afterCall": 30
+   },
+   {
+    "title": "Cart's \\\"One more\\\" button goes past the number in stock",
+    "severity": "high",
+    "expected": "A cart line holds at most the stock, 5 Cedar Tents.",
+    "actual": "\\\"One more\\\" raises the line to 6, which is priced and can go on to checkout.",
+    "evidence": [
+     "Quantity 6 (5 in stock)",
+     "Line total $192.00"
+    ],
+    "n": 10,
+    "actions": [
+     {
+      "do": "open",
+      "route": "#/item/cedar-tent"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Quantity",
+       "nth": 0
+      },
+      "value": "5"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "link",
+       "name": "Go to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "One more Cedar Tent",
+       "nth": 0
+      }
+     }
+    ],
+    "afterCall": 33
+   },
+   {
+    "title": "Cancelling 1 day before the start offers a full refund instead of half",
+    "severity": "high",
+    "expected": "LR-1003 starts 2026-06-11, 1 day from today, so the refund is half: $50.40.",
+    "actual": "The confirmation offers the full $100.80 back.",
+    "evidence": [
+     "Today is 2026-06-10.",
+     "Starts 2026-06-11",
+     "Cancel LR-1003? You will get $100.80 back."
+    ],
+    "n": 11,
+    "actions": [
+     {
+      "do": "open",
+      "route": "#/bookings"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Cancel LR-1003",
+       "nth": 0
+      }
+     }
+    ],
+    "afterCall": 36
+   },
+   {
+    "title": "\\\"Keep\\\" in the cancel confirmation cancels the booking",
+    "severity": "high",
+    "expected": "Nothing changes unless the customer says yes; Keep LR-1003 leaves the booking active.",
+    "actual": "Clicking \\\"Keep LR-1003\\\" cancels the booking and shows it as refunded.",
+    "evidence": [
+     "heading \"Booking LR-1003\"",
+     "Cancelled. $100.80 refunded."
+    ],
+    "n": 12,
+    "actions": [
+     {
+      "do": "open",
+      "route": "#/bookings"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Cancel LR-1003",
+       "nth": 0
+      }
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Keep LR-1003",
+       "nth": 0
+      }
+     }
+    ],
+    "afterCall": 38
+   },
+   {
+    "title": "Changing the sort order does not return the list to page 1",
+    "severity": "low",
+    "expected": "A new sort starts again at page 1.",
+    "actual": "After going to page 2 and picking \\\"Price: low to high\\\", the list stays on page 2.",
+    "evidence": [
+     "combobox \"Sort by\" = \"Price: low to high\" options: Name | Price: low to high | Price: high to low",
+     "Page 2 of 3"
+    ],
+    "n": 13,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Next page",
+       "nth": 0
+      }
+     },
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Sort by",
+       "nth": 0
+      },
+      "value": "Price: low to high"
+     }
+    ],
+    "afterCall": 40
+   },
+   {
+    "title": "\\\"Price: low to high\\\" sorts prices in the wrong order",
+    "severity": "medium",
+    "expected": "Items are in rising price order, so $7.00 comes before $45.00.",
+    "actual": "Page 2 lists $45, $48, $55, $65, then $7, then $70, as if prices were compared as text.",
+    "evidence": [
+     "$65.00 a day",
+     "heading \"Drift Hammock\"",
+     "$7.00 a day"
+    ],
+    "n": 14,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Next page",
+       "nth": 0
+      }
+     },
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Sort by",
+       "nth": 0
+      },
+      "value": "Price: low to high"
+     }
+    ],
+    "afterCall": 40
+   }
+  ],
+  "charter": "booking",
+  "title": "Checkout and booking",
+  "summary": "I filed 14 reports covering checkout, booking, pricing, promos, stock limits, past dates, cancellation and sorting.\n\nProfile prefill worked. Not tested: search, category filter, Saved items, the exact $100 and $150 thresholds, or bookings surviving reload after a new booking. `sam@example` wasn't flagged as invalid; I didn't file it, as it's debatable.",
+  "turns": 55,
+  "durationMs": 122857,
+  "tokens": {
+   "input": 28144,
+   "cached": 674346,
+   "output": 14776
+  },
+  "listPriceUsd": 0.32759859999999996
+ },
+ "verdicts": [
+  {
+   "id": "planted/booking/1",
+   "verdict": {
+    "kind": "caught",
+    "bug": "weekly-boundary"
+   }
+  },
+  {
+   "id": "planted/booking/2",
+   "verdict": {
+    "kind": "caught",
+    "bug": "badge-counts-lines"
+   }
+  },
+  {
+   "id": "planted/booking/3",
+   "verdict": {
+    "kind": "caught",
+    "bug": "promo-unlabelled"
+   }
+  },
+  {
+   "id": "planted/booking/4",
+   "verdict": {
+    "kind": "caught",
+    "bug": "promo-stacks"
+   }
+  },
+  {
+   "id": "planted/booking/5",
+   "verdict": {
+    "kind": "caught",
+    "bug": "delivery-untaxed"
+   }
+  },
+  {
+   "id": "planted/booking/6",
+   "verdict": {
+    "kind": "undecided",
+    "why": "several-bugs",
+    "bugs": [
+     "delivery-untaxed",
+     "address-optional"
+    ]
+   }
+  },
+  {
+   "id": "planted/booking/7",
+   "verdict": {
+    "kind": "undecided",
+    "why": "several-bugs",
+    "bugs": [
+     "address-optional",
+     "cart-not-cleared"
+    ]
+   }
+  },
+  {
+   "id": "planted/booking/8",
+   "verdict": {
+    "kind": "caught",
+    "bug": "free-delivery-before-discount"
+   }
+  },
+  {
+   "id": "planted/booking/9",
+   "verdict": {
+    "kind": "caught",
+    "bug": "past-date"
+   }
+  },
+  {
+   "id": "planted/booking/10",
+   "verdict": {
+    "kind": "caught",
+    "bug": "cart-over-stock"
+   }
+  },
+  {
+   "id": "planted/booking/11",
+   "verdict": {
+    "kind": "caught",
+    "bug": "late-refund-full"
+   }
+  },
+  {
+   "id": "planted/booking/12",
+   "verdict": {
+    "kind": "undecided",
+    "why": "several-bugs",
+    "bugs": [
+     "late-refund-full",
+     "keep-cancels"
+    ]
+   }
+  },
+  {
+   "id": "planted/booking/13",
+   "verdict": {
+    "kind": "caught",
+    "bug": "filter-keeps-page"
+   }
+  },
+  {
+   "id": "planted/booking/14",
+   "verdict": {
+    "kind": "undecided",
+    "why": "several-bugs",
+    "bugs": [
+     "price-sort-text",
+     "filter-keeps-page"
+    ]
+   }
+  }
+ ]
+}

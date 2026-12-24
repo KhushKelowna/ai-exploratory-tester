@@ -1,0 +1,252 @@
+{
+ "effort": "low",
+ "repeat": 4,
+ "build": "planted",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T06:36:03.864Z",
+ "appCommit": "85ad6cd17a706f64673c896ad306eba478d89c39",
+ "brief": 2,
+ "session": {
+  "calls": 39,
+  "steps": 63,
+  "reports": [
+   {
+    "title": "Price sort orders prices as text, not as numbers",
+    "severity": "high",
+    "expected": "Price: low to high starts with the cheapest item ($7, $9, ...) and ends with the dearest ($110).",
+    "actual": "$110 is listed first, before $12; the $7 and $9 items are at the end.",
+    "evidence": [
+     "$110.00 a day",
+     "$12.00 a day"
+    ],
+    "n": 1,
+    "actions": [
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Sort by",
+       "nth": 0
+      },
+      "value": "Price: low to high"
+     }
+    ],
+    "afterCall": 6
+   },
+   {
+    "title": "Changing the sort keeps the current page instead of going to page 1",
+    "severity": "medium",
+    "expected": "A new sort starts again at page 1.",
+    "actual": "On page 2, choosing a different sort stays on page 2.",
+    "evidence": [
+     "Page 2 of 3"
+    ],
+    "n": 2,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Next page",
+       "nth": 0
+      }
+     },
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Sort by",
+       "nth": 0
+      },
+      "value": "Price: high to low"
+     }
+    ],
+    "afterCall": 7
+   },
+   {
+    "title": "Search with capital letters finds nothing",
+    "severity": "high",
+    "expected": "Capital letters don't matter: \"BOARD\" finds the same items as \"board\".",
+    "actual": "\"BOARD\" shows 0 items, while \"board\" shows 3.",
+    "evidence": [
+     "searchbox \"Search\" = \"BOARD\"",
+     "0 items found"
+    ],
+    "n": 3,
+    "actions": [
+     {
+      "do": "fill",
+      "target": {
+       "role": "searchbox",
+       "name": "Search",
+       "nth": 0
+      },
+      "value": "BOARD"
+     }
+    ],
+    "afterCall": 11
+   },
+   {
+    "title": "New search keeps the old page, showing an empty \"Page 2 of 1\"",
+    "severity": "medium",
+    "expected": "A new search starts again at page 1 and shows the matches.",
+    "actual": "Searching from page 2 shows \"3 items found\" but no items, on Page 2 of 1.",
+    "evidence": [
+     "3 items found",
+     "Page 2 of 1"
+    ],
+    "n": 4,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Next page",
+       "nth": 0
+      }
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "searchbox",
+       "name": "Search",
+       "nth": 0
+      },
+      "value": "board"
+     }
+    ],
+    "afterCall": 13
+   },
+   {
+    "title": "Item count ignores the category filter",
+    "severity": "medium",
+    "expected": "The number above the list is how many items match: 4 for Bikes.",
+    "actual": "It says \"14 items found\" while only 4 bikes are listed.",
+    "evidence": [
+     "combobox \"Category\" = \"Bikes\" options: All | Bikes | Kayaks | Paddleboards | Camping",
+     "14 items found"
+    ],
+    "n": 5,
+    "actions": [
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Category",
+       "nth": 0
+      },
+      "value": "Bikes"
+     }
+    ],
+    "afterCall": 15
+   },
+   {
+    "title": "Search misses description words written with a capital (\"pump\" finds nothing)",
+    "severity": "medium",
+    "expected": "\"pump\" finds Calm Water Board, whose description says \"Pump included.\"; capitals don't matter.",
+    "actual": "0 items found.",
+    "evidence": [
+     "searchbox \"Search\" = \"pump\"",
+     "0 items found"
+    ],
+    "n": 6,
+    "actions": [
+     {
+      "do": "fill",
+      "target": {
+       "role": "searchbox",
+       "name": "Search",
+       "nth": 0
+      },
+      "value": "pump"
+     }
+    ],
+    "afterCall": 21
+   },
+   {
+    "title": "Glide Race Board item page crashes and shows nothing",
+    "severity": "high",
+    "expected": "The item page shows its description, price and stock, and lets you rent it.",
+    "actual": "Only the menu shows, with a TypeError. The item can't be rented.",
+    "evidence": [
+     "(nothing below the menu)",
+     "page error: TypeError: Cannot read properties of undefined (reading 'length')"
+    ],
+    "n": 7,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "link",
+       "name": "View Glide Race Board",
+       "nth": 0
+      }
+     }
+    ],
+    "afterCall": 36
+   }
+  ],
+  "charter": "finding",
+  "title": "Finding gear",
+  "summary": "I filed 7 bugs: price sorting, sort and search not returning to page 1, capital-letter searches, capitalised description words, category counts, and a crashing Glide Race Board page. I tested search, category, sort, paging and 13 item pages. I didn't open Volt-independent extras such as the Saved page, check every filter combination, or test booking.",
+  "turns": 48,
+  "durationMs": 58028,
+  "tokens": {
+   "input": 21062,
+   "cached": 237793,
+   "output": 7005
+  },
+  "listPriceUsd": 0.17798930000000002
+ },
+ "verdicts": [
+  {
+   "id": "planted/finding/1",
+   "verdict": {
+    "kind": "caught",
+    "bug": "price-sort-text"
+   }
+  },
+  {
+   "id": "planted/finding/2",
+   "verdict": {
+    "kind": "caught",
+    "bug": "filter-keeps-page"
+   }
+  },
+  {
+   "id": "planted/finding/3",
+   "verdict": {
+    "kind": "caught",
+    "bug": "search-case"
+   }
+  },
+  {
+   "id": "planted/finding/4",
+   "verdict": {
+    "kind": "caught",
+    "bug": "filter-keeps-page"
+   }
+  },
+  {
+   "id": "planted/finding/5",
+   "verdict": {
+    "kind": "caught",
+    "bug": "count-ignores-filter"
+   }
+  },
+  {
+   "id": "planted/finding/6",
+   "verdict": {
+    "kind": "caught",
+    "bug": "search-case"
+   }
+  },
+  {
+   "id": "planted/finding/7",
+   "verdict": {
+    "kind": "caught",
+    "bug": "item-page-crash"
+   }
+  }
+ ]
+}

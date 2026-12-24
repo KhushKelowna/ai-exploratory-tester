@@ -1,0 +1,26 @@
+{
+ "effort": "low",
+ "repeat": 1,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T01:33:42.030Z",
+ "appCommit": "e933ae4e9c3ba7d59d16f8e93b721ed975fc82dc",
+ "brief": 2,
+ "session": {
+  "calls": 34,
+  "steps": 123,
+  "reports": [],
+  "charter": "cart",
+  "title": "Renting and the cart",
+  "summary": "I tested search, sort, saved items, profile prefill, one cancellation, and renting: date, length and stock limits, weekly discount, line merging, both promo codes, delivery ($150 exact), tax, checkout and booking. Everything matched; I filed no bugs. Untested: delivery threshold with FIRST20, and unsaving.",
+  "turns": 35,
+  "durationMs": 71618,
+  "tokens": {
+   "input": 18955,
+   "cached": 302506,
+   "output": 7011
+  },
+  "listPriceUsd": 0.17606460000000002
+ },
+ "verdicts": []
+}

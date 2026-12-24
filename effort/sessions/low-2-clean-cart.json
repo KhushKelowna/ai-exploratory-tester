@@ -1,0 +1,26 @@
+{
+ "effort": "low",
+ "repeat": 2,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T05:56:30.695Z",
+ "appCommit": "149e272e61bf47bc9d7a18b894665a883a503a35",
+ "brief": 2,
+ "session": {
+  "calls": 35,
+  "steps": 133,
+  "reports": [],
+  "charter": "cart",
+  "title": "Renting and the cart",
+  "summary": "I found no bugs, so I filed nothing.\n\n**Tested:** dates, 1–14 day limits, weekly discount, stock limits, line merging, both promo codes, exact $100 and $150 thresholds, delivery, tax, checkout validation, profile prefill, booking and refunds. I briefly checked search, category and saved items.\n\n**Not tried:** exactly 6 days with several units, quantity changes with FIRST20 applied, confirming a full-refund cancellation, description-only search, high-to-low sorting, unsaving, the How it works page and a systematic label check.",
+  "turns": 36,
+  "durationMs": 73034,
+  "tokens": {
+   "input": 21952,
+   "cached": 333540,
+   "output": 7548
+  },
+  "listPriceUsd": 0.196518
+ },
+ "verdicts": []
+}

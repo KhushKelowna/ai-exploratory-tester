@@ -1,0 +1,26 @@
+{
+ "effort": "max",
+ "repeat": 3,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T06:16:18.385Z",
+ "appCommit": "1f344ce90fcda1cc78814e59d607c07f5daa8e57",
+ "brief": 2,
+ "session": {
+  "calls": 40,
+  "steps": 99,
+  "reports": [],
+  "charter": "finding",
+  "title": "Finding gear",
+  "summary": "I found no bugs, so I filed none.\n\n**Tested:** search (capitals, spaces, descriptions, symbols), all sorts, category with search, paging and page resets, all 14 item pages' price and stock, saving (including after reload), and item-page limits (past date, 15 days, over stock, repeat adds).\n\n**Not reached:** full Bikes and Kayaks category lists, the 7-day discount boundary, cart page, promo codes, delivery, tax, checkout, bookings, cancelling and profile.",
+  "turns": 41,
+  "durationMs": 132219,
+  "tokens": {
+   "input": 28910,
+   "cached": 570782,
+   "output": 16296
+  },
+  "listPriceUsd": 0.3355262
+ },
+ "verdicts": []
+}

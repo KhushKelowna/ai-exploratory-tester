@@ -1,0 +1,26 @@
+{
+ "effort": "medium",
+ "repeat": 4,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T11:04:40.335Z",
+ "appCommit": "31db4f732db9bf184f0490f0d157fb7aac5cd34a",
+ "brief": 2,
+ "session": {
+  "calls": 35,
+  "steps": 145,
+  "reports": [],
+  "charter": "account",
+  "title": "Cancelling and your things",
+  "summary": "I found no bugs, so I filed none. I tested booking with pickup and delivery, checkout validation, profile autofill, full, half and blocked refunds, cancel confirmation, saved items, reload persistence and a few promo, price and search checks. Not tried: Category plus Search together, sort accuracy across pages, exact $100 and $150 thresholds, and screen-reader labels beyond what page text showed. I used 35 of 40 app calls.",
+  "turns": 36,
+  "durationMs": 76573,
+  "tokens": {
+   "input": 19485,
+   "cached": 346992,
+   "output": 7589
+  },
+  "listPriceUsd": 0.1884012
+ },
+ "verdicts": []
+}

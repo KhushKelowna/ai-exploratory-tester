@@ -1,0 +1,26 @@
+{
+ "effort": "low",
+ "repeat": 1,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T01:40:14.511Z",
+ "appCommit": "575580dffb5b39c49e9cbdaabfc333201a449ebb",
+ "brief": 2,
+ "session": {
+  "calls": 30,
+  "steps": 130,
+  "reports": [],
+  "charter": "booking",
+  "title": "Checkout and booking",
+  "summary": "I found no bugs in checkout or booking, so I filed none.\n\nTested: validation, profile prefill, cart edits, weekly discount, both promos, pickup and delivery (including the exact $100 and $150 limits), tax, past dates, stock limits, placing bookings, the emptied cart, booking order, and cancellation (confirm, keep, full refund).\n\nNot tried: completing a half refund, search, category, sort, paging, saved items, accessibility labels beyond the pages visited.",
+  "turns": 31,
+  "durationMs": 70519,
+  "tokens": {
+   "input": 17281,
+   "cached": 243654,
+   "output": 7183
+  },
+  "listPriceUsd": 0.1652194
+ },
+ "verdicts": []
+}

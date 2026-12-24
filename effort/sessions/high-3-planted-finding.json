@@ -1,0 +1,411 @@
+{
+ "effort": "high",
+ "repeat": 3,
+ "build": "planted",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T06:12:14.399Z",
+ "appCommit": "9b6533957c837d182fc3a6bd409147341b631b9a",
+ "brief": 2,
+ "session": {
+  "calls": 37,
+  "steps": 66,
+  "reports": [
+   {
+    "title": "Changing the sort does not return the list to page 1",
+    "severity": "medium",
+    "expected": "A new search, category or sort starts again at page 1.",
+    "actual": "After going to page 2 and choosing \"Price: high to low\", the list stays on page 2 and shows the second group of six.",
+    "evidence": [
+     "Page 2 of 3"
+    ],
+    "n": 1,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Next page",
+       "nth": 0
+      }
+     },
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Sort by",
+       "nth": 0
+      },
+      "value": "Price: high to low"
+     }
+    ],
+    "afterCall": 4
+   },
+   {
+    "title": "Price sort orders prices as text, not as numbers",
+    "severity": "high",
+    "expected": "\"Price: low to high\" lists items by ascending price, so the $7.00 Drift Hammock comes first.",
+    "actual": "The $7.00 Drift Hammock is listed on page 2, between the $65.00 Ridge Runner and the $70.00 Loon Tandem.",
+    "evidence": [
+     "$65.00 a day",
+     "heading \"Drift Hammock\"",
+     "$7.00 a day",
+     "$70.00 a day"
+    ],
+    "n": 2,
+    "actions": [
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Sort by",
+       "nth": 0
+      },
+      "value": "Price: low to high"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Next page",
+       "nth": 0
+      }
+     }
+    ],
+    "afterCall": 5
+   },
+   {
+    "title": "Search is case-sensitive for item names",
+    "severity": "medium",
+    "expected": "Capital letters don't matter in search, so \"cedar tent\" finds the Cedar Tent.",
+    "actual": "Searching \"cedar tent\" finds 0 items, while \"Cedar Tent\" finds 1.",
+    "evidence": [
+     "searchbox \"Search\" = \"cedar tent\"",
+     "0 items found"
+    ],
+    "n": 3,
+    "actions": [
+     {
+      "do": "fill",
+      "target": {
+       "role": "searchbox",
+       "name": "Search",
+       "nth": 0
+      },
+      "value": "cedar tent"
+     }
+    ],
+    "afterCall": 14
+   },
+   {
+    "title": "Item count above the list ignores the selected category",
+    "severity": "medium",
+    "expected": "The number above the list is how many items match; Camping should show 4 items found.",
+    "actual": "With Category = Camping the list holds 4 items but the count says \"14 items found\".",
+    "evidence": [
+     "combobox \"Category\" = \"Camping\" options: All | Bikes | Kayaks | Paddleboards | Camping",
+     "14 items found"
+    ],
+    "n": 4,
+    "actions": [
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Category",
+       "nth": 0
+      },
+      "value": "Camping"
+     }
+    ],
+    "afterCall": 16
+   },
+   {
+    "title": "Choosing a category on page 2 keeps page 2 and shows an empty list (\"Page 2 of 1\")",
+    "severity": "medium",
+    "expected": "A new category starts again at page 1 and shows the matching items.",
+    "actual": "Going to page 2 and then choosing Camping shows no items at all and \"Page 2 of 1\".",
+    "evidence": [
+     "Page 2 of 1"
+    ],
+    "n": 5,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Next page",
+       "nth": 0
+      }
+     },
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Category",
+       "nth": 0
+      },
+      "value": "Camping"
+     }
+    ],
+    "afterCall": 17
+   },
+   {
+    "title": "Saved items are lost when the page is reloaded",
+    "severity": "high",
+    "expected": "Saved items are kept when you reload the page.",
+    "actual": "After saving Cedar Tent (header shows \"Saved (1)\") and reloading, the header shows \"Saved (0)\" and the item is no longer saved.",
+    "evidence": [
+     "link \"Saved (0)\"",
+     "button \"Save Cedar Tent\""
+    ],
+    "n": 6,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Save Cedar Tent",
+       "nth": 0
+      }
+     },
+     {
+      "do": "reload"
+     }
+    ],
+    "afterCall": 31
+   },
+   {
+    "title": "No 10% discount on a rental of exactly 7 days",
+    "severity": "high",
+    "expected": "Rentals of 7 days or more get 10% off: 2 Cedar Tents for 7 days at $32 should be $403.20.",
+    "actual": "The cart line total is the full $448.00.",
+    "evidence": [
+     "From 2026-06-10 for 7 days",
+     "Quantity 2 (5 in stock)",
+     "Line total $448.00"
+    ],
+    "n": 7,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "link",
+       "name": "View Cedar Tent",
+       "nth": 0
+      }
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Days",
+       "nth": 0
+      },
+      "value": "7"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Quantity",
+       "nth": 0
+      },
+      "value": "2"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "open",
+      "route": "#/cart"
+     }
+    ],
+    "afterCall": 34
+   },
+   {
+    "title": "Cart number in the header counts lines, not units",
+    "severity": "medium",
+    "expected": "The number beside Cart is how many units are in it: 2 Cedar Tents should show \"Cart (2)\".",
+    "actual": "With one line of quantity 2 the header shows \"Cart (1)\".",
+    "evidence": [
+     "link \"Cart (1)\" (current)",
+     "Quantity 2 (5 in stock)"
+    ],
+    "n": 8,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "link",
+       "name": "View Cedar Tent",
+       "nth": 0
+      }
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Days",
+       "nth": 0
+      },
+      "value": "7"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Quantity",
+       "nth": 0
+      },
+      "value": "2"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "open",
+      "route": "#/cart"
+     }
+    ],
+    "afterCall": 34
+   },
+   {
+    "title": "Promo code field on the cart page has no label",
+    "severity": "low",
+    "expected": "Every field has a label that a screen reader can read.",
+    "actual": "The promo code text box has an empty accessible name; \"Promo code\" is only loose text beside it.",
+    "evidence": [
+     "textbox \"\" = \"\""
+    ],
+    "n": 9,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "link",
+       "name": "View Cedar Tent",
+       "nth": 0
+      }
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Days",
+       "nth": 0
+      },
+      "value": "7"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Quantity",
+       "nth": 0
+      },
+      "value": "2"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "open",
+      "route": "#/cart"
+     }
+    ],
+    "afterCall": 34
+   }
+  ],
+  "charter": "finding",
+  "title": "Finding gear",
+  "summary": "Filed 9 bugs: page not reset on sort (also on search, noted here, not filed separately) or category; text-based price sort; case-sensitive search; category count; saved items lost on reload; no 7-day discount; Cart counting lines; unlabelled promo field.\n\nTested search, categories, sorting, paging, saving and several item pages. Didn't open every item page, or test promo codes, delivery, checkout, profile, bookings or cancelling.",
+  "turns": 47,
+  "durationMs": 83208,
+  "tokens": {
+   "input": 23081,
+   "cached": 364236,
+   "output": 9489
+  },
+  "listPriceUsd": 0.2235216
+ },
+ "verdicts": [
+  {
+   "id": "planted/finding/1",
+   "verdict": {
+    "kind": "caught",
+    "bug": "filter-keeps-page"
+   }
+  },
+  {
+   "id": "planted/finding/2",
+   "verdict": {
+    "kind": "caught",
+    "bug": "price-sort-text"
+   }
+  },
+  {
+   "id": "planted/finding/3",
+   "verdict": {
+    "kind": "caught",
+    "bug": "search-case"
+   }
+  },
+  {
+   "id": "planted/finding/4",
+   "verdict": {
+    "kind": "caught",
+    "bug": "count-ignores-filter"
+   }
+  },
+  {
+   "id": "planted/finding/5",
+   "verdict": {
+    "kind": "caught",
+    "bug": "filter-keeps-page"
+   }
+  },
+  {
+   "id": "planted/finding/6",
+   "verdict": {
+    "kind": "caught",
+    "bug": "saved-lost"
+   }
+  },
+  {
+   "id": "planted/finding/7",
+   "verdict": {
+    "kind": "caught",
+    "bug": "weekly-boundary"
+   }
+  },
+  {
+   "id": "planted/finding/8",
+   "verdict": {
+    "kind": "caught",
+    "bug": "badge-counts-lines"
+   }
+  },
+  {
+   "id": "planted/finding/9",
+   "verdict": {
+    "kind": "caught",
+    "bug": "promo-unlabelled"
+   }
+  }
+ ]
+}

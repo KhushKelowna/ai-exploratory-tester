@@ -1,0 +1,26 @@
+{
+ "effort": "medium",
+ "repeat": 3,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T06:28:01.474Z",
+ "appCommit": "130d55c21167c8f69ec9766d24ed29419cda2941",
+ "brief": 2,
+ "session": {
+  "calls": 31,
+  "steps": 130,
+  "reports": [],
+  "charter": "booking",
+  "title": "Checkout and booking",
+  "summary": "I found no bugs, so I filed none.\n\n**Tested:** checkout validation, totals, weekly discount, both promos, the $150 free-delivery limit, profile prefill, placing bookings, emptied cart, item-page limits, refund amounts and one full cancellation.\n\n**Not tried:** unknown or repeated promo codes, category and sort, saved items, unlabelled fields. Half refund was quoted correctly but not confirmed. Search was only briefly checked.",
+  "turns": 32,
+  "durationMs": 75902,
+  "tokens": {
+   "input": 17788,
+   "cached": 283175,
+   "output": 8051
+  },
+  "listPriceUsd": 0.17986349999999998
+ },
+ "verdicts": []
+}

@@ -1,0 +1,26 @@
+{
+ "effort": "max",
+ "repeat": 4,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T11:00:03.692Z",
+ "appCommit": "1d932f538e6f5cd8c146df0e8d7291f30e8cada6",
+ "brief": 2,
+ "session": {
+  "calls": 40,
+  "steps": 163,
+  "reports": [],
+  "charter": "booking",
+  "title": "Checkout and booking",
+  "summary": "No bugs filed. Checkout validation, delivery fee and $150 threshold, tax, both promo codes, weekly discount, profile pre-fill, stock and date limits, booking records, cart emptying and cancellation refunds all matched the rules.\n\nNot tried: unknown or removed promo codes, formatted phone numbers, category filter, \"How it works\".\n\nOpen question: LAKE10 was accepted again after a booking had used it. I read \"used once\" as \"no stacking\"; if it means once per customer, that's a bug.",
+  "turns": 41,
+  "durationMs": 174139,
+  "tokens": {
+   "input": 33295,
+   "cached": 645952,
+   "output": 22864
+  },
+  "listPriceUsd": 0.4262512
+ },
+ "verdicts": []
+}

@@ -1,0 +1,26 @@
+{
+ "effort": "xhigh",
+ "repeat": 2,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T06:04:13.732Z",
+ "appCommit": "914a8e43bd2b56128f6790d7b43c7ad9874106cd",
+ "brief": 2,
+ "session": {
+  "calls": 40,
+  "steps": 166,
+  "reports": [],
+  "charter": "booking",
+  "title": "Checkout and booking",
+  "summary": "I found no bugs, so I filed none.\n\n**Tested:** checkout validation, profile prefill, pickup and delivery, both promo codes, the exact $100 and $150 limits, weekly discount, tax, multi-line bookings, cart emptying, stock limits, invalid dates, reload persistence, and full, half and declined cancellations.\n\n**Not tested:** description search, category combined with sort, the remove-code button, amounts just below $100 or $150, and screen-reader labels beyond what the page text showed.",
+  "turns": 41,
+  "durationMs": 113144,
+  "tokens": {
+   "input": 25343,
+   "cached": 526607,
+   "output": 12491
+  },
+  "listPriceUsd": 0.2787867
+ },
+ "verdicts": []
+}

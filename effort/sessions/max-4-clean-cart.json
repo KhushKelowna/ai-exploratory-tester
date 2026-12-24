@@ -1,0 +1,26 @@
+{
+ "effort": "max",
+ "repeat": 4,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T10:54:17.841Z",
+ "appCommit": "d2b4111f7d39296695587a658504b081f249458f",
+ "brief": 2,
+ "session": {
+  "calls": 40,
+  "steps": 154,
+  "reports": [],
+  "charter": "cart",
+  "title": "Renting and the cart",
+  "summary": "No bugs filed. Tested: date, length and quantity limits; line merging; weekly discount; LAKE10, FIRST20, delivery, tax and totals; checkout validation; booking; profile fill; cancellation; sorting, search, paging.\n\nOne judgement call: FIRST20 was accepted again after an earlier booking used it. I read “used once” as no stacking; check whether you meant once per customer.\n\nNot tested: the Saved page or saved items after reload, confirming a half refund, category filtering, empty-cart checkout, two bookings in one visit.",
+  "turns": 41,
+  "durationMs": 188390,
+  "tokens": {
+   "input": 37137,
+   "cached": 652931,
+   "output": 25142
+  },
+  "listPriceUsd": 0.4651011000000001
+ },
+ "verdicts": []
+}

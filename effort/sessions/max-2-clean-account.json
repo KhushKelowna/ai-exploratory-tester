@@ -1,0 +1,26 @@
+{
+ "effort": "max",
+ "repeat": 2,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T06:10:52.000Z",
+ "appCommit": "9b6533957c837d182fc3a6bd409147341b631b9a",
+ "brief": 2,
+ "session": {
+  "calls": 40,
+  "steps": 166,
+  "reports": [],
+  "charter": "account",
+  "title": "Cancelling and your things",
+  "summary": "**No bugs found, so I filed none; all 40 uses are spent.**\n\n**Tested:** booking validation and totals; cancel confirmation and refund cut-offs, including mixed start dates; saved items; profile and checkout pre-fill; reload persistence; over-limit dates and quantities; FIRST20 below $100.\n\n**Not reached:** search and category filters, exact $100/$150 thresholds, replacing one promo code with another, successfully merging cart lines, and Calm Water Board's page through its link (a URL I guessed showed \"Page not found\").",
+  "turns": 41,
+  "durationMs": 147378,
+  "tokens": {
+   "input": 30243,
+   "cached": 574252,
+   "output": 18673
+  },
+  "listPriceUsd": 0.36496720000000005
+ },
+ "verdicts": []
+}

@@ -13,9 +13,9 @@ export interface Round {
 }
 
 const ESCAPES: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
-const esc = (text: string) => text.replace(/[&<>"']/g, (c) => ESCAPES[c] ?? c);
-const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
-const REPO = "https://github.com/KhushKelowna/ai-exploratory-tester";
+export const esc = (text: string) => text.replace(/[&<>"']/g, (c) => ESCAPES[c] ?? c);
+export const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+export const REPO = "https://github.com/KhushKelowna/ai-exploratory-tester";
 
 /** "claude-sonnet-5-6" becomes "Claude Sonnet 5.6". */
 export function modelName(id: string): string {
@@ -117,7 +117,7 @@ const UNDECIDED = {
   "paths-split": "With the bug fixed, the recorded steps no longer lead to this page, so replay can't compare them.",
 } as const;
 
-export function resultsPage(rounds: readonly Round[], key: readonly PlantedBug[], style: string): string {
+export function resultsPage(rounds: readonly Round[], key: readonly PlantedBug[], style: string, effort = false): string {
   const round = rounds.at(-1);
   if (!round) throw new Error("There is no round to show");
   const { score } = round;
@@ -156,7 +156,7 @@ export function resultsPage(rounds: readonly Round[], key: readonly PlantedBug[]
     ${stat(score.falseAlarms, `false ${score.falseAlarms === 1 ? "alarm" : "alarms"} on the app with bugs`)}
     ${stat(score.cleanFalseAlarms, `false ${score.cleanFalseAlarms === 1 ? "alarm" : "alarms"} on a bug-free copy`)}
   </ul>
-  <p class="links"><a class="main" href="app/">Try the app with the bugs</a><a href="app/?build=clean">Bug-free copy</a><a href="${REPO}">Source on GitHub</a></p>
+  <p class="links"><a class="main" href="app/">Try the app with the bugs</a><a href="app/?build=clean">Bug-free copy</a>${effort ? '<a href="effort/">Effort levels compared</a>' : ""}<a href="${REPO}">Source on GitHub</a></p>
 </div>${hero}</header>
 <main>
 <section class="group"><h2>The planted bugs</h2>${board(round, key)}</section>

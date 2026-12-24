@@ -1,0 +1,26 @@
+{
+ "effort": "medium",
+ "repeat": 1,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T01:40:33.175Z",
+ "appCommit": "575580dffb5b39c49e9cbdaabfc333201a449ebb",
+ "brief": 2,
+ "session": {
+  "calls": 33,
+  "steps": 159,
+  "reports": [],
+  "charter": "booking",
+  "title": "Checkout and booking",
+  "summary": "I found no bugs, so I filed none.\n\n**Tested:** checkout validation, profile pre-fill, weekly discount, both promo codes, the $100 and $150 limits, delivery, tax, booking with mixed start dates, emptied cart, reload, stock caps, invalid rental inputs and two cancellations.\n\n**Not tested:** search, category, sort, pagination, saved items, or 8- or 14-day booking totals.\n\n**Ambiguity:** a promo code works again on a later booking. I read \"used once\" as not stacking.",
+  "turns": 34,
+  "durationMs": 86889,
+  "tokens": {
+   "input": 20648,
+   "cached": 331110,
+   "output": 9308
+  },
+  "listPriceUsd": 0.20866299999999993
+ },
+ "verdicts": []
+}

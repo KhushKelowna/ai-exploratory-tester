@@ -1,0 +1,464 @@
+{
+ "effort": "low",
+ "repeat": 5,
+ "build": "planted",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T11:06:45.001Z",
+ "appCommit": "31db4f732db9bf184f0490f0d157fb7aac5cd34a",
+ "brief": 2,
+ "session": {
+  "calls": 33,
+  "steps": 65,
+  "reports": [
+   {
+    "title": "Changing sort keeps the current page instead of going back to page 1",
+    "severity": "medium",
+    "expected": "A new sort starts again at page 1.",
+    "actual": "After choosing a sort on page 3, the list stays on page 3.",
+    "evidence": [
+     "Page 3 of 3"
+    ],
+    "n": 1,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Next page",
+       "nth": 0
+      }
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Next page",
+       "nth": 0
+      }
+     },
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Sort by",
+       "nth": 0
+      },
+      "value": "Price: high to low"
+     }
+    ],
+    "afterCall": 5
+   },
+   {
+    "title": "Sorting by price orders prices as text, not as numbers",
+    "severity": "high",
+    "expected": "Price high to low lists $110, $95, $70, $65 and so on, with $9 and $7 at the end.",
+    "actual": "The order is $95, $9, $70, $7, $65, ... and $110 is on the last page.",
+    "evidence": [
+     "$95.00 a day",
+     "$9.00 a day",
+     "$70.00 a day",
+     "$7.00 a day"
+    ],
+    "n": 2,
+    "actions": [
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Sort by",
+       "nth": 0
+      },
+      "value": "Price: high to low"
+     }
+    ],
+    "afterCall": 7
+   },
+   {
+    "title": "Search is case sensitive: \"BOARD\" finds nothing while \"board\" finds 3",
+    "severity": "medium",
+    "expected": "Capital letters don't matter, so \"BOARD\" matches the same 3 items as \"board\".",
+    "actual": "\"BOARD\" shows 0 items.",
+    "evidence": [
+     "0 items found",
+     "Nothing matches. Try a shorter search or another category."
+    ],
+    "n": 3,
+    "actions": [
+     {
+      "do": "fill",
+      "target": {
+       "role": "searchbox",
+       "name": "Search",
+       "nth": 0
+      },
+      "value": "BOARD"
+     }
+    ],
+    "afterCall": 12
+   },
+   {
+    "title": "Changing category keeps the current page, showing an empty \"Page 2 of 1\"",
+    "severity": "medium",
+    "expected": "A new category starts again at page 1.",
+    "actual": "Choosing Camping on page 2 shows no items and \"Page 2 of 1\".",
+    "evidence": [
+     "Page 2 of 1"
+    ],
+    "n": 4,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Next page",
+       "nth": 0
+      }
+     },
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Category",
+       "nth": 0
+      },
+      "value": "Camping"
+     }
+    ],
+    "afterCall": 13
+   },
+   {
+    "title": "Item count ignores the category filter",
+    "severity": "medium",
+    "expected": "The number above the list is how many items match: 4 for Camping.",
+    "actual": "It says \"14 items found\" while only 4 camping items are listed.",
+    "evidence": [
+     "14 items found"
+    ],
+    "n": 5,
+    "actions": [
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Category",
+       "nth": 0
+      },
+      "value": "Camping"
+     }
+    ],
+    "afterCall": 14
+   },
+   {
+    "title": "A new search also keeps the current page, hiding the matches",
+    "severity": "medium",
+    "expected": "A new search starts again at page 1.",
+    "actual": "Searching \"tent\" on page 2 says 1 item found but shows none, at \"Page 2 of 1\". Probably the same cause as the sort and category page reports.",
+    "evidence": [
+     "1 item found",
+     "Page 2 of 1"
+    ],
+    "n": 6,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Next page",
+       "nth": 0
+      }
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "searchbox",
+       "name": "Search",
+       "nth": 0
+      },
+      "value": "tent"
+     }
+    ],
+    "afterCall": 16
+   },
+   {
+    "title": "No 10% discount on a rental of exactly 7 days",
+    "severity": "high",
+    "expected": "Rentals of 7 days or more get 10% off: 2 × 7 × $110 less 10% = $1386.00.",
+    "actual": "The full $1540.00 is charged, on the item page and in the cart.",
+    "evidence": [
+     "2 × 7 days at $110.00 $1540.00",
+     "Price before tax $1540.00"
+    ],
+    "n": 7,
+    "actions": [
+     {
+      "do": "open",
+      "route": "#/item/osprey-touring"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Days",
+       "nth": 0
+      },
+      "value": "7"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Quantity",
+       "nth": 0
+      },
+      "value": "2"
+     }
+    ],
+    "afterCall": 24
+   },
+   {
+    "title": "Cart badge counts lines instead of units",
+    "severity": "medium",
+    "expected": "\"Cart (2)\" for a line with 2 units.",
+    "actual": "The header shows \"Cart (1)\".",
+    "evidence": [
+     "Cart (1)",
+     "Quantity 2 (2 in stock)"
+    ],
+    "n": 8,
+    "actions": [
+     {
+      "do": "open",
+      "route": "#/item/osprey-touring"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Days",
+       "nth": 0
+      },
+      "value": "7"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Quantity",
+       "nth": 0
+      },
+      "value": "2"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "open",
+      "route": "#/cart"
+     }
+    ],
+    "afterCall": 25
+   },
+   {
+    "title": "Promo code field on the cart has no label",
+    "severity": "low",
+    "expected": "Every field has a label a screen reader can read.",
+    "actual": "The promo code textbox has an empty accessible name; \"Promo code\" is only plain text beside it.",
+    "evidence": [
+     "textbox \"\" = \"\""
+    ],
+    "n": 9,
+    "actions": [
+     {
+      "do": "open",
+      "route": "#/item/osprey-touring"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Days",
+       "nth": 0
+      },
+      "value": "7"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Quantity",
+       "nth": 0
+      },
+      "value": "2"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "open",
+      "route": "#/cart"
+     }
+    ],
+    "afterCall": 25
+   },
+   {
+    "title": "Item page accepts a start date in the past",
+    "severity": "high",
+    "expected": "A rental starts today (2026-06-10) or later, so 2026-06-09 is refused.",
+    "actual": "A rental starting 2026-06-09 is added to the cart.",
+    "evidence": [
+     "Added 1 × Cedar Tent, 2026-06-09 for 1 day."
+    ],
+    "n": 10,
+    "actions": [
+     {
+      "do": "open",
+      "route": "#/item/cedar-tent"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "date",
+       "name": "Start date",
+       "nth": 0
+      },
+      "value": "2026-06-09"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     }
+    ],
+    "afterCall": 29
+   },
+   {
+    "title": "Saved items are lost when the page is reloaded",
+    "severity": "high",
+    "expected": "Saved items are kept on reload: \"Saved (1)\" with Cedar Tent still saved.",
+    "actual": "After reload the header shows \"Saved (0)\" and the item is unsaved.",
+    "evidence": [
+     "Saved (0)",
+     "Save Cedar Tent"
+    ],
+    "n": 11,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Save Cedar Tent",
+       "nth": 0
+      }
+     },
+     {
+      "do": "reload"
+     }
+    ],
+    "afterCall": 33
+   }
+  ],
+  "charter": "finding",
+  "title": "Finding gear",
+  "summary": "I filed 11 bugs.\n\n**Tested:** search, category, sort, paging, the item counter, item pages, saving, reload, and some rental and cart limits.\n\n**Found:** price sorting, case-sensitive search, page not resetting (3 reports, likely one cause), wrong count under category filter, no discount at 7 days, past start dates, cart badge, unlabelled promo field, lost saved items.\n\n**Not tested:** promo codes, delivery, checkout, bookings, cancelling, profile, and most item pages.",
+  "turns": 45,
+  "durationMs": 70364,
+  "tokens": {
+   "input": 20655,
+   "cached": 331163,
+   "output": 7756
+  },
+  "listPriceUsd": 0.1931843
+ },
+ "verdicts": [
+  {
+   "id": "planted/finding/1",
+   "verdict": {
+    "kind": "caught",
+    "bug": "filter-keeps-page"
+   }
+  },
+  {
+   "id": "planted/finding/2",
+   "verdict": {
+    "kind": "caught",
+    "bug": "price-sort-text"
+   }
+  },
+  {
+   "id": "planted/finding/3",
+   "verdict": {
+    "kind": "caught",
+    "bug": "search-case"
+   }
+  },
+  {
+   "id": "planted/finding/4",
+   "verdict": {
+    "kind": "caught",
+    "bug": "filter-keeps-page"
+   }
+  },
+  {
+   "id": "planted/finding/5",
+   "verdict": {
+    "kind": "caught",
+    "bug": "count-ignores-filter"
+   }
+  },
+  {
+   "id": "planted/finding/6",
+   "verdict": {
+    "kind": "caught",
+    "bug": "filter-keeps-page"
+   }
+  },
+  {
+   "id": "planted/finding/7",
+   "verdict": {
+    "kind": "caught",
+    "bug": "weekly-boundary"
+   }
+  },
+  {
+   "id": "planted/finding/8",
+   "verdict": {
+    "kind": "caught",
+    "bug": "badge-counts-lines"
+   }
+  },
+  {
+   "id": "planted/finding/9",
+   "verdict": {
+    "kind": "caught",
+    "bug": "promo-unlabelled"
+   }
+  },
+  {
+   "id": "planted/finding/10",
+   "verdict": {
+    "kind": "caught",
+    "bug": "past-date"
+   }
+  },
+  {
+   "id": "planted/finding/11",
+   "verdict": {
+    "kind": "caught",
+    "bug": "saved-lost"
+   }
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "effort": "xhigh",
+ "repeat": 1,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T01:48:29.325Z",
+ "appCommit": "8bfca9cf635ace7a3f0f23374600f186638f8cb3",
+ "brief": 2,
+ "session": {
+  "calls": 39,
+  "steps": 157,
+  "reports": [],
+  "charter": "account",
+  "title": "Cancelling and your things",
+  "summary": "I found no bugs, so filed none (39 of 40 uses).\n\n**Tested:** bookings; full and half refunds; cancellation limits and confirmation; saved items; profile autofill; reload persistence; checkout validation; weekly discount; promo totals; free delivery at exactly $150; past dates, 15 days and over-stock.\n\n**Not tried:** 14-day or zero-quantity rentals, FIRST20 at exactly $100, swapping codes, description-only search matches, merging cart lines below stock, or the How it works page.",
+  "turns": 40,
+  "durationMs": 102460,
+  "tokens": {
+   "input": 22680,
+   "cached": 466393,
+   "output": 10904
+  },
+  "listPriceUsd": 0.24624730000000003
+ },
+ "verdicts": []
+}

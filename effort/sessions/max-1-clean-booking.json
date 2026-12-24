@@ -1,0 +1,26 @@
+{
+ "effort": "max",
+ "repeat": 1,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T01:42:03.769Z",
+ "appCommit": "575580dffb5b39c49e9cbdaabfc333201a449ebb",
+ "brief": 2,
+ "session": {
+  "calls": 40,
+  "steps": 173,
+  "reports": [],
+  "charter": "booking",
+  "title": "Checkout and booking",
+  "summary": "I found no bugs, so I filed none. I tested cart totals, discounts, both promo codes, delivery and tax, booking validation, profile pre-fill, four bookings, date and stock limits, cancellation, reload persistence, and briefly search, sort and saved items.\n\nNot tested: search combined with category, unsaving, \"How it works\", or exactly $150 without a promo.\n\nOne question: LAKE10 worked again on a later booking. I read \"used once\" as no stacking; if it means once per customer, that's a bug.",
+  "turns": 41,
+  "durationMs": 179522,
+  "tokens": {
+   "input": 33326,
+   "cached": 652026,
+   "output": 23803
+  },
+  "listPriceUsd": 0.4363766000000001
+ },
+ "verdicts": []
+}

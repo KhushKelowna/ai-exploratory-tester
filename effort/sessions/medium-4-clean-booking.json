@@ -1,0 +1,26 @@
+{
+ "effort": "medium",
+ "repeat": 4,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T10:58:41.645Z",
+ "appCommit": "1d932f538e6f5cd8c146df0e8d7291f30e8cada6",
+ "brief": 2,
+ "session": {
+  "calls": 35,
+  "steps": 152,
+  "reports": [],
+  "charter": "booking",
+  "title": "Checkout and booking",
+  "summary": "I found no bugs, so I filed none.\n\n**Tested:** checkout validation, profile prefill, pickup and delivery, both promo codes and their limits, totals and tax, weekly discount, updates after cart changes, emptied cart, booking records, past-date and quantity limits, and some cancellations. I used 35 of 40 actions.\n\n**Not reached:** confirming a half refund (I only saw the prompt), cancelling a second time, a 13-day or exactly 14-day booking through checkout, search, sorting, paging and saved items.",
+  "turns": 36,
+  "durationMs": 80683,
+  "tokens": {
+   "input": 21381,
+   "cached": 318164,
+   "output": 8867
+  },
+  "listPriceUsd": 0.2058944
+ },
+ "verdicts": []
+}

@@ -1,0 +1,26 @@
+{
+ "effort": "max",
+ "repeat": 1,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T01:48:57.220Z",
+ "appCommit": "8bfca9cf635ace7a3f0f23374600f186638f8cb3",
+ "brief": 2,
+ "session": {
+  "calls": 40,
+  "steps": 144,
+  "reports": [],
+  "charter": "account",
+  "title": "Cancelling and your things",
+  "summary": "I found no bugs, so I filed none. All 40 uses are spent.\n\n**Tested:** booking validation and records; full, half and blocked cancellations, including mixed start dates and \"Keep\"; saved items; profile saving, clearing and pre-fill; reload persistence; field labels; stock limit; past dates; 15-day rentals; free delivery at exactly $150; FIRST20 below $100.\n\n**Not reached:** category filtering, page reset, low-to-high sort, exactly 14 days, FIRST20 at exactly $100, unsaving everything, other malformed emails.",
+  "turns": 41,
+  "durationMs": 152383,
+  "tokens": {
+   "input": 30473,
+   "cached": 583271,
+   "output": 19062
+  },
+  "listPriceUsd": 0.3706750999999999
+ },
+ "verdicts": []
+}

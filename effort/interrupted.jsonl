@@ -1,0 +1,13 @@
+{"session":"max-2-planted-cart","startedAt":"2026-12-24T01:59:02.628Z","calls":12,"reports":3,"error":"Claude returned an error: You've hit your 5-hour limit · resets 5:50am (UTC)"}
+{"session":"low-2-clean-cart","startedAt":"2026-12-24T01:59:20.011Z","calls":16,"reports":0,"error":"Claude returned an error: You've hit your 5-hour limit · resets 5:50am (UTC)"}
+{"session":"medium-2-clean-cart","startedAt":"2026-12-24T01:59:43.407Z","calls":11,"reports":0,"error":"Claude returned an error: You've hit your 5-hour limit · resets 5:50am (UTC)"}
+{"session":"high-2-clean-cart","startedAt":"2026-12-24T02:01:27.253Z","calls":0,"reports":0,"error":"Claude returned an error: You've hit your 5-hour limit · resets 5:50am (UTC)"}
+{"session":"low-2-clean-cart","startedAt":"2026-12-24T02:01:27.253Z","calls":0,"reports":0,"error":"Claude returned an error: You've hit your 5-hour limit · resets 5:50am (UTC)"}
+{"session":"medium-2-clean-cart","startedAt":"2026-12-24T02:01:27.253Z","calls":0,"reports":0,"error":"Claude returned an error: You've hit your 5-hour limit · resets 5:50am (UTC)"}
+{"session":"max-2-planted-cart","startedAt":"2026-12-24T02:01:27.253Z","calls":0,"reports":0,"error":"Claude returned an error: You've hit your 5-hour limit · resets 5:50am (UTC)"}
+{"session":"high-4-planted-cart","startedAt":"2026-12-24T06:42:44.302Z","calls":26,"reports":8,"error":"Claude returned an error: You've hit your 5-hour limit · resets 10:50am (UTC)"}
+{"session":"xhigh-4-planted-cart","startedAt":"2026-12-24T06:42:45.534Z","calls":24,"reports":7,"error":"Claude returned an error: You've hit your 5-hour limit · resets 10:50am (UTC)"}
+{"session":"xhigh-5-clean-booking","startedAt":"2026-12-24T11:22:57.717Z","calls":34,"reports":0,"error":"Claude returned an error: You've hit your 5-hour limit · resets 3:50pm (UTC)"}
+{"session":"medium-5-planted-account","startedAt":"2026-12-24T11:24:33.698Z","calls":1,"reports":0,"error":"Claude returned an error: You've hit your 5-hour limit · resets 3:50pm (UTC)"}
+{"session":"low-5-planted-account","startedAt":"2026-12-24T11:24:05.002Z","calls":15,"reports":5,"error":"Claude returned an error: You've hit your 5-hour limit · resets 3:50pm (UTC)"}
+{"session":"max-5-clean-booking","startedAt":"2026-12-24T11:23:03.278Z","calls":28,"reports":0,"error":"Claude returned an error: You've hit your 5-hour limit · resets 3:50pm (UTC)"}

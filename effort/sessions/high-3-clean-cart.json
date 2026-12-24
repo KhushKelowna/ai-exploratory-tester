@@ -1,0 +1,26 @@
+{
+ "effort": "high",
+ "repeat": 3,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T06:21:07.808Z",
+ "appCommit": "0846692c59a719c400365f73e7abc24180ccc1cf",
+ "brief": 2,
+ "session": {
+  "calls": 39,
+  "steps": 140,
+  "reports": [],
+  "charter": "cart",
+  "title": "Renting and the cart",
+  "summary": "I found no bugs, so I filed none. I tested rental limits, weekly discounts, stock caps, cart merging, both promo codes, the $100 and $150 thresholds, tax, checkout validation, booking and refunds.\n\nFIRST20 applied again after an earlier booking used it. I read “used once” as “no stacking”; if it means once per customer, that's a bug.\n\nNot tested: category filtering, high-to-low sort, unsaving, or cancelling exactly two days before the start.",
+  "turns": 40,
+  "durationMs": 88431,
+  "tokens": {
+   "input": 23055,
+   "cached": 473957,
+   "output": 9122
+  },
+  "listPriceUsd": 0.23068769999999997
+ },
+ "verdicts": []
+}

@@ -1,0 +1,228 @@
+{
+ "effort": "low",
+ "repeat": 3,
+ "build": "planted",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T06:11:11.698Z",
+ "appCommit": "9b6533957c837d182fc3a6bd409147341b631b9a",
+ "brief": 2,
+ "session": {
+  "calls": 36,
+  "steps": 63,
+  "reports": [
+   {
+    "title": "Changing sort on the gear list keeps the current page instead of going back to page 1",
+    "severity": "medium",
+    "expected": "A new sort starts again at page 1.",
+    "actual": "On page 2, choosing a different sort leaves the list on page 2.",
+    "evidence": [
+     "Page 2 of 3"
+    ],
+    "n": 1,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Next page",
+       "nth": 0
+      }
+     },
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Sort by",
+       "nth": 0
+      },
+      "value": "Price: high to low"
+     }
+    ],
+    "afterCall": 5
+   },
+   {
+    "title": "Price sort on the gear list orders prices as text, not as numbers",
+    "severity": "high",
+    "expected": "\"Price: high to low\" lists items from the most to the least expensive ($110 first).",
+    "actual": "$95 is first, then $9, $70, $7, $65; the $110 item is not on page 1. Low to high is wrong in the same way.",
+    "evidence": [
+     "$9.00 a day",
+     "$70.00 a day",
+     "$7.00 a day"
+    ],
+    "n": 2,
+    "actions": [
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Sort by",
+       "nth": 0
+      },
+      "value": "Price: high to low"
+     }
+    ],
+    "afterCall": 6
+   },
+   {
+    "title": "Search is case sensitive: \"Kayak\" finds nothing",
+    "severity": "high",
+    "expected": "Capital letters don't matter, so \"Kayak\" finds the same 3 items as \"kayak\".",
+    "actual": "\"Kayak\" gives 0 items.",
+    "evidence": [
+     "searchbox \"Search\" = \"Kayak\"",
+     "0 items found"
+    ],
+    "n": 3,
+    "actions": [
+     {
+      "do": "fill",
+      "target": {
+       "role": "searchbox",
+       "name": "Search",
+       "nth": 0
+      },
+      "value": "Kayak"
+     }
+    ],
+    "afterCall": 10
+   },
+   {
+    "title": "Changing category keeps the old page number, showing an empty \"Page 3 of 1\"",
+    "severity": "medium",
+    "expected": "A new category starts again at page 1 and shows its items.",
+    "actual": "From page 3, choosing Camping shows no items and \"Page 3 of 1\".",
+    "evidence": [
+     "Page 3 of 1"
+    ],
+    "n": 4,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Next page",
+       "nth": 0
+      }
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Next page",
+       "nth": 0
+      }
+     },
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Category",
+       "nth": 0
+      },
+      "value": "Camping"
+     }
+    ],
+    "afterCall": 12
+   },
+   {
+    "title": "Item count above the list ignores the chosen category",
+    "severity": "medium",
+    "expected": "The number above the list is how many items match: 4 for Camping.",
+    "actual": "It says 14 items found while only 4 are listed.",
+    "evidence": [
+     "14 items found"
+    ],
+    "n": 5,
+    "actions": [
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Category",
+       "nth": 0
+      },
+      "value": "Camping"
+     }
+    ],
+    "afterCall": 13
+   },
+   {
+    "title": "Glide Race Board item page is blank with a TypeError",
+    "severity": "high",
+    "expected": "The item's page shows its description, price and stock, and lets you rent it.",
+    "actual": "Only the menu appears, with a TypeError; the item can't be viewed or rented.",
+    "evidence": [
+     "page error: TypeError: Cannot read properties of undefined (reading 'length')"
+    ],
+    "n": 6,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "link",
+       "name": "View Glide Race Board",
+       "nth": 0
+      }
+     }
+    ],
+    "afterCall": 25
+   }
+  ],
+  "charter": "finding",
+  "title": "Finding gear",
+  "summary": "I filed 6 bugs:\n- Sort and category changes keep the old page number (two reports).\n- Price sort treats prices as text.\n- Search is case sensitive.\n- The item count ignores category.\n- The Glide Race Board page crashes.\n\nA new search also keeps the old page; I didn't file that separately. I tested search, categories, sorting, paging and most item pages. I didn't open Town Cruiser's page and check its contents, or test renting, checkout or cancelling.",
+  "turns": 43,
+  "durationMs": 56079,
+  "tokens": {
+   "input": 18947,
+   "cached": 211997,
+   "output": 6426
+  },
+  "listPriceUsd": 0.1611597
+ },
+ "verdicts": [
+  {
+   "id": "planted/finding/1",
+   "verdict": {
+    "kind": "caught",
+    "bug": "filter-keeps-page"
+   }
+  },
+  {
+   "id": "planted/finding/2",
+   "verdict": {
+    "kind": "caught",
+    "bug": "price-sort-text"
+   }
+  },
+  {
+   "id": "planted/finding/3",
+   "verdict": {
+    "kind": "caught",
+    "bug": "search-case"
+   }
+  },
+  {
+   "id": "planted/finding/4",
+   "verdict": {
+    "kind": "caught",
+    "bug": "filter-keeps-page"
+   }
+  },
+  {
+   "id": "planted/finding/5",
+   "verdict": {
+    "kind": "caught",
+    "bug": "count-ignores-filter"
+   }
+  },
+  {
+   "id": "planted/finding/6",
+   "verdict": {
+    "kind": "caught",
+    "bug": "item-page-crash"
+   }
+  }
+ ]
+}

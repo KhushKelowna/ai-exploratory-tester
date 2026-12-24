@@ -1,0 +1,26 @@
+{
+ "effort": "xhigh",
+ "repeat": 5,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T16:01:10.389Z",
+ "appCommit": "7efa1a7052d159e2c07feecf936f929a0d6b9e8b",
+ "brief": 2,
+ "session": {
+  "calls": 39,
+  "steps": 136,
+  "reports": [],
+  "charter": "account",
+  "title": "Cancelling and your things",
+  "summary": "I found no rule breaks, so I filed nothing. I tested bookings, full and half refunds, cancel confirmation, saved items, the profile, reload persistence, checkout validation, promos, delivery fees, weekly discounts, stock limits and search. One booking attempt failed, probably because my click unticked the already-ticked terms box. I didn't try the exact $100 and $150 thresholds, zero days or quantity, or the \"How it works\" page.",
+  "turns": 40,
+  "durationMs": 97919,
+  "tokens": {
+   "input": 22453,
+   "cached": 444371,
+   "output": 10610
+  },
+  "listPriceUsd": 0.24019709999999997
+ },
+ "verdicts": []
+}

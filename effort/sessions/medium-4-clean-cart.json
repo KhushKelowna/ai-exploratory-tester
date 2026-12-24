@@ -1,0 +1,26 @@
+{
+ "effort": "medium",
+ "repeat": 4,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T10:52:57.748Z",
+ "appCommit": "d2b4111f7d39296695587a658504b081f249458f",
+ "brief": 2,
+ "session": {
+  "calls": 37,
+  "steps": 137,
+  "reports": [],
+  "charter": "cart",
+  "title": "Renting and the cart",
+  "summary": "No bugs found, so I filed none.\n\n**Tested:** dates, day and quantity limits, weekly discount, cart merging and stock, promo codes, delivery thresholds, tax totals, checkout validation, profile prefill, bookings, cancellation amounts, search, sorting and saved items.\n\n**Not tried:** completing the half-refund cancellation, \"How it works\", screen-reader labels on every page.\n\n**To confirm:** FIRST20 worked again on a second booking. I read \"used once\" as once per order.",
+  "turns": 38,
+  "durationMs": 78831,
+  "tokens": {
+   "input": 21977,
+   "cached": 393667,
+   "output": 7861
+  },
+  "listPriceUsd": 0.2057527
+ },
+ "verdicts": []
+}

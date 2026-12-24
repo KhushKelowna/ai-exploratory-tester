@@ -1,0 +1,470 @@
+{
+ "effort": "xhigh",
+ "repeat": 1,
+ "build": "planted",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T01:26:58.294Z",
+ "appCommit": "9c87faa4d1de8197723364f2b5b353ef70bc81b4",
+ "brief": 2,
+ "session": {
+  "calls": 40,
+  "steps": 100,
+  "reports": [
+   {
+    "title": "Changing Sort by keeps the current page instead of returning to page 1",
+    "severity": "medium",
+    "expected": "A new sort starts again at page 1.",
+    "actual": "On page 3, choosing \"Price: low to high\" leaves the list on page 3 of 3, showing only the last two items.",
+    "evidence": [
+     "Page 3 of 3"
+    ],
+    "n": 1,
+    "actions": [
+     {
+      "do": "open",
+      "route": "#/"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Next page",
+       "nth": 0
+      }
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Next page",
+       "nth": 0
+      }
+     },
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Sort by",
+       "nth": 0
+      },
+      "value": "Price: low to high"
+     }
+    ],
+    "afterCall": 5
+   },
+   {
+    "title": "Price sort orders prices as text, not as numbers",
+    "severity": "high",
+    "expected": "\"Price: low to high\" lists items by price: $7, $9, $12, $15 and so on up to $110.",
+    "actual": "The list starts with $110, then $12, $15, $28, $32, $40. The $7 and $9 items are not on page 1.",
+    "evidence": [
+     "$110.00 a day",
+     "$12.00 a day"
+    ],
+    "n": 2,
+    "actions": [
+     {
+      "do": "open",
+      "route": "#/"
+     },
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Sort by",
+       "nth": 0
+      },
+      "value": "Price: low to high"
+     }
+    ],
+    "afterCall": 7
+   },
+   {
+    "title": "Search is case-sensitive: \"KAYAK\" finds nothing",
+    "severity": "medium",
+    "expected": "Capital letters don't matter, so \"KAYAK\" finds the same 3 items as \"kayak\".",
+    "actual": "\"KAYAK\" shows 0 items found, while \"kayak\" shows the 3 kayaks.",
+    "evidence": [
+     "searchbox \"Search\" = \"KAYAK\"",
+     "0 items found"
+    ],
+    "n": 3,
+    "actions": [
+     {
+      "do": "open",
+      "route": "#/"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "searchbox",
+       "name": "Search",
+       "nth": 0
+      },
+      "value": "KAYAK"
+     }
+    ],
+    "afterCall": 11
+   },
+   {
+    "title": "Item count above the list ignores the category filter",
+    "severity": "medium",
+    "expected": "The number above the list is how many items match: 4 for Camping.",
+    "actual": "With Category set to Camping, 4 items are listed but the count says \"14 items found\".",
+    "evidence": [
+     "combobox \"Category\" = \"Camping\" options: All | Bikes | Kayaks | Paddleboards | Camping",
+     "14 items found"
+    ],
+    "n": 4,
+    "actions": [
+     {
+      "do": "open",
+      "route": "#/"
+     },
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Category",
+       "nth": 0
+      },
+      "value": "Camping"
+     }
+    ],
+    "afterCall": 15
+   },
+   {
+    "title": "Choosing a category on page 2 leaves an empty list at \"Page 2 of 1\"",
+    "severity": "medium",
+    "expected": "A new category starts again at page 1 and shows the matching items.",
+    "actual": "After going to page 2 and choosing Camping, no items are listed and the pager says \"Page 2 of 1\". Typing a new search on page 2 also stays on page 2. Possibly the same cause as report 1 (sort).",
+    "evidence": [
+     "Page 2 of 1"
+    ],
+    "n": 5,
+    "actions": [
+     {
+      "do": "open",
+      "route": "#/"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Next page",
+       "nth": 0
+      }
+     },
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Category",
+       "nth": 0
+      },
+      "value": "Camping"
+     }
+    ],
+    "afterCall": 16
+   },
+   {
+    "title": "No 10% discount for a rental of exactly 7 days",
+    "severity": "high",
+    "expected": "Rentals of 7 days or more get 10% off: 7 days at $70 should be $490 - $49 = $441.",
+    "actual": "At 7 days no weekly discount is applied and the price before tax is $490.00. At 8 days the discount does appear.",
+    "evidence": [
+     "1 × 7 days at $70.00 $490.00",
+     "Price before tax $490.00"
+    ],
+    "n": 6,
+    "actions": [
+     {
+      "do": "open",
+      "route": "#/item/loon-tandem"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Days",
+       "nth": 0
+      },
+      "value": "7"
+     }
+    ],
+    "afterCall": 24
+   },
+   {
+    "title": "Number beside Cart counts lines, not units",
+    "severity": "medium",
+    "expected": "The number beside Cart is how many units are in it: 3.",
+    "actual": "With 3 Loon Tandems in the cart, the header shows \"Cart (1)\".",
+    "evidence": [
+     "link \"Cart (1)\" (current)",
+     "Quantity 3 (3 in stock)"
+    ],
+    "n": 7,
+    "actions": [
+     {
+      "do": "open",
+      "route": "#/item/loon-tandem"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Quantity",
+       "nth": 0
+      },
+      "value": "3"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "open",
+      "route": "#/cart"
+     }
+    ],
+    "afterCall": 27
+   },
+   {
+    "title": "Promo code field on the cart page has no label for screen readers",
+    "severity": "low",
+    "expected": "Every field has a label that a screen reader can read.",
+    "actual": "\"Promo code\" appears only as loose text; the textbox itself has an empty accessible name.",
+    "evidence": [
+     "textbox \"\" = \"\""
+    ],
+    "n": 8,
+    "actions": [
+     {
+      "do": "open",
+      "route": "#/item/loon-tandem"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Quantity",
+       "nth": 0
+      },
+      "value": "3"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "open",
+      "route": "#/cart"
+     }
+    ],
+    "afterCall": 27
+   },
+   {
+    "title": "Saved items are lost when the page is reloaded",
+    "severity": "high",
+    "expected": "Saved items are kept on reload: both saved items still listed and \"Saved (2)\".",
+    "actual": "After saving two items and reloading, the header shows \"Saved (0)\" and the page says \"Nothing saved yet.\"",
+    "evidence": [
+     "link \"Saved (0)\" (current)",
+     "Nothing saved yet."
+    ],
+    "n": 9,
+    "actions": [
+     {
+      "do": "open",
+      "route": "#/item/osprey-touring"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Save Osprey Touring",
+       "nth": 0
+      }
+     },
+     {
+      "do": "open",
+      "route": "#/"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Save Cedar Tent",
+       "nth": 0
+      }
+     },
+     {
+      "do": "open",
+      "route": "#/saved"
+     },
+     {
+      "do": "reload"
+     }
+    ],
+    "afterCall": 31
+   },
+   {
+    "title": "Item page accepts a start date in the past",
+    "severity": "high",
+    "expected": "A rental starts today (2026-06-10) or later, so a 2026-06-09 start is refused.",
+    "actual": "Start date 2026-06-09 is priced and added to the cart with a success message.",
+    "evidence": [
+     "Added 1 × Cedar Tent, 2026-06-09 for 1 day."
+    ],
+    "n": 10,
+    "actions": [
+     {
+      "do": "open",
+      "route": "#/item/cedar-tent"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "date",
+       "name": "Start date",
+       "nth": 0
+      },
+      "value": "2026-06-09"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     }
+    ],
+    "afterCall": 35
+   },
+   {
+    "title": "Glide Race Board item page crashes and shows nothing",
+    "severity": "high",
+    "expected": "Every item has its own page with its description, price and stock.",
+    "actual": "Opening the Glide Race Board shows only the menu and a TypeError, so the item can't be viewed or rented from its page.",
+    "evidence": [
+     "page error: TypeError: Cannot read properties of undefined (reading 'length')"
+    ],
+    "n": 11,
+    "actions": [
+     {
+      "do": "open",
+      "route": "#/"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "link",
+       "name": "View Glide Race Board",
+       "nth": 0
+      }
+     }
+    ],
+    "afterCall": 37
+   }
+  ],
+  "charter": "finding",
+  "title": "Finding gear",
+  "summary": "I filed 11 bugs:\n- **Finding gear:** text-based price sort, case-sensitive search, category count, Glide Race page crash.\n- **Paging:** sort, category and search don't reset the page (two reports, possibly one cause).\n- **Elsewhere:** 7-day discount, past start dates, lost saved items, cart count, unlabelled promo field.\n\nI tested search, categories, sorting, paging, saving and six item pages. I didn't check the other eight item pages, promo codes, delivery, booking, cancelling or profile.",
+  "turns": 52,
+  "durationMs": 110894,
+  "tokens": {
+   "input": 27135,
+   "cached": 574304,
+   "output": 12089
+  },
+  "listPriceUsd": 0.28670039999999997
+ },
+ "verdicts": [
+  {
+   "id": "planted/finding/1",
+   "verdict": {
+    "kind": "caught",
+    "bug": "filter-keeps-page"
+   }
+  },
+  {
+   "id": "planted/finding/2",
+   "verdict": {
+    "kind": "caught",
+    "bug": "price-sort-text"
+   }
+  },
+  {
+   "id": "planted/finding/3",
+   "verdict": {
+    "kind": "caught",
+    "bug": "search-case"
+   }
+  },
+  {
+   "id": "planted/finding/4",
+   "verdict": {
+    "kind": "caught",
+    "bug": "count-ignores-filter"
+   }
+  },
+  {
+   "id": "planted/finding/5",
+   "verdict": {
+    "kind": "caught",
+    "bug": "filter-keeps-page"
+   }
+  },
+  {
+   "id": "planted/finding/6",
+   "verdict": {
+    "kind": "caught",
+    "bug": "weekly-boundary"
+   }
+  },
+  {
+   "id": "planted/finding/7",
+   "verdict": {
+    "kind": "caught",
+    "bug": "badge-counts-lines"
+   }
+  },
+  {
+   "id": "planted/finding/8",
+   "verdict": {
+    "kind": "caught",
+    "bug": "promo-unlabelled"
+   }
+  },
+  {
+   "id": "planted/finding/9",
+   "verdict": {
+    "kind": "caught",
+    "bug": "saved-lost"
+   }
+  },
+  {
+   "id": "planted/finding/10",
+   "verdict": {
+    "kind": "caught",
+    "bug": "past-date"
+   }
+  },
+  {
+   "id": "planted/finding/11",
+   "verdict": {
+    "kind": "caught",
+    "bug": "item-page-crash"
+   }
+  }
+ ]
+}

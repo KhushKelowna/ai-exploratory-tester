@@ -1,0 +1,26 @@
+{
+ "effort": "medium",
+ "repeat": 5,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T11:21:38.782Z",
+ "appCommit": "726b0cb1b0cff980f120c774d466ef4be0d0f08f",
+ "brief": 2,
+ "session": {
+  "calls": 34,
+  "steps": 160,
+  "reports": [],
+  "charter": "booking",
+  "title": "Checkout and booking",
+  "summary": "I filed no bugs; everything I checked matched the rules.\n\nTested: checkout validation, profile prefill, totals, both promo codes, $100/$150 limits, weekly discount, stock and date limits, placing bookings, emptied cart, cancellation prompt and full refund, reload, light search/sort.\n\nNot tried: confirming a half refund, cancelling exactly 2 days ahead, description search, category filtering, How it works, screen-reader labels beyond pages visited.",
+  "turns": 35,
+  "durationMs": 83306,
+  "tokens": {
+   "input": 21495,
+   "cached": 332864,
+   "output": 9210
+  },
+  "listPriceUsd": 0.21124639999999997
+ },
+ "verdicts": []
+}

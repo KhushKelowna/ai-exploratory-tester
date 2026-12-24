@@ -1,0 +1,26 @@
+{
+ "effort": "low",
+ "repeat": 5,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T11:20:25.250Z",
+ "appCommit": "726b0cb1b0cff980f120c774d466ef4be0d0f08f",
+ "brief": 2,
+ "session": {
+  "calls": 32,
+  "steps": 138,
+  "reports": [],
+  "charter": "booking",
+  "title": "Checkout and booking",
+  "summary": "I found no bugs, so I filed no reports (32 of 40 uses). I tested checkout validation, profile prefill, totals, both promo codes, delivery at $150, placing bookings, reload, stock and date limits, and briefly cancellation and search. Not tried: other categories, Saved, completing a half-refund cancellation, screen-reader labels beyond those visible.",
+  "turns": 33,
+  "durationMs": 71178,
+  "tokens": {
+   "input": 19396,
+   "cached": 279723,
+   "output": 7501
+  },
+  "listPriceUsd": 0.18045430000000004
+ },
+ "verdicts": []
+}
