@@ -1,0 +1,26 @@
+{
+ "effort": "low",
+ "repeat": 4,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T11:03:34.867Z",
+ "appCommit": "31db4f732db9bf184f0490f0d157fb7aac5cd34a",
+ "brief": 2,
+ "session": {
+  "calls": 33,
+  "steps": 132,
+  "reports": [],
+  "charter": "account",
+  "title": "Cancelling and your things",
+  "summary": "I found no bugs, so I filed none.\n\n**Tested:** booking and validation; full and half refunds (including a two-item booking); start-day blocking; keeping or confirming a cancellation; saved items; profile save, clear and checkout prefill; cart, bookings and profile after reload; stock and date limits; one LAKE10 and one FIRST20 delivery total.\n\n**Not tried:** sorting, categories, paging, exact $100 and $150 thresholds, the 14-day limit itself, merged cart lines within stock, and screen-reader labels beyond visible names.",
+  "turns": 34,
+  "durationMs": 63308,
+  "tokens": {
+   "input": 16816,
+   "cached": 225699,
+   "output": 6883
+  },
+  "listPriceUsd": 0.15856390000000004
+ },
+ "verdicts": []
+}

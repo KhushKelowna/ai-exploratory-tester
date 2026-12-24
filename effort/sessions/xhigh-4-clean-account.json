@@ -1,0 +1,26 @@
+{
+ "effort": "xhigh",
+ "repeat": 4,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T11:05:58.124Z",
+ "appCommit": "31db4f732db9bf184f0490f0d157fb7aac5cd34a",
+ "brief": 2,
+ "session": {
+  "calls": 40,
+  "steps": 137,
+  "reports": [],
+  "charter": "account",
+  "title": "Cancelling and your things",
+  "summary": "I found no bugs, so I filed none.\n\n**Tested:** booking and checkout checks, prefill, cancellation refunds and confirmation, same-day blocking, saved items, profile, reload persistence, weekly discount, promo replacement, FIRST20's $100 minimum, the $15 delivery fee and stock limits.\n\n**Not reached:** free delivery, category filtering, sort order in full, most search and pagination, merging matching cart lines within stock, re-entering a used promo code and a full screen-reader label check.",
+  "turns": 41,
+  "durationMs": 95350,
+  "tokens": {
+   "input": 23440,
+   "cached": 503406,
+   "output": 10109
+  },
+  "listPriceUsd": 0.24503060000000004
+ },
+ "verdicts": []
+}

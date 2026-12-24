@@ -1,0 +1,26 @@
+{
+ "effort": "high",
+ "repeat": 4,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T11:05:25.756Z",
+ "appCommit": "31db4f732db9bf184f0490f0d157fb7aac5cd34a",
+ "brief": 2,
+ "session": {
+  "calls": 34,
+  "steps": 147,
+  "reports": [],
+  "charter": "account",
+  "title": "Cancelling and your things",
+  "summary": "No bugs filed. I tested booking, checkout validation and prefill, full and half refunds, cancel confirmation and blocked cancels, saved items, profile edits and clearing, and reload persistence; all matched the rules.\n\nNot covered: half refunds needing cent rounding, LAKE10, free-delivery threshold, replacing promo codes, and search, sorting and pagination beyond brief use.",
+  "turns": 35,
+  "durationMs": 78074,
+  "tokens": {
+   "input": 21299,
+   "cached": 358852,
+   "output": 8085
+  },
+  "listPriceUsd": 0.2018032
+ },
+ "verdicts": []
+}
