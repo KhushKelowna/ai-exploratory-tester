@@ -1,0 +1,26 @@
+{
+ "effort": "high",
+ "repeat": 5,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T11:22:48.612Z",
+ "appCommit": "726b0cb1b0cff980f120c774d466ef4be0d0f08f",
+ "brief": 2,
+ "session": {
+  "calls": 40,
+  "steps": 175,
+  "reports": [],
+  "charter": "booking",
+  "title": "Checkout and booking",
+  "summary": "I found no bugs, so I filed none.\n\n**Tested:** checkout totals, discounts, delivery and tax, including exact $100 and $150 limits; form validation; profile prefill; booking, emptied cart and reload; stock and date limits; cancellation; brief search, sort and paging checks.\n\n**Not reached:** terms-only rejection with otherwise valid details wasn't isolated; 1-unit/14-day combinations, removing a promo, saved-item removal and most screen-reader labels weren't fully checked.",
+  "turns": 41,
+  "durationMs": 102442,
+  "tokens": {
+   "input": 24775,
+   "cached": 473395,
+   "output": 11264
+  },
+  "listPriceUsd": 0.25893150000000004
+ },
+ "verdicts": []
+}
