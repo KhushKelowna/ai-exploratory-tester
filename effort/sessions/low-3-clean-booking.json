@@ -1,0 +1,26 @@
+{
+ "effort": "low",
+ "repeat": 3,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T06:28:01.474Z",
+ "appCommit": "130d55c21167c8f69ec9766d24ed29419cda2941",
+ "brief": 2,
+ "session": {
+  "calls": 32,
+  "steps": 136,
+  "reports": [],
+  "charter": "booking",
+  "title": "Checkout and booking",
+  "summary": "I found no bugs, so I filed none.\n\nTested: checkout validation, profile prefill, totals (weekly discount, both promo codes, delivery, tax, exactly $150), stale checkout, placed bookings and reload, stock and date limits, full and half refunds, one search.\n\nNot tried: exactly $100 for FIRST20, replacing one code with another, 6 versus 7 days, delivery just under $150 without a code, the 14-day booking, saved items, category and sort.",
+  "turns": 33,
+  "durationMs": 69825,
+  "tokens": {
+   "input": 17911,
+   "cached": 256349,
+   "output": 7644
+  },
+  "listPriceUsd": 0.17361490000000002
+ },
+ "verdicts": []
+}

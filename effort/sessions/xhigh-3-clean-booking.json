@@ -1,0 +1,26 @@
+{
+ "effort": "xhigh",
+ "repeat": 3,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T06:29:14.646Z",
+ "appCommit": "130d55c21167c8f69ec9766d24ed29419cda2941",
+ "brief": 2,
+ "session": {
+  "calls": 40,
+  "steps": 190,
+  "reports": [],
+  "charter": "booking",
+  "title": "Checkout and booking",
+  "summary": "No bugs found, so I filed none.\n\n**Tested:** checkout validation, profile prefill, saving after reload, promo codes and the $100 minimum, delivery around $150, tax and totals, weekly discount, date and stock limits, finished bookings, emptied cart, booking order, keeping a booking and a full refund. Search, sort, category and saved items got spot checks only.\n\n**Not reached:** confirming a half refund, searching by description, high-to-low sort. All 40 browser actions are used.",
+  "turns": 41,
+  "durationMs": 128811,
+  "tokens": {
+   "input": 26815,
+   "cached": 571292,
+   "output": 14658
+  },
+  "listPriceUsd": 0.31080920000000006
+ },
+ "verdicts": []
+}
