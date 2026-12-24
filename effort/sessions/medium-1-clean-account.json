@@ -1,0 +1,26 @@
+{
+ "effort": "medium",
+ "repeat": 1,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T01:47:36.674Z",
+ "appCommit": "8bfca9cf635ace7a3f0f23374600f186638f8cb3",
+ "brief": 2,
+ "session": {
+  "calls": 34,
+  "steps": 139,
+  "reports": [],
+  "charter": "account",
+  "title": "Cancelling and your things",
+  "summary": "I found no bugs, so I filed none. I used 34 of the 40 app actions.\n\n**Tested:** booking, checkout validation, profile autofill, full and half refunds, the cancel confirmation, saved items and counts, reload persistence, delivery and promo totals, and rental and stock limits.\n\n**Not tested:** search, category filtering, the free-delivery threshold, FIRST20 at exactly $100, and a systematic screen-reader label check (labels looked fine on the pages I visited).",
+  "turns": 35,
+  "durationMs": 76881,
+  "tokens": {
+   "input": 20486,
+   "cached": 336654,
+   "output": 7563
+  },
+  "listPriceUsd": 0.19111540000000005
+ },
+ "verdicts": []
+}

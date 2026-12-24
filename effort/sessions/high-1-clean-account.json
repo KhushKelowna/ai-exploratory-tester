@@ -1,0 +1,26 @@
+{
+ "effort": "high",
+ "repeat": 1,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T01:47:54.939Z",
+ "appCommit": "8bfca9cf635ace7a3f0f23374600f186638f8cb3",
+ "brief": 2,
+ "session": {
+  "calls": 37,
+  "steps": 126,
+  "reports": [],
+  "charter": "account",
+  "title": "Cancelling and your things",
+  "summary": "I found no bugs and filed none, using 37 of 40 actions.\n\nTested: saving and unsaving, profile validation and prefill, booking, full and half refunds, start-day blocking, keep versus confirm, and reload persistence. Spot checks of pricing, limits and search passed.\n\nNot tried: a promo across the $150 delivery boundary, most search, sort and category combinations, and screen-reader labels beyond the visible ones. A name typed at checkout outlasted a later profile change; I didn't count that.",
+  "turns": 38,
+  "durationMs": 80941,
+  "tokens": {
+   "input": 19766,
+   "cached": 382789,
+   "output": 8088
+  },
+  "listPriceUsd": 0.19808290000000003
+ },
+ "verdicts": []
+}
