@@ -1,0 +1,26 @@
+{
+ "effort": "max",
+ "repeat": 5,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T11:10:58.555Z",
+ "appCommit": "303eb1220c4d2f25856c9e41fa3fcb2df99f520c",
+ "brief": 2,
+ "session": {
+  "calls": 40,
+  "steps": 107,
+  "reports": [],
+  "charter": "finding",
+  "title": "Finding gear",
+  "summary": "No bugs found, so none filed. I tested search (capitals, spaces, descriptions), category, sort, counts, paging, saving and all 14 item pages; prices and stock match the list. Spot-checks of rental limits, weekly discount, promo and delivery totals, checkout validation and booking also passed.\n\nNot tested (all 40 uses spent): Paddleboards category alone, cancellation confirmation and refunds, profile pre-fill, reusing promo codes, the $150 free-delivery boundary and 6-day rentals.",
+  "turns": 41,
+  "durationMs": 188537,
+  "tokens": {
+   "input": 36900,
+   "cached": 690302,
+   "output": 25468
+  },
+  "listPriceUsd": 0.47115019999999996
+ },
+ "verdicts": []
+}

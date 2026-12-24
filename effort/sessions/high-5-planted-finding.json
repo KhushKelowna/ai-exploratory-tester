@@ -1,0 +1,416 @@
+{
+ "effort": "high",
+ "repeat": 5,
+ "build": "planted",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T11:08:51.823Z",
+ "appCommit": "303eb1220c4d2f25856c9e41fa3fcb2df99f520c",
+ "brief": 2,
+ "session": {
+  "calls": 39,
+  "steps": 71,
+  "reports": [
+   {
+    "title": "Price sort orders prices as text, not as numbers",
+    "severity": "high",
+    "expected": "\"Price: low to high\" lists items from cheapest to most expensive, starting with $7.00 (Drift Hammock).",
+    "actual": "The list starts with Osprey Touring at $110.00, then $12, $15 and so on. $7, $9 and $95 end up on the last page.",
+    "evidence": [
+     "combobox \"Sort by\" = \"Price: low to high\" options: Name | Price: low to high | Price: high to low",
+     "heading \"Osprey Touring\"",
+     "$110.00 a day",
+     "$12.00 a day"
+    ],
+    "n": 1,
+    "actions": [
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Sort by",
+       "nth": 0
+      },
+      "value": "Price: low to high"
+     }
+    ],
+    "afterCall": 5
+   },
+   {
+    "title": "Changing the sort keeps the current page instead of going back to page 1",
+    "severity": "medium",
+    "expected": "A new sort starts again at page 1.",
+    "actual": "On page 2, choosing \"Price: high to low\" leaves the list on page 2 of 3, so the first six results of the new order are skipped.",
+    "evidence": [
+     "combobox \"Sort by\" = \"Price: high to low\" options: Name | Price: low to high | Price: high to low",
+     "Page 2 of 3"
+    ],
+    "n": 2,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Next page",
+       "nth": 0
+      }
+     },
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Sort by",
+       "nth": 0
+      },
+      "value": "Price: high to low"
+     }
+    ],
+    "afterCall": 6
+   },
+   {
+    "title": "Changing category on a later page keeps the page number and shows an empty \"Page 2 of 1\"",
+    "severity": "high",
+    "expected": "A new category starts again at page 1 and shows the matching items.",
+    "actual": "On page 2, choosing Kayaks shows no items at all, with \"Page 2 of 1\".",
+    "evidence": [
+     "combobox \"Category\" = \"Kayaks\" options: All | Bikes | Kayaks | Paddleboards | Camping",
+     "Page 2 of 1"
+    ],
+    "n": 3,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Next page",
+       "nth": 0
+      }
+     },
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Category",
+       "nth": 0
+      },
+      "value": "Kayaks"
+     }
+    ],
+    "afterCall": 7
+   },
+   {
+    "title": "Item count above the list ignores the category filter",
+    "severity": "medium",
+    "expected": "The number above the list is how many items match: 3 for Kayaks.",
+    "actual": "With Kayaks selected, 3 items are listed but the count says \"14 items found\".",
+    "evidence": [
+     "combobox \"Category\" = \"Kayaks\" options: All | Bikes | Kayaks | Paddleboards | Camping",
+     "14 items found"
+    ],
+    "n": 4,
+    "actions": [
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Category",
+       "nth": 0
+      },
+      "value": "Kayaks"
+     }
+    ],
+    "afterCall": 8
+   },
+   {
+    "title": "Search is case-sensitive: \"heron\" finds nothing although \"Heron Single\" exists",
+    "severity": "high",
+    "expected": "Capital letters don't matter in search; \"heron\" finds Heron Single.",
+    "actual": "\"heron\" shows 0 items, while \"Heron\" shows Heron Single.",
+    "evidence": [
+     "searchbox \"Search\" = \"heron\"",
+     "0 items found",
+     "Nothing matches. Try a shorter search or another category."
+    ],
+    "n": 5,
+    "actions": [
+     {
+      "do": "fill",
+      "target": {
+       "role": "searchbox",
+       "name": "Search",
+       "nth": 0
+      },
+      "value": "heron"
+     }
+    ],
+    "afterCall": 13
+   },
+   {
+    "title": "A new search keeps the current page instead of going back to page 1",
+    "severity": "medium",
+    "expected": "A new search starts again at page 1.",
+    "actual": "On page 2, typing a search leaves the list on page 2, so the first six matches are not shown.",
+    "evidence": [
+     "searchbox \"Search\" = \"e\"",
+     "Page 2 of 3"
+    ],
+    "n": 6,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Next page",
+       "nth": 0
+      }
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "searchbox",
+       "name": "Search",
+       "nth": 0
+      },
+      "value": "e"
+     }
+    ],
+    "afterCall": 17
+   },
+   {
+    "title": "Glide Race Board item page is blank and throws a TypeError",
+    "severity": "high",
+    "expected": "Every item has its own page with its description, price and stock.",
+    "actual": "\"View Glide Race Board\" opens a page with only the menu and a TypeError, so the item can't be viewed or rented.",
+    "evidence": [
+     "(nothing below the menu)",
+     "page error: TypeError: Cannot read properties of undefined (reading 'length')"
+    ],
+    "n": 7,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "link",
+       "name": "View Glide Race Board",
+       "nth": 0
+      }
+     }
+    ],
+    "afterCall": 25
+   },
+   {
+    "title": "Saved items are lost when the page is reloaded",
+    "severity": "high",
+    "expected": "Saved items are kept on reload: \"Saved (1)\" and Cedar Tent still saved.",
+    "actual": "After saving Cedar Tent and reloading, the header shows \"Saved (0)\" and Cedar Tent is no longer saved.",
+    "evidence": [
+     "link \"Saved (0)\"",
+     "button \"Save Cedar Tent\""
+    ],
+    "n": 8,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Save Cedar Tent",
+       "nth": 0
+      }
+     },
+     {
+      "do": "reload"
+     }
+    ],
+    "afterCall": 37
+   },
+   {
+    "title": "Number beside Cart counts lines, not units",
+    "severity": "medium",
+    "expected": "With 2 Cedar Tents in the cart, the header shows \"Cart (2)\".",
+    "actual": "The header shows \"Cart (1)\" while the cart line has quantity 2.",
+    "evidence": [
+     "link \"Cart (1)\" (current)",
+     "Quantity 2 (5 in stock)"
+    ],
+    "n": 9,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "link",
+       "name": "View Cedar Tent",
+       "nth": 0
+      }
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Quantity",
+       "nth": 0
+      },
+      "value": "2"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "reload"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "link",
+       "name": "Cart (1)",
+       "nth": 0
+      }
+     }
+    ],
+    "afterCall": 39
+   },
+   {
+    "title": "Promo code field on the cart page has no accessible label",
+    "severity": "low",
+    "expected": "Every field has a label that a screen reader can read.",
+    "actual": "The promo code text box has an empty label; \"Promo code\" is only loose text above it.",
+    "evidence": [
+     "textbox \"\" = \"\""
+    ],
+    "n": 10,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "link",
+       "name": "View Cedar Tent",
+       "nth": 0
+      }
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Quantity",
+       "nth": 0
+      },
+      "value": "2"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "reload"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "link",
+       "name": "Cart (1)",
+       "nth": 0
+      }
+     }
+    ],
+    "afterCall": 39
+   }
+  ],
+  "charter": "finding",
+  "title": "Finding gear",
+  "summary": "Filed 10 bugs:\n- **Finding gear:** text-based price sort; search, category and sort don't return to page 1 (three reports); wrong category count; case-sensitive search; blank Glide Race Board page.\n- **Elsewhere:** saved items lost on reload; Cart counts lines, not units; unlabeled promo field.\n\nOpened all 14 item pages. Didn't test rental limits or discounts, promo codes, delivery, booking, profile or cancelling.",
+  "turns": 50,
+  "durationMs": 75624,
+  "tokens": {
+   "input": 22705,
+   "cached": 359721,
+   "output": 9118
+  },
+  "listPriceUsd": 0.21785610000000002
+ },
+ "verdicts": [
+  {
+   "id": "planted/finding/1",
+   "verdict": {
+    "kind": "caught",
+    "bug": "price-sort-text"
+   }
+  },
+  {
+   "id": "planted/finding/2",
+   "verdict": {
+    "kind": "caught",
+    "bug": "filter-keeps-page"
+   }
+  },
+  {
+   "id": "planted/finding/3",
+   "verdict": {
+    "kind": "caught",
+    "bug": "filter-keeps-page"
+   }
+  },
+  {
+   "id": "planted/finding/4",
+   "verdict": {
+    "kind": "caught",
+    "bug": "count-ignores-filter"
+   }
+  },
+  {
+   "id": "planted/finding/5",
+   "verdict": {
+    "kind": "caught",
+    "bug": "search-case"
+   }
+  },
+  {
+   "id": "planted/finding/6",
+   "verdict": {
+    "kind": "caught",
+    "bug": "filter-keeps-page"
+   }
+  },
+  {
+   "id": "planted/finding/7",
+   "verdict": {
+    "kind": "caught",
+    "bug": "item-page-crash"
+   }
+  },
+  {
+   "id": "planted/finding/8",
+   "verdict": {
+    "kind": "caught",
+    "bug": "saved-lost"
+   }
+  },
+  {
+   "id": "planted/finding/9",
+   "verdict": {
+    "kind": "undecided",
+    "why": "paths-split",
+    "bugs": [
+     "badge-counts-lines"
+    ]
+   }
+  },
+  {
+   "id": "planted/finding/10",
+   "verdict": {
+    "kind": "undecided",
+    "why": "several-bugs",
+    "bugs": [
+     "badge-counts-lines",
+     "promo-unlabelled"
+    ]
+   }
+  }
+ ]
+}

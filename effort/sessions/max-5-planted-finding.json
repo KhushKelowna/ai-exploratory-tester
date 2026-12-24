@@ -1,0 +1,469 @@
+{
+ "effort": "max",
+ "repeat": 5,
+ "build": "planted",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T11:08:51.824Z",
+ "appCommit": "303eb1220c4d2f25856c9e41fa3fcb2df99f520c",
+ "brief": 2,
+ "session": {
+  "calls": 40,
+  "steps": 81,
+  "reports": [
+   {
+    "title": "Sort by \"Price: low to high\" orders prices as text, so $110 comes before $12",
+    "severity": "high",
+    "expected": "Items sorted by daily price from cheapest to dearest: $7, $9, $12, $15, $28, $32 on page 1, with $110 last.",
+    "actual": "Page 1 starts with Osprey Touring at $110, followed by $12, $15, $28, $32, $40. The $7 and $9 items are pushed to the later pages, as if prices were compared as text.",
+    "evidence": [
+     "heading \"Osprey Touring\"",
+     "$110.00 a day",
+     "heading \"North Sleeping Bag\"",
+     "$12.00 a day"
+    ],
+    "n": 1,
+    "actions": [
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Sort by",
+       "nth": 0
+      },
+      "value": "Price: low to high"
+     }
+    ],
+    "afterCall": 5
+   },
+   {
+    "title": "Changing \"Sort by\" keeps the current page instead of going back to page 1",
+    "severity": "medium",
+    "expected": "A new sort starts the list again at page 1.",
+    "actual": "From page 2, choosing \"Price: high to low\" leaves the list on page 2, so the first six results of the new order are skipped.",
+    "evidence": [
+     "Page 2 of 3"
+    ],
+    "n": 2,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Next page",
+       "nth": 0
+      }
+     },
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Sort by",
+       "nth": 0
+      },
+      "value": "Price: high to low"
+     }
+    ],
+    "afterCall": 6
+   },
+   {
+    "title": "Search is case-sensitive: \"heron\" finds nothing though \"Heron\" finds Heron Single",
+    "severity": "high",
+    "expected": "Capital letters don't matter, so \"heron\" finds Heron Single just as \"Heron\" does.",
+    "actual": "\"heron\" returns 0 items while \"Heron\" returns Heron Single. Likewise \"BOARD\" returns nothing while \"board\" returns 3 items.",
+    "evidence": [
+     "searchbox \"Search\" = \"heron\"",
+     "0 items found"
+    ],
+    "n": 3,
+    "actions": [
+     {
+      "do": "fill",
+      "target": {
+       "role": "searchbox",
+       "name": "Search",
+       "nth": 0
+      },
+      "value": "Heron"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "searchbox",
+       "name": "Search",
+       "nth": 0
+      },
+      "value": "heron"
+     }
+    ],
+    "afterCall": 12
+   },
+   {
+    "title": "Searching from page 2 stays on page 2, showing an empty list and \"Page 2 of 1\"",
+    "severity": "medium",
+    "expected": "A new search starts at page 1, so the one match, Heron Single, is shown.",
+    "actual": "After going to page 2 and searching \"Heron\", the count says 1 item found but no item is shown and the pager reads \"Page 2 of 1\".",
+    "evidence": [
+     "1 item found",
+     "Page 2 of 1"
+    ],
+    "n": 4,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Next page",
+       "nth": 0
+      }
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "searchbox",
+       "name": "Search",
+       "nth": 0
+      },
+      "value": "Heron"
+     }
+    ],
+    "afterCall": 13
+   },
+   {
+    "title": "Item count ignores the category filter: says \"14 items found\" with 4 bikes listed",
+    "severity": "medium",
+    "expected": "The number above the list is how many items match, so \"4 items found\" with Category set to Bikes.",
+    "actual": "With Category set to Bikes, four items are listed but the count still says 14 items found.",
+    "evidence": [
+     "combobox \"Category\" = \"Bikes\" options: All | Bikes | Kayaks | Paddleboards | Camping",
+     "14 items found"
+    ],
+    "n": 5,
+    "actions": [
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Category",
+       "nth": 0
+      },
+      "value": "Bikes"
+     }
+    ],
+    "afterCall": 15
+   },
+   {
+    "title": "A rental of exactly 7 days gets no 10% discount (it starts at 8 days)",
+    "severity": "high",
+    "expected": "7 days or more gets 10% off: Osprey Touring for 7 days is $770 less $77, so $693.00 before tax.",
+    "actual": "For 7 days the price before tax is $770.00 with no discount line. At 8 days a \"Weekly discount\" does appear.",
+    "evidence": [
+     "spinbutton \"Days\" = \"7\"",
+     "1 × 7 days at $110.00 $770.00",
+     "Price before tax $770.00"
+    ],
+    "n": 6,
+    "actions": [
+     {
+      "do": "open",
+      "route": "#/item/osprey-touring"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Days",
+       "nth": 0
+      },
+      "value": "7"
+     }
+    ],
+    "afterCall": 24
+   },
+   {
+    "title": "Item page accepts a start date in the past (yesterday) and adds it to the cart",
+    "severity": "high",
+    "expected": "A rental starts today (2026-06-10) or later, so a start date of 2026-06-09 is refused.",
+    "actual": "With Start date 2026-06-09, \"Add to cart\" succeeds: the cart count goes to 1 and a confirmation is shown.",
+    "evidence": [
+     "link \"Cart (1)\"",
+     "Added 1 × Osprey Touring, 2026-06-09 for 1 day."
+    ],
+    "n": 7,
+    "actions": [
+     {
+      "do": "open",
+      "route": "#/item/osprey-touring"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "date",
+       "name": "Start date",
+       "nth": 0
+      },
+      "value": "2026-06-09"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     }
+    ],
+    "afterCall": 27
+   },
+   {
+    "title": "Saved items are lost when the page is reloaded",
+    "severity": "high",
+    "expected": "Saved items are kept on reload, so after saving North Sleeping Bag and reloading the header still reads \"Saved (1)\".",
+    "actual": "Saving shows \"Saved (1)\", but after a reload the header reads \"Saved (0)\" and the Saved page says nothing is saved.",
+    "evidence": [
+     "link \"Saved (0)\""
+    ],
+    "n": 8,
+    "actions": [
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Next page",
+       "nth": 0
+      }
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Save North Sleeping Bag",
+       "nth": 0
+      }
+     },
+     {
+      "do": "reload"
+     }
+    ],
+    "afterCall": 30
+   },
+   {
+    "title": "Number beside Cart counts lines, not units: shows \"Cart (1)\" after adding 2",
+    "severity": "medium",
+    "expected": "The number beside Cart is how many units are in it, so \"Cart (2)\" after adding 2 Osprey Touring.",
+    "actual": "The header reads \"Cart (1)\" although 2 units were added (the cart shows Quantity 2).",
+    "evidence": [
+     "link \"Cart (1)\"",
+     "Added 2 × Osprey Touring, 2026-06-10 for 1 day."
+    ],
+    "n": 9,
+    "actions": [
+     {
+      "do": "open",
+      "route": "#/item/osprey-touring"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Quantity",
+       "nth": 0
+      },
+      "value": "2"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     }
+    ],
+    "afterCall": 32
+   },
+   {
+    "title": "Promo code field in the cart has no accessible label",
+    "severity": "low",
+    "expected": "Every field has a label a screen reader can read, so the box is named \"Promo code\".",
+    "actual": "The text box has an empty accessible name; \"Promo code\" is only loose text above it.",
+    "evidence": [
+     "textbox \"\" = \"\""
+    ],
+    "n": 10,
+    "actions": [
+     {
+      "do": "open",
+      "route": "#/item/osprey-touring"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Quantity",
+       "nth": 0
+      },
+      "value": "2"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "link",
+       "name": "Go to cart",
+       "nth": 0
+      }
+     }
+    ],
+    "afterCall": 33
+   },
+   {
+    "title": "\"One more\" in the cart goes past stock: Osprey Touring quantity 3 with only 2 in stock",
+    "severity": "high",
+    "expected": "A cart line holds at most the number in stock, so it stays at 2.",
+    "actual": "Pressing \"One more Osprey Touring\" raises the line to 3 and charges for 3.",
+    "evidence": [
+     "Quantity 3 (2 in stock)",
+     "Line total $330.00"
+    ],
+    "n": 11,
+    "actions": [
+     {
+      "do": "open",
+      "route": "#/item/osprey-touring"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Quantity",
+       "nth": 0
+      },
+      "value": "2"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "link",
+       "name": "Go to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "One more Osprey Touring",
+       "nth": 0
+      }
+     }
+    ],
+    "afterCall": 38
+   }
+  ],
+  "charter": "finding",
+  "title": "Finding gear",
+  "summary": "Filed 11 bugs. Tested search, the Bikes and Camping filters, sorting, paging, six item pages, some renting limits, saved items and cart basics. Changing category on page 2 also leaves \"Page 2 of 1\"; I didn't file that separately from the sort and search paging reports. Not tested: Kayaks and Paddleboards filters, the other eight item pages, zero days or quantity, promo codes, delivery, checkout, booking, cancelling or profile.",
+  "turns": 52,
+  "durationMs": 172946,
+  "tokens": {
+   "input": 32997,
+   "cached": 905349,
+   "output": 21711
+  },
+  "listPriceUsd": 0.4394329000000001
+ },
+ "verdicts": [
+  {
+   "id": "planted/finding/1",
+   "verdict": {
+    "kind": "caught",
+    "bug": "price-sort-text"
+   }
+  },
+  {
+   "id": "planted/finding/2",
+   "verdict": {
+    "kind": "caught",
+    "bug": "filter-keeps-page"
+   }
+  },
+  {
+   "id": "planted/finding/3",
+   "verdict": {
+    "kind": "caught",
+    "bug": "search-case"
+   }
+  },
+  {
+   "id": "planted/finding/4",
+   "verdict": {
+    "kind": "caught",
+    "bug": "filter-keeps-page"
+   }
+  },
+  {
+   "id": "planted/finding/5",
+   "verdict": {
+    "kind": "caught",
+    "bug": "count-ignores-filter"
+   }
+  },
+  {
+   "id": "planted/finding/6",
+   "verdict": {
+    "kind": "caught",
+    "bug": "weekly-boundary"
+   }
+  },
+  {
+   "id": "planted/finding/7",
+   "verdict": {
+    "kind": "caught",
+    "bug": "past-date"
+   }
+  },
+  {
+   "id": "planted/finding/8",
+   "verdict": {
+    "kind": "caught",
+    "bug": "saved-lost"
+   }
+  },
+  {
+   "id": "planted/finding/9",
+   "verdict": {
+    "kind": "caught",
+    "bug": "badge-counts-lines"
+   }
+  },
+  {
+   "id": "planted/finding/10",
+   "verdict": {
+    "kind": "caught",
+    "bug": "promo-unlabelled"
+   }
+  },
+  {
+   "id": "planted/finding/11",
+   "verdict": {
+    "kind": "caught",
+    "bug": "cart-over-stock"
+   }
+  }
+ ]
+}

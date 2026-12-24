@@ -1,0 +1,26 @@
+{
+ "effort": "high",
+ "repeat": 5,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T11:10:17.384Z",
+ "appCommit": "303eb1220c4d2f25856c9e41fa3fcb2df99f520c",
+ "brief": 2,
+ "session": {
+  "calls": 38,
+  "steps": 74,
+  "reports": [],
+  "charter": "finding",
+  "title": "Finding gear",
+  "summary": "I found no bugs and filed none.\n\nTested: search (capitals, outer spaces, names, descriptions), category and all sorts combined, counts, paging and resets, all 14 item pages, date, stock and weekly-discount limits, and saving, including after reload. \"Page not found\" appeared only for addresses I guessed.\n\nNot tested: cart page, promo codes, delivery, tax, checkout, bookings, cancelling, profile, screen-reader labels beyond those seen, or quantity 0 and days 0.",
+  "turns": 39,
+  "durationMs": 55218,
+  "tokens": {
+   "input": 17917,
+   "cached": 231855,
+   "output": 6122
+  },
+  "listPriceUsd": 0.1559855
+ },
+ "verdicts": []
+}
