@@ -23,7 +23,7 @@ jobs:
     permissions:
       contents: write
     env:
-      REPEATS: 10
+      REPEATS: 5
       BRANCH: ${{ github.head_ref }}
     steps:
       - uses: actions/checkout@v4

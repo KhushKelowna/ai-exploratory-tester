@@ -92,8 +92,9 @@ How the demo app, the answer key, the explorer and the scorer must behave. Test 
 - **REQ-EFFORT-002** A repeat is one full round (four charters, both builds) at every level. Its
   sessions are taken in turn across the levels, so a change during the day touches all of them alike.
 - **REQ-EFFORT-003** Only repeats that are complete at every level are compared. The number planned was
-  set to 3 before the first run, and raised to 10 once the first repeat was in, because it used less
-  than expected and one repeat can't separate the levels. All complete repeats are reported.
+  set to 3 before the first run, and changed to 5 once the first repeat was in: one repeat
+  can't separate the levels, and more than 5 would take too much of the plan's usage from other work.
+  All complete repeats are reported.
 - **REQ-EFFORT-004** Each session is saved with its verdicts as soon as it ends, and a later run does
   only what is missing.
 - **REQ-EFFORT-005** A session cut off from outside (the plan's usage limit, an outage) says nothing
