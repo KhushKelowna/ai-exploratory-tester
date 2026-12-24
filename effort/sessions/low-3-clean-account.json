@@ -1,0 +1,26 @@
+{
+ "effort": "low",
+ "repeat": 3,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T06:34:38.144Z",
+ "appCommit": "85ad6cd17a706f64673c896ad306eba478d89c39",
+ "brief": 2,
+ "session": {
+  "calls": 35,
+  "steps": 152,
+  "reports": [],
+  "charter": "account",
+  "title": "Cancelling and your things",
+  "summary": "I found no bugs, so I filed none. I tested bookings, full and half refunds, \"Keep\", saved items, profile, checkout validation, reloads, and spot checks of cart maths, promos, delivery and search.\n\nNot reached: booking the 14-day maximum, and most category, sort and price-order combinations.",
+  "turns": 36,
+  "durationMs": 73819,
+  "tokens": {
+   "input": 19338,
+   "cached": 355578,
+   "output": 7646
+  },
+  "listPriceUsd": 0.1892378
+ },
+ "verdicts": []
+}

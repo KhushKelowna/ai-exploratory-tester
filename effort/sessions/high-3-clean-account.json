@@ -1,0 +1,26 @@
+{
+ "effort": "high",
+ "repeat": 3,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T06:34:38.144Z",
+ "appCommit": "85ad6cd17a706f64673c896ad306eba478d89c39",
+ "brief": 2,
+ "session": {
+  "calls": 35,
+  "steps": 131,
+  "reports": [],
+  "charter": "account",
+  "title": "Cancelling and your things",
+  "summary": "I found no bugs, so I filed no reports.\n\n**Tested:** booking and checkout validation, cancellation (two-or-more days and one day before, same day, Keep, confirmed), saved items, editing and clearing the profile, persistence after reload, promo codes, delivery pricing, stock and date limits.\n\n**Not tested:** search, category and sort, the 14-day and 7-day boundaries exactly, all item pages, and screen-reader labels beyond the pages visited. Used 35 of 40 runs.",
+  "turns": 36,
+  "durationMs": 82629,
+  "tokens": {
+   "input": 19377,
+   "cached": 378978,
+   "output": 8235
+  },
+  "listPriceUsd": 0.1976158
+ },
+ "verdicts": []
+}
