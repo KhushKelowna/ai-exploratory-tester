@@ -1,0 +1,26 @@
+{
+ "effort": "low",
+ "repeat": 3,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T06:15:20.297Z",
+ "appCommit": "1f344ce90fcda1cc78814e59d607c07f5daa8e57",
+ "brief": 2,
+ "session": {
+  "calls": 35,
+  "steps": 69,
+  "reports": [],
+  "charter": "finding",
+  "title": "Finding gear",
+  "summary": "I found no bugs, so I filed none. I tested search (names, descriptions, capitals, spaces), category, price and name sorting, paging, page resets, the empty result, several item pages, saving, date, length and stock limits, the weekly discount, and one FIRST20 delivery total.\n\nI didn't get to every item page, LAKE10, checkout, booking, cancelling or profile.",
+  "turns": 36,
+  "durationMs": 43441,
+  "tokens": {
+   "input": 18815,
+   "cached": 173915,
+   "output": 4913
+  },
+  "listPriceUsd": 0.14171350000000002
+ },
+ "verdicts": []
+}

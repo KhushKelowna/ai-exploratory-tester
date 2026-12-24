@@ -1,0 +1,26 @@
+{
+ "effort": "high",
+ "repeat": 3,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T06:15:20.297Z",
+ "appCommit": "1f344ce90fcda1cc78814e59d607c07f5daa8e57",
+ "brief": 2,
+ "session": {
+  "calls": 36,
+  "steps": 89,
+  "reports": [],
+  "charter": "finding",
+  "title": "Finding gear",
+  "summary": "I found no bugs, so I filed none.\n\n**Tested:** search (capitals, spaces, descriptions, no matches), all categories, all three sorts, combined filters, paging and page resets, all 14 item pages (price and stock against the list), saving/unsaving with counts and reload, and a few limits: weekly discount, stock per line, 15 days, past date.\n\n**Not tested:** checkout, promo codes, delivery, tax, booking, cancelling, profile and screen-reader labels throughout.",
+  "turns": 37,
+  "durationMs": 57844,
+  "tokens": {
+   "input": 18926,
+   "cached": 269132,
+   "output": 6281
+  },
+  "listPriceUsd": 0.1653272
+ },
+ "verdicts": []
+}
