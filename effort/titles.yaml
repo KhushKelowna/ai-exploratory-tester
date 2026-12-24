@@ -14,7 +14,7 @@
 - { bug: weekly-boundary, pattern: '7 days|7-day|weekly' }
 - { bug: promo-unlabelled, pattern: 'promo code (text )?(field|box).*label' }
 - { bug: saved-lost, pattern: 'saved items.*(lost|gone)' }
-- { bug: delivery-untaxed, pattern: 'tax.*delivery' }
+- { bug: delivery-untaxed, pattern: 'tax.*delivery|delivery.*tax' }
 - { bug: promo-stacks, pattern: 'same promo code' }
 - { bug: search-case, pattern: 'search.*capital' }
-- { bug: filter-keeps-page, pattern: 'keeps? the (current|old|same) page' }
+- { bug: filter-keeps-page, pattern: 'keeps? the (current|old|same) page|does(n.t| not) go back to page 1' }
