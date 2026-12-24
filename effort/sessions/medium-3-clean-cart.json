@@ -1,0 +1,26 @@
+{
+ "effort": "medium",
+ "repeat": 3,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T06:21:07.808Z",
+ "appCommit": "0846692c59a719c400365f73e7abc24180ccc1cf",
+ "brief": 2,
+ "session": {
+  "calls": 36,
+  "steps": 164,
+  "reports": [],
+  "charter": "cart",
+  "title": "Renting and the cart",
+  "summary": "I found no bugs, so I filed none.\n\n**Tested:** date, length and stock limits; weekly discount; cart merging; both promo codes; delivery thresholds; tax totals; reloads; checkout validation and autofill; booking; full and half refunds; brief search, category and saved checks.\n\n**Not tested:** delivery exactly $150 after a discount, FIRST20 just below $100 (tried $88), most sorting, and screen-reader labels beyond visible names.",
+  "turns": 37,
+  "durationMs": 92709,
+  "tokens": {
+   "input": 23337,
+   "cached": 493435,
+   "output": 9902
+  },
+  "listPriceUsd": 0.24156750000000002
+ },
+ "verdicts": []
+}

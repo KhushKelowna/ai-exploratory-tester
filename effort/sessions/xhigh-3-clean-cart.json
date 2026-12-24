@@ -1,0 +1,26 @@
+{
+ "effort": "xhigh",
+ "repeat": 3,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T06:22:16.592Z",
+ "appCommit": "0846692c59a719c400365f73e7abc24180ccc1cf",
+ "brief": 2,
+ "session": {
+  "calls": 40,
+  "steps": 149,
+  "reports": [],
+  "charter": "cart",
+  "title": "Renting and the cart",
+  "summary": "I found no bugs and filed none. Tested rental date, length and stock limits, line merging, weekly discount, promo codes, delivery thresholds, tax and totals, checkout validation, profile prefill, booking, cancellation and refunds, and reload persistence; all matched the rules. Not covered: category filtering with search and sort, unsaving items, most item pages, and reusing a promo code after a booking. All 40 uses are spent.",
+  "turns": 41,
+  "durationMs": 98549,
+  "tokens": {
+   "input": 24710,
+   "cached": 471050,
+   "output": 10934
+  },
+  "listPriceUsd": 0.255137
+ },
+ "verdicts": []
+}
