@@ -1,0 +1,26 @@
+{
+ "effort": "max",
+ "repeat": 2,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T06:04:15.897Z",
+ "appCommit": "914a8e43bd2b56128f6790d7b43c7ad9874106cd",
+ "brief": 2,
+ "session": {
+  "calls": 40,
+  "steps": 171,
+  "reports": [],
+  "charter": "booking",
+  "title": "Checkout and booking",
+  "summary": "I filed no bugs: everything I tried matched the rules. All 40 app uses are spent.\n\n**Tested:** totals (weekly discount, promo codes, $100/$150 limits, delivery, tax), stock and date limits, checkout validation, profile prefill, booking, reload, cancellation, and brief search, sort and saved checks.\n\n**Not tested:** category filtering, confirming a full-refund cancellation, unsaving.\n\n**Judgment call:** LAKE10 worked on a second booking. I read \"used once\" as \"no stacking\". If it means once per customer, that's a bug.",
+  "turns": 41,
+  "durationMs": 169253,
+  "tokens": {
+   "input": 34518,
+   "cached": 683255,
+   "output": 21861
+  },
+  "listPriceUsd": 0.42484350000000004
+ },
+ "verdicts": []
+}
