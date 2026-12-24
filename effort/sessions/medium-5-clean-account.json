@@ -1,0 +1,26 @@
+{
+ "effort": "medium",
+ "repeat": 5,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T15:59:33.107Z",
+ "appCommit": "698ffd0e1b73a52cd426f43233c07ffdce0b791d",
+ "brief": 2,
+ "session": {
+  "calls": 33,
+  "steps": 135,
+  "reports": [],
+  "charter": "account",
+  "title": "Cancelling and your things",
+  "summary": "I found no bugs in my areas, so I filed none. I tested bookings, full and half refunds, confirmation, saved items, profile autofill, checkout validation, promo and delivery totals, stock limits and reloads. I didn't try a cancel on an already-cancelled booking beyond confirming the button disappears, search and sort combinations in depth, or screen-reader labels beyond the controls I saw.",
+  "turns": 34,
+  "durationMs": 73127,
+  "tokens": {
+   "input": 20113,
+   "cached": 341063,
+   "output": 7290
+  },
+  "listPriceUsd": 0.1873303
+ },
+ "verdicts": []
+}

@@ -1,0 +1,26 @@
+{
+ "effort": "xhigh",
+ "repeat": 5,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T15:55:40.857Z",
+ "appCommit": "698ffd0e1b73a52cd426f43233c07ffdce0b791d",
+ "brief": 2,
+ "session": {
+  "calls": 39,
+  "steps": 165,
+  "reports": [],
+  "charter": "booking",
+  "title": "Checkout and booking",
+  "summary": "I found no bugs, so I filed none. I tested checkout validation, totals, discounts, promo limits, the $150 free-delivery line, profile prefill, multi-item bookings, saving after reload, half refunds, and date and stock limits.\n\nNot tested: completing a full refund, search with category and sort together, or How it works.\n\nOne question: promo codes work again on later bookings. If \"used once\" means once per customer, that's a bug.",
+  "turns": 40,
+  "durationMs": 118226,
+  "tokens": {
+   "input": 28792,
+   "cached": 535020,
+   "output": 13649
+  },
+  "listPriceUsd": 0.30500399999999994
+ },
+ "verdicts": []
+}

@@ -1,0 +1,26 @@
+{
+ "effort": "high",
+ "repeat": 5,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T15:59:38.290Z",
+ "appCommit": "698ffd0e1b73a52cd426f43233c07ffdce0b791d",
+ "brief": 2,
+ "session": {
+  "calls": 36,
+  "steps": 150,
+  "reports": [],
+  "charter": "account",
+  "title": "Cancelling and your things",
+  "summary": "I found no rule violations, so I filed no bugs.\n\nTested: booking, checkout validation, profile prefill; full and half refunds, keep/confirm, start-day blocking; saved items; reload persistence; some cart, promo and delivery totals.\n\nNot tried: exactly $100 or $150 thresholds, switching promo codes, category filtering, every item page. A mixed-date booking is cancelled by its earliest date; the rules don't cover that.",
+  "turns": 37,
+  "durationMs": 85682,
+  "tokens": {
+   "input": 20629,
+   "cached": 430754,
+   "output": 8365
+  },
+  "listPriceUsd": 0.2090934
+ },
+ "verdicts": []
+}
