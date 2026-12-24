@@ -1,0 +1,26 @@
+{
+ "effort": "xhigh",
+ "repeat": 1,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T01:41:28.546Z",
+ "appCommit": "575580dffb5b39c49e9cbdaabfc333201a449ebb",
+ "brief": 2,
+ "session": {
+  "calls": 38,
+  "steps": 151,
+  "reports": [],
+  "charter": "booking",
+  "title": "Checkout and booking",
+  "summary": "I found no bugs and filed none. I tested totals, discounts, promo and delivery limits, tax, stock limits, invalid details, profile pre-fill, four bookings and a half-refund cancellation.\n\nOne question: FIRST20 worked on two separate bookings. If “used once” means once ever, that's a bug.\n\nNot covered: category filtering, most search and paging, saved items, completing a full refund.",
+  "turns": 39,
+  "durationMs": 108696,
+  "tokens": {
+   "input": 24593,
+   "cached": 493797,
+   "output": 12284
+  },
+  "listPriceUsd": 0.27044369999999995
+ },
+ "verdicts": []
+}
