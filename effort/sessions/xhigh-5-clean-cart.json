@@ -1,0 +1,26 @@
+{
+ "effort": "xhigh",
+ "repeat": 5,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T11:16:44.316Z",
+ "appCommit": "7e5671f00d26f8bbf687c142bd7465698ce79c75",
+ "brief": 2,
+ "session": {
+  "calls": 40,
+  "steps": 149,
+  "reports": [],
+  "charter": "cart",
+  "title": "Renting and the cart",
+  "summary": "I found no bugs in 40 uses, so I filed none.\n\n**Tested:** past dates, rental lengths, quantity limits, merged cart lines, both promo codes, delivery thresholds, tax and totals, checkout checks, profile autofill, bookings, cancellation, reload, and brief search, paging and saved-item checks. All amounts matched my calculations.\n\n**Not reached:** blank start dates, negative quantities, completing a half-refund cancellation (I only saw the $50.40 prompt), unsaving items, most item pages, and a full screen-reader label check.",
+  "turns": 41,
+  "durationMs": 100408,
+  "tokens": {
+   "input": 24870,
+   "cached": 537837,
+   "output": 10801
+  },
+  "listPriceUsd": 0.2611137
+ },
+ "verdicts": []
+}

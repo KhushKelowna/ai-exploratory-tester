@@ -1,0 +1,26 @@
+{
+ "effort": "max",
+ "repeat": 5,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T11:16:51.291Z",
+ "appCommit": "7e5671f00d26f8bbf687c142bd7465698ce79c75",
+ "brief": 2,
+ "session": {
+  "calls": 40,
+  "steps": 154,
+  "reports": [],
+  "charter": "cart",
+  "title": "Renting and the cart",
+  "summary": "**No bugs found or filed.** I tested rental dates, lengths and quantities, cart lines, the weekly discount, promo codes, delivery, tax, checkout, booking, cancelling, saved items, reloads and basic search.\n\n**Not tried:** confirming a half refund, 11-digit phone numbers, description-only search, or the last list page.\n\n**One to check:** LAKE10 worked on two separate bookings. I read \"used once\" as \"not stacked\"; if it means one use ever, that's a bug.",
+  "turns": 41,
+  "durationMs": 158410,
+  "tokens": {
+   "input": 33888,
+   "cached": 645950,
+   "output": 20350
+  },
+  "listPriceUsd": 0.40348300000000004
+ },
+ "verdicts": []
+}
