@@ -1,0 +1,26 @@
+{
+ "effort": "xhigh",
+ "repeat": 4,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T11:00:01.347Z",
+ "appCommit": "1d932f538e6f5cd8c146df0e8d7291f30e8cada6",
+ "brief": 2,
+ "session": {
+  "calls": 39,
+  "steps": 188,
+  "reports": [],
+  "charter": "booking",
+  "title": "Checkout and booking",
+  "summary": "No bugs filed. I tested checkout totals, tax, both promo codes, FIRST20 at exactly $100, free delivery at exactly $150, weekly discounts, stock and date limits, form validation, profile filling, booking, reloads and cancellation.\n\nOne note: details typed at checkout stay over a later profile save. It looks deliberate, so I didn't file it.\n\nNot covered: search, category, sort, paging, saved items and half-refunds needing rounding.",
+  "turns": 40,
+  "durationMs": 123406,
+  "tokens": {
+   "input": 26164,
+   "cached": 536067,
+   "output": 14374
+  },
+  "listPriceUsd": 0.3018467
+ },
+ "verdicts": []
+}
