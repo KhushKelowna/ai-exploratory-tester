@@ -34,6 +34,9 @@ bugs it catches, how many it misses and how many false alarms it raises.
 - `npm run lint` / `npm run typecheck` / `npm test` / `npm run validate` (proves every planted bug)
 - `npm run score` judges every round under `runs/` again (`-- --check` in CI). `npm run site` builds
   the results page. `npm run explore` starts a live round: in GitHub, label a PR `explore-live`.
+- `npm run effort` runs the effort comparison (label `effort-live`), doing only what is missing under
+  `effort/sessions/`. `npm run effort:score [-- --check]` compares the levels. `effort/finding.yaml` is
+  the page's text: update it and the README when the numbers change.
 - `npm run app` writes the demo app to `dist/app.html`.
 - Run all of them before every commit. Never merge with CI red or running.
 

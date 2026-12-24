@@ -1,0 +1,5 @@
+title: High effort found more bugs. Max cost nearly double and found no more.
+text:
+  - Claude Sonnet 5.6 tested the same app with 20 planted bugs at five effort levels, five times each. High proved 18.8 bugs on average, against 16.6 at medium, for about 12% more usage. Above high, the average didn't rise.
+  - The clearest gap is the one bug no written rule covers, where Remove takes out the wrong item. Low and medium proved it in 2 of 10 tries. High and above proved it in 9 of 15.
+  - Claude filed no reports on the bug-free copy at any level, in 100 sessions.

@@ -53,7 +53,7 @@ function byBug(levels: readonly LevelResult[], key: readonly PlantedBug[]): stri
   const rows = [...key].sort((a, b) => all(a) - all(b)).map((bug) => {
     const cells = levels.map((l) => {
       const n = l.caughtIn[bug.id];
-      return `<td class="heat${n / total > 0.55 ? " strong" : ""}" style="--share:${percent(n / total)}">${n}</td>`;
+      return `<td class="heat" style="--share:${percent(n / total)}">${n}</td>`;
     });
     return `<tr><th scope="row">${esc(bug.title)}</th><td>${bug.difficulty}</td>${cells.join("")}</tr>`;
   });
@@ -88,7 +88,7 @@ ${chart(levels, key.length)}
 </section>
 <section class="group"><h2>The averages</h2><p class="intro">For one repeat: four missions on the app with bugs and four on the bug-free copy. Usage is what the sessions would cost at API list prices. They ran on a Claude plan and weren't billed that way.</p>
 <p class="intro">A bug is <b>proved</b> when replaying a report shows that fixing that one bug makes the evidence go away. It is <b>described</b> when it was proved, or when a report's title names it but its evidence can't settle it, for example because two bugs show on the same page.</p>${averages(levels)}</section>
-<section class="group"><h2>Which bugs each level proves</h2><p class="intro">Repeats out of ${total} in which each planted bug was proved, hardest to catch first.</p>${byBug(levels, key)}</section>
+<section class="group"><h2>Which bugs each level proves</h2><p class="intro">Repeats out of ${total} in which each planted bug was proved, hardest to prove first.</p>${byBug(levels, key)}</section>
 <section class="group"><h2>Every repeat</h2><p class="intro">Planted bugs proved in each one.</p><div class="scroll"><table class="numbers"><thead><tr><th>Effort</th>${levels[0]?.repeats.map((r) => `<th class="n">${r.repeat}</th>`).join("") ?? ""}</tr></thead><tbody>${everyRepeat}</tbody></table></div></section>
 <section class="group how"><h2>How the test was kept fair</h2>
 <ul><li>${esc(modelName(model))} got the same brief, tools, app and limit of 40 uses at every level. Only the effort setting changed.</li>
