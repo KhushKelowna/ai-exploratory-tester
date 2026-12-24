@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { parse } from "yaml";
 import { parseAnswerKey } from "./answer-key.ts";
 import { EFFORTS } from "./claude-run.ts";
+import { effortPage } from "./effort-page.ts";
 import { compareLevels, completeRepeats, effortText, planJobs, wasInterrupted, type EffortJob, type EffortSession } from "./effort.ts";
 
 const key = parseAnswerKey(parse(readFileSync(new URL("../../answer-key/bugs.yaml", import.meta.url), "utf8")));
@@ -55,5 +56,18 @@ describe("the comparison", () => {
     expect(max?.caughtIn["past-date"]).toBe(1);
     expect(effortText(levels)).toContain("| max | 0, 1 | 0.5 |");
     expect(effortText([])).toContain("No repeat");
+  });
+});
+
+describe("the page", () => {
+  it("REQ-EFFORT-007, REQ-EFFORT-008: shows every repeat and says usage wasn't billed", () => {
+    const levels = compareLevels(planJobs(2).map((j) => session(j)), key);
+    const html = effortPage(levels, key, "claude-sonnet-5-6", { title: "A <b>finding</b>", text: ["Why."] }, "");
+    expect(html).toContain("A &lt;b&gt;finding&lt;/b&gt;");
+    expect(html).toContain("0 of 20 caught in 2 repeats");
+    expect(html).toContain("weren't billed that way");
+    expect(html).toContain("80 sessions in all");
+    expect(html.match(/<i><\/i>/g)).toHaveLength(10);
+    expect(() => effortPage([], key, "x", { title: "t", text: ["t"] }, "")).toThrow("No repeat");
   });
 });

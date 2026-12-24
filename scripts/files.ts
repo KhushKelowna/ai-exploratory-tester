@@ -42,3 +42,10 @@ export async function readEffortSessions(): Promise<EffortSession[]> {
   const names = (await readdir(at("effort/sessions")).catch(() => [])).filter((n) => n.endsWith(".json")).sort();
   return Promise.all(names.map(async (n) => EffortSessionSchema.parse(JSON.parse(await readFile(at(`effort/sessions/${n}`), "utf8")))));
 }
+
+const FindingSchema = z.strictObject({ title: z.string().min(1), text: z.array(z.string().min(1)).min(1) });
+
+/** What the effort comparison found, written by a person or Claude after reading the numbers. */
+export async function readFinding(): Promise<z.infer<typeof FindingSchema>> {
+  return FindingSchema.parse(parse(await readFile(at("effort/finding.yaml"), "utf8")));
+}
