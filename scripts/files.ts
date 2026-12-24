@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
 import { z } from "zod";
 import { parseAnswerKey, type PlantedBug } from "../src/lib/answer-key.ts";
+import { EffortSessionSchema, type EffortSession } from "../src/lib/effort.ts";
 import { RunSchema, type Run } from "../src/lib/run-file.ts";
 import { JudgedSchema, RulingSchema, type Judged, type Ruling } from "../src/lib/score.ts";
 
@@ -34,4 +35,10 @@ export async function readRulings(round: string): Promise<Ruling[]> {
 export async function readVerdicts(round: string): Promise<Judged[] | null> {
   const text = await orNull(`runs/${round}/verdicts.json`);
   return text === null ? null : z.array(JudgedSchema).parse(JSON.parse(text));
+}
+
+/** Every saved session of the effort comparison. */
+export async function readEffortSessions(): Promise<EffortSession[]> {
+  const names = (await readdir(at("effort/sessions")).catch(() => [])).filter((n) => n.endsWith(".json")).sort();
+  return Promise.all(names.map(async (n) => EffortSessionSchema.parse(JSON.parse(await readFile(at(`effort/sessions/${n}`), "utf8")))));
 }

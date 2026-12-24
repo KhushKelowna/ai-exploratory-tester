@@ -36,3 +36,21 @@ jobs:
       - name: Job summary
         if: always()
         run: cat reports/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+
+  # REQ-EFFORT-006: replay the effort comparison's reports, one level per job to keep it quick.
+  effort:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        level: [low, medium, high, xhigh, max]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium-headless-shell
+      - run: npm run effort:score -- --check --level ${{ matrix.level }}

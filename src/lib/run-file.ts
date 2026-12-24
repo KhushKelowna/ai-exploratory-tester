@@ -11,7 +11,7 @@ export const RecordedReportSchema = ReportSchema.extend({
 
 export const SessionLogSchema = z.strictObject({ calls: z.number(), steps: z.number(), reports: z.array(RecordedReportSchema) });
 
-const SessionSchema = SessionLogSchema.extend({
+export const SessionSchema = SessionLogSchema.extend({
   charter: z.string(),
   title: z.string(),
   summary: z.string(),
@@ -20,6 +20,8 @@ const SessionSchema = SessionLogSchema.extend({
   turns: z.number(),
   durationMs: z.number(),
   tokens: z.strictObject({ input: z.number(), cached: z.number(), output: z.number() }),
+  /** At API list prices. Rounds before the effort comparison didn't record it. */
+  listPriceUsd: z.number().optional(),
 });
 export type RecordedSession = z.infer<typeof SessionSchema>;
 

@@ -14,6 +14,14 @@ describe("the Claude Code call", () => {
     expect(args[args.indexOf("--allowedTools") + 1]).toBe("mcp__browser__use_app,mcp__browser__report_bug");
   });
 
+  it("REQ-EFFORT-001: sets the effort level only when asked, and lets nothing override it", () => {
+    const input = { model: "sonnet", systemPrompt: "s", mcpConfigPath: "/m.json" };
+    const args = claudeArgs({ ...input, effort: "xhigh" });
+    expect(args[args.indexOf("--effort") + 1]).toBe("xhigh");
+    expect(args.filter((a) => a !== "--effort" && a !== "xhigh")).toEqual(claudeArgs(input));
+    expect(() => { checkEnvironment({ CLAUDE_CODE_EFFORT_LEVEL: "low" }); }).toThrow("override");
+  });
+
   it("REQ-EXP-003: refuses to run on an API key", () => {
     expect(() => { checkEnvironment({ ANTHROPIC_API_KEY: "x" }); }).toThrow("CLAUDE_CODE_OAUTH_TOKEN only");
     expect(() => { checkEnvironment({}); }).not.toThrow();

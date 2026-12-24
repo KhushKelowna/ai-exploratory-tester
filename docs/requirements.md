@@ -84,6 +84,25 @@ How the demo app, the answer key, the explorer and the scorer must behave. Test 
 - **REQ-RESULT-004** A person can rule on a report in `rulings.yaml` with a reason. The result shows
   which reports were ruled on. A real defect nobody planted is counted on its own.
 
+## Effort comparison (REQ-EFFORT)
+
+- **REQ-EFFORT-001** Every level (low, medium, high, xhigh, max) gets the same model, brief, tools, app
+  and limit of 40 uses. Only `--effort` differs. The run refuses to start if an environment variable
+  would override it.
+- **REQ-EFFORT-002** A repeat is one full round (four charters, both builds) at every level. Its
+  sessions are taken in turn across the levels, so a change during the day touches all of them alike.
+- **REQ-EFFORT-003** Only repeats that are complete at every level are compared. The number planned was
+  set to 3 before the first run. More are added only as whole repeats, and all of them are reported.
+- **REQ-EFFORT-004** Each session is saved with its verdicts as soon as it ends, and a later run does
+  only what is missing.
+- **REQ-EFFORT-005** A session cut off from outside (the plan's usage limit, an outage) says nothing
+  about its level. It is noted in `effort/interrupted.jsonl` and run again. A session that ran out of
+  time or output is the level's own doing: it is kept and counts.
+- **REQ-EFFORT-006** Reports are judged by the same replays as any round (REQ-SCORE). CI replays them.
+- **REQ-EFFORT-007** Usage is shown as what the sessions would cost at API list prices, with tokens and
+  time. The page says the runs used a plan and were not billed that way.
+- **REQ-EFFORT-008** Every repeat's result is shown next to the average, so the spread is visible.
+
 ## Results page (REQ-SITE)
 
 - **REQ-SITE-001** The page shows the latest round: every planted bug as caught or missed, and every

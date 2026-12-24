@@ -4,17 +4,15 @@
  *
  *   npm run explore -- --model claude-sonnet-5-6 [--round 2026-12-23-first] [--charters cart,booking] [--builds planted]
  */
-import { execFile, spawn } from "node:child_process";
+import { execFile } from "node:child_process";
 import { existsSync } from "node:fs";
-import { copyFile, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { mkdir, writeFile } from "node:fs/promises";
 import { parseArgs, promisify } from "node:util";
-import { BRIEF, CHARTERS, charterPrompt, SYSTEM_PROMPT, type Charter } from "../src/lib/charters.ts";
-import { checkEnvironment, claudeArgs, leaks, readClaudeStream, type ClaudeOutcome } from "../src/lib/claude-run.ts";
-import { SERVER_NAME } from "../src/lib/mcp.ts";
-import { RunSchema, SessionLogSchema, type RecordedSession, type Run } from "../src/lib/run-file.ts";
+import { BRIEF, CHARTERS, type Charter } from "../src/lib/charters.ts";
+import { checkEnvironment } from "../src/lib/claude-run.ts";
+import { RunSchema, type RecordedSession, type Run } from "../src/lib/run-file.ts";
 import { at, readAnswerKey } from "./files.ts";
+import { runSession } from "./run-session.ts";
 
 const SESSION_TIMEOUT_MS = 20 * 60_000;
 /** Sessions at once: gentle on the plan's rate limit. */
@@ -46,54 +44,11 @@ const round = values.round ?? freeRound();
 if (!/^[a-z0-9.-]+$/i.test(round)) throw new Error("A round's name has only letters, digits, dots and dashes");
 const titles = (await readAnswerKey()).map((b) => b.title);
 
-function runClaude(args: string[], prompt: string, cwd: string): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const child = spawn(process.env["CLAUDE_BIN"] ?? "claude", args, { cwd, stdio: ["pipe", "pipe", "pipe"] });
-    let stdout = "";
-    let stderr = "";
-    const timer = setTimeout(() => child.kill("SIGTERM"), SESSION_TIMEOUT_MS);
-    child.stdout.on("data", (chunk: Buffer) => (stdout += chunk.toString()));
-    child.stderr.on("data", (chunk: Buffer) => (stderr += chunk.toString()));
-    child.on("error", reject);
-    child.on("close", () => {
-      clearTimeout(timer);
-      if (stderr.trim()) console.error(stderr.trim().slice(0, 500));
-      resolve(stdout);
-    });
-    child.stdin.end(prompt);
-  });
-}
-
 async function explore(build: Run["build"], charter: Charter): Promise<{ session: RecordedSession; model: string }> {
-  // An empty folder, so there is nothing around the explorer to read (REQ-BLIND-001).
-  const cwd = await mkdtemp(join(tmpdir(), "explorer-"));
-  const recording = await mkdtemp(join(tmpdir(), "recording-"));
-  try {
-    const mcpConfigPath = join(recording, "mcp.json");
-    const server = { type: "stdio", command: at("node_modules/.bin/tsx"), args: [at("scripts/browser-server.ts")], env: { BROWSER_BUILD: build, SESSION_DIR: recording } };
-    await writeFile(mcpConfigPath, JSON.stringify({ mcpServers: { [SERVER_NAME]: server } }));
-    const stdout = await runClaude(claudeArgs({ model: values.model, systemPrompt: SYSTEM_PROMPT, mcpConfigPath }), charterPrompt(charter), cwd);
-    const leaked = leaks(stdout, titles);
-    if (leaked.length > 0) throw new Error(`The explorer was shown part of the answer key: ${leaked.join(", ")}`);
-
-    let outcome: ClaudeOutcome = { model: "unknown", summary: "", turns: 0, durationMs: 0, tokens: { input: 0, cached: 0, output: 0 } };
-    let error: string | undefined;
-    try {
-      outcome = readClaudeStream(stdout);
-    } catch (cause) {
-      error = cause instanceof Error ? cause.message : String(cause);
-    }
-    const saved = await readFile(join(recording, "session.json"), "utf8").catch(() => null);
-    const log = saved === null ? { calls: 0, steps: 0, reports: [] } : SessionLogSchema.parse(JSON.parse(saved));
-    const shots = at(`runs/${round}/${build}`);
-    await mkdir(shots, { recursive: true });
-    for (const { n } of log.reports) await copyFile(join(recording, `${n}.jpg`), join(shots, `${charter.id}-${n}.jpg`));
-    const { model, ...rest } = outcome;
-    console.log(`${build}/${charter.id}: ${log.calls} calls, ${log.reports.length} reports${error ? `, broke off: ${error}` : ""}`);
-    return { model, session: { charter: charter.id, title: charter.title, ...log, ...rest, ...(error ? { error } : {}) } };
-  } finally {
-    await Promise.all([cwd, recording].map((dir) => rm(dir, { recursive: true, force: true })));
-  }
+  const result = await runSession({ model: values.model, build, charter, titles, timeoutMs: SESSION_TIMEOUT_MS, shots: at(`runs/${round}/${build}`) });
+  const { calls, reports, error } = result.session;
+  console.log(`${build}/${charter.id}: ${calls} calls, ${reports.length} reports${error ? `, broke off: ${error}` : ""}`);
+  return result;
 }
 
 const { stdout: commit } = await promisify(execFile)("git", ["rev-parse", "HEAD"], { cwd: at(".") });

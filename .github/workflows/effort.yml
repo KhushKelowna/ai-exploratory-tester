@@ -1,0 +1,60 @@
+name: Compare effort levels (live)
+
+# Label a pull request "effort-live": runs the explorer at every effort level with Claude Code on the
+# owner's plan (CLAUDE_CODE_OAUTH_TOKEN), never an API key. Sessions are committed to the PR branch as
+# they finish. If the plan's usage limit cuts it off, add the label again: only what is missing runs.
+
+on:
+  pull_request:
+    types: [labeled]
+
+concurrency:
+  group: effort-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  effort:
+    if: github.event.label.name == 'effort-live' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions:
+      contents: write
+    env:
+      REPEATS: 3
+      BRANCH: ${{ github.head_ref }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm install -g @anthropic-ai/claude-code@2.1.357
+      - run: npm ci && npx playwright install --with-deps chromium-headless-shell
+      - name: Run the sessions that are missing
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          code=10
+          while [ "$code" -eq 10 ]; do
+            code=0
+            npm run --silent effort -- --repeats "$REPEATS" --at-most 10 || code=$?
+            git add effort
+            if ! git diff --cached --quiet; then
+              git commit -q -m "chore: record effort sessions" -m "Recorded by the Compare effort levels workflow (run ${{ github.run_id }})."
+              git pull -q --rebase origin "$BRANCH"
+              git push -q origin "HEAD:$BRANCH"
+            fi
+          done
+          npm run --silent effort:score >> "$GITHUB_STEP_SUMMARY"
+          if [ "$code" -eq 75 ]; then
+            echo "::warning::Cut off by the usage limit or an outage. Everything finished is saved. Add the label again to go on."
+            exit 1
+          fi
+          exit "$code"
