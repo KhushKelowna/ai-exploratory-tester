@@ -1,0 +1,26 @@
+{
+ "effort": "high",
+ "repeat": 4,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T10:53:50.679Z",
+ "appCommit": "d2b4111f7d39296695587a658504b081f249458f",
+ "brief": 2,
+ "session": {
+  "calls": 36,
+  "steps": 135,
+  "reports": [],
+  "charter": "cart",
+  "title": "Renting and the cart",
+  "summary": "I found no bugs and filed none. I tested rental dates, lengths, quantities and stock limits, cart-line merging, weekly discount, LAKE10 and FIRST20, the delivery thresholds, tax, checkout validation, profile prefill, booking, reload persistence, two cancellations, and search, category, sort and saving. Every amount matched my own calculations.\n\nNot tried: exactly $150 after a promo, unsaving, the \"How it works\" page, screen-reader labels throughout, and confirming a new search resets from page 2.",
+  "turns": 37,
+  "durationMs": 87356,
+  "tokens": {
+   "input": 21688,
+   "cached": 403046,
+   "output": 9015
+  },
+  "listPriceUsd": 0.21707060000000003
+ },
+ "verdicts": []
+}

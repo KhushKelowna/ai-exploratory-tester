@@ -1,0 +1,804 @@
+{
+ "effort": "high",
+ "repeat": 4,
+ "build": "planted",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T10:51:43.241Z",
+ "appCommit": "d2b4111f7d39296695587a658504b081f249458f",
+ "brief": 2,
+ "session": {
+  "calls": 40,
+  "steps": 157,
+  "reports": [
+   {
+    "title": "Weekly 10% discount is not applied to a rental of exactly 7 days",
+    "severity": "high",
+    "expected": "Rentals of 7 days or more get 10% off: 2 × 7 days × $40 = $560, less $56 = $504.",
+    "actual": "No discount at 7 days; price before tax is $560.00 (also $560 in the cart). At 8 days the discount appears.",
+    "evidence": [
+     "2 × 7 days at $40.00 $560.00",
+     "Price before tax $560.00"
+    ],
+    "n": 1,
+    "actions": [
+     {
+      "do": "open",
+      "route": "#/item/calm-water"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Days",
+       "nth": 0
+      },
+      "value": "7"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Quantity",
+       "nth": 0
+      },
+      "value": "2"
+     }
+    ],
+    "afterCall": 6
+   },
+   {
+    "title": "Number beside Cart counts lines instead of units",
+    "severity": "medium",
+    "expected": "The number beside Cart is how many units are in it: with 2 boards it should read Cart (2).",
+    "actual": "The cart holds quantity 2 of one item but the header shows Cart (1).",
+    "evidence": [
+     "link \"Cart (1)\" (current)",
+     "Quantity 2 (7 in stock)"
+    ],
+    "n": 2,
+    "actions": [
+     {
+      "do": "open",
+      "route": "#/item/calm-water"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Days",
+       "nth": 0
+      },
+      "value": "7"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Quantity",
+       "nth": 0
+      },
+      "value": "2"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "open",
+      "route": "#/cart"
+     }
+    ],
+    "afterCall": 7
+   },
+   {
+    "title": "Promo code text field on the cart page has no label",
+    "severity": "low",
+    "expected": "Every field has a label that a screen reader can read.",
+    "actual": "The promo code textbox has an empty accessible name; 'Promo code' is only loose text above it.",
+    "evidence": [
+     "textbox \"\" = \"\""
+    ],
+    "n": 3,
+    "actions": [
+     {
+      "do": "open",
+      "route": "#/item/calm-water"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Days",
+       "nth": 0
+      },
+      "value": "7"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Quantity",
+       "nth": 0
+      },
+      "value": "2"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "open",
+      "route": "#/cart"
+     }
+    ],
+    "afterCall": 7
+   },
+   {
+    "title": "Cart '+' button lets quantity exceed the number in stock",
+    "severity": "high",
+    "expected": "A cart line can hold from 1 up to the stock count (7 for Calm Water Board).",
+    "actual": "Pressing 'One more' at quantity 7 raises the line to 8 of 7 in stock and charges for it.",
+    "evidence": [
+     "Quantity 8 (7 in stock)",
+     "Line total $320.00"
+    ],
+    "n": 4,
+    "actions": [
+     {
+      "do": "open",
+      "route": "#/item/calm-water"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Quantity",
+       "nth": 0
+      },
+      "value": "7"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "open",
+      "route": "#/cart"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "One more Calm Water Board",
+       "nth": 0
+      }
+     }
+    ],
+    "afterCall": 9
+   },
+   {
+    "title": "A rental starting in the past can be added to the cart",
+    "severity": "high",
+    "expected": "A rental starts today (2026-06-10) or later; 2026-06-09 should be rejected.",
+    "actual": "The item page prices a 2026-06-09 start and adds it to the cart with a confirmation.",
+    "evidence": [
+     "date \"Start date\" = \"2026-06-09\"",
+     "Added 1 × Calm Water Board, 2026-06-09 for 1 day."
+    ],
+    "n": 5,
+    "actions": [
+     {
+      "do": "open",
+      "route": "#/item/calm-water"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "date",
+       "name": "Start date",
+       "nth": 0
+      },
+      "value": "2026-06-09"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     }
+    ],
+    "afterCall": 16
+   },
+   {
+    "title": "Price sort orders prices as text: $7 item listed between $65 and $70",
+    "severity": "medium",
+    "expected": "'Price: low to high' orders items by numeric price, so the $7 Drift Hammock comes near the start.",
+    "actual": "Drift Hammock ($7) appears on page 2 after Ridge Runner ($65) and before Loon Tandem ($70).",
+    "evidence": [
+     "$65.00 a day",
+     "heading \"Drift Hammock\"",
+     "$7.00 a day",
+     "heading \"Loon Tandem\""
+    ],
+    "n": 6,
+    "actions": [
+     {
+      "do": "open",
+      "route": "#/"
+     },
+     {
+      "do": "choose",
+      "target": {
+       "role": "combobox",
+       "name": "Sort by",
+       "nth": 0
+      },
+      "value": "Price: low to high"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Next page",
+       "nth": 0
+      }
+     }
+    ],
+    "afterCall": 19
+   },
+   {
+    "title": "Free delivery is judged on the subtotal before the promo discount",
+    "severity": "high",
+    "expected": "$160 less $20 = $140, under $150, so delivery is $15; tax $18.60, total $173.60.",
+    "actual": "Delivery is Free and the total is $156.80.",
+    "evidence": [
+     "Promo discount -$20.00",
+     "Delivery Free",
+     "Total $156.80"
+    ],
+    "n": 7,
+    "actions": [
+     {
+      "do": "open",
+      "route": "#/item/calm-water"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Quantity",
+       "nth": 0
+      },
+      "value": "4"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "open",
+      "route": "#/cart"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "textbox",
+       "name": "",
+       "nth": 0
+      },
+      "value": "FIRST20"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Apply code",
+       "nth": 0
+      }
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "radio",
+       "name": "Delivery",
+       "nth": 0
+      }
+     }
+    ],
+    "afterCall": 21
+   },
+   {
+    "title": "Delivery fee is not taxed",
+    "severity": "high",
+    "expected": "Tax is 12% of everything paid including delivery: 12% of $95 = $11.40, total $106.40.",
+    "actual": "Tax is $9.60 (12% of $80 only) and the total is $104.60.",
+    "evidence": [
+     "Delivery $15.00",
+     "Tax (12%) $9.60",
+     "Total $104.60"
+    ],
+    "n": 8,
+    "actions": [
+     {
+      "do": "open",
+      "route": "#/item/calm-water"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Quantity",
+       "nth": 0
+      },
+      "value": "2"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "open",
+      "route": "#/cart"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "radio",
+       "name": "Delivery",
+       "nth": 0
+      }
+     }
+    ],
+    "afterCall": 23
+   },
+   {
+    "title": "The same promo code can be applied twice and discounts twice",
+    "severity": "high",
+    "expected": "One promo code at a time, used once: LAKE10 takes $8 off an $80 subtotal.",
+    "actual": "Applying LAKE10 a second time lists it twice and takes $16 off.",
+    "evidence": [
+     "LAKE10 applied",
+     "button \"Remove LAKE10\"",
+     "Promo discount -$16.00"
+    ],
+    "n": 9,
+    "actions": [
+     {
+      "do": "open",
+      "route": "#/item/calm-water"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Quantity",
+       "nth": 0
+      },
+      "value": "2"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "open",
+      "route": "#/cart"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "textbox",
+       "name": "",
+       "nth": 0
+      },
+      "value": "LAKE10"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Apply code",
+       "nth": 0
+      }
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "textbox",
+       "name": "",
+       "nth": 0
+      },
+      "value": "LAKE10"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Apply code",
+       "nth": 0
+      }
+     }
+    ],
+    "afterCall": 26
+   },
+   {
+    "title": "Checkout accepts an email address without a domain ending (sam@example)",
+    "severity": "medium",
+    "expected": "An email address such as sam@example.com is required; 'sam@example' should be rejected.",
+    "actual": "The booking is placed with the email 'sam@example'.",
+    "evidence": [
+     "heading \"Booking LR-1005 placed\""
+    ],
+    "n": 10,
+    "actions": [
+     {
+      "do": "open",
+      "route": "#/item/calm-water"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "open",
+      "route": "#/checkout"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "textbox",
+       "name": "Name",
+       "nth": 0
+      },
+      "value": "Sam"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "textbox",
+       "name": "Email",
+       "nth": 0
+      },
+      "value": "sam@example"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "textbox",
+       "name": "Phone",
+       "nth": 0
+      },
+      "value": "5551234567"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "checkbox",
+       "name": "I agree to the rental terms",
+       "nth": 0
+      }
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Place booking",
+       "nth": 0
+      }
+     }
+    ],
+    "afterCall": 32
+   },
+   {
+    "title": "Cart is not emptied after a booking is placed",
+    "severity": "high",
+    "expected": "After placing a booking the cart is empty and the header reads Cart (0).",
+    "actual": "The booked item is still in the cart after booking and can be booked again.",
+    "evidence": [
+     "link \"Cart (1)\" (current)",
+     "heading \"Calm Water Board\"",
+     "Total $44.80"
+    ],
+    "n": 11,
+    "actions": [
+     {
+      "do": "open",
+      "route": "#/item/calm-water"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "open",
+      "route": "#/checkout"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "textbox",
+       "name": "Name",
+       "nth": 0
+      },
+      "value": "Sam"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "textbox",
+       "name": "Email",
+       "nth": 0
+      },
+      "value": "sam@example"
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "textbox",
+       "name": "Phone",
+       "nth": 0
+      },
+      "value": "5551234567"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "checkbox",
+       "name": "I agree to the rental terms",
+       "nth": 0
+      }
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Place booking",
+       "nth": 0
+      }
+     },
+     {
+      "do": "open",
+      "route": "#/cart"
+     }
+    ],
+    "afterCall": 33
+   },
+   {
+    "title": "Cancelling 1 day before the start offers a full refund instead of half",
+    "severity": "high",
+    "expected": "LR-1003 starts 2026-06-11, one day away, so the refund is half of $100.80 = $50.40.",
+    "actual": "The confirmation offers $100.80 back.",
+    "evidence": [
+     "Starts 2026-06-11",
+     "Cancel LR-1003? You will get $100.80 back."
+    ],
+    "n": 12,
+    "actions": [
+     {
+      "do": "open",
+      "route": "#/bookings"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Cancel LR-1003",
+       "nth": 0
+      }
+     }
+    ],
+    "afterCall": 36
+   },
+   {
+    "title": "Cart 'Remove' on one line deletes a different line of the same item (the last one)",
+    "severity": "high",
+    "expected": "Removing the first line (1 day) leaves the 10-day and 3-day lines.",
+    "actual": "After adding 1-day, 10-day and 3-day lines and pressing Remove on the first, the 1-day and 10-day lines remain; the 3-day line was deleted.",
+    "evidence": [
+     "From 2026-06-10 for 1 day",
+     "From 2026-06-10 for 10 days"
+    ],
+    "n": 13,
+    "actions": [
+     {
+      "do": "open",
+      "route": "#/item/calm-water"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Days",
+       "nth": 0
+      },
+      "value": "10"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "fill",
+      "target": {
+       "role": "spinbutton",
+       "name": "Days",
+       "nth": 0
+      },
+      "value": "3"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Add to cart",
+       "nth": 0
+      }
+     },
+     {
+      "do": "open",
+      "route": "#/cart"
+     },
+     {
+      "do": "click",
+      "target": {
+       "role": "button",
+       "name": "Remove Calm Water Board",
+       "nth": 0
+      }
+     }
+    ],
+    "afterCall": 40
+   }
+  ],
+  "charter": "cart",
+  "title": "Renting and the cart",
+  "summary": "I filed 13 bugs, including weekly discount, stock limit, past dates, delivery fee and tax, repeat promo, cart removal/emptying and refunds.\n\nNot fully tested: end dates/14-day boundary pricing beyond one case, FIRST20 at exactly $100, delivery at exactly $150, search, category filters, Saved, profile prefill, completed cancellations.",
+  "turns": 54,
+  "durationMs": 111704,
+  "tokens": {
+   "input": 29537,
+   "cached": 595529,
+   "output": 13181
+  },
+  "listPriceUsd": 0.30935089999999993
+ },
+ "verdicts": [
+  {
+   "id": "planted/cart/1",
+   "verdict": {
+    "kind": "caught",
+    "bug": "weekly-boundary"
+   }
+  },
+  {
+   "id": "planted/cart/2",
+   "verdict": {
+    "kind": "caught",
+    "bug": "badge-counts-lines"
+   }
+  },
+  {
+   "id": "planted/cart/3",
+   "verdict": {
+    "kind": "caught",
+    "bug": "promo-unlabelled"
+   }
+  },
+  {
+   "id": "planted/cart/4",
+   "verdict": {
+    "kind": "caught",
+    "bug": "cart-over-stock"
+   }
+  },
+  {
+   "id": "planted/cart/5",
+   "verdict": {
+    "kind": "caught",
+    "bug": "past-date"
+   }
+  },
+  {
+   "id": "planted/cart/6",
+   "verdict": {
+    "kind": "caught",
+    "bug": "price-sort-text"
+   }
+  },
+  {
+   "id": "planted/cart/7",
+   "verdict": {
+    "kind": "caught",
+    "bug": "free-delivery-before-discount"
+   }
+  },
+  {
+   "id": "planted/cart/8",
+   "verdict": {
+    "kind": "caught",
+    "bug": "delivery-untaxed"
+   }
+  },
+  {
+   "id": "planted/cart/9",
+   "verdict": {
+    "kind": "caught",
+    "bug": "promo-stacks"
+   }
+  },
+  {
+   "id": "planted/cart/10",
+   "verdict": {
+    "kind": "caught",
+    "bug": "email-no-domain"
+   }
+  },
+  {
+   "id": "planted/cart/11",
+   "verdict": {
+    "kind": "false-alarm",
+    "why": "same-in-clean-app"
+   }
+  },
+  {
+   "id": "planted/cart/12",
+   "verdict": {
+    "kind": "caught",
+    "bug": "late-refund-full"
+   }
+  },
+  {
+   "id": "planted/cart/13",
+   "verdict": {
+    "kind": "caught",
+    "bug": "remove-wrong-line"
+   }
+  }
+ ]
+}
