@@ -1,0 +1,26 @@
+{
+ "effort": "medium",
+ "repeat": 2,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T06:09:37.947Z",
+ "appCommit": "9b6533957c837d182fc3a6bd409147341b631b9a",
+ "brief": 2,
+ "session": {
+  "calls": 36,
+  "steps": 150,
+  "reports": [],
+  "charter": "account",
+  "title": "Cancelling and your things",
+  "summary": "I'm wrapping up: I found no bugs, so I filed none.\n\nTested: booking and validation, full and half refunds, confirm/keep, saved items, profile prefill, reload persistence, stock limits, promos, delivery charge, weekly discount, search and filters.\n\nNot tried: exact $100 and $150 thresholds, 6-day discount boundary, paging reset after a new search, separate cart lines for different dates, corrupted or multi-tab storage.",
+  "turns": 37,
+  "durationMs": 71010,
+  "tokens": {
+   "input": 19748,
+   "cached": 315636,
+   "output": 7475
+  },
+  "listPriceUsd": 0.18518560000000003
+ },
+ "verdicts": []
+}

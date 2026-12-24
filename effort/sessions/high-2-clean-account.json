@@ -1,0 +1,26 @@
+{
+ "effort": "high",
+ "repeat": 2,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T06:09:37.947Z",
+ "appCommit": "9b6533957c837d182fc3a6bd409147341b631b9a",
+ "brief": 2,
+ "session": {
+  "calls": 38,
+  "steps": 143,
+  "reports": [],
+  "charter": "account",
+  "title": "Cancelling and your things",
+  "summary": "I found no bugs, so I filed nothing. Tested: cancellation on start day, one day and two or more days ahead, including keep and confirm; saved items; profile autofill; booking validation; reload persistence; LAKE10; stock limits; some search, filtering and date limits.\n\nNot tried: FIRST20, the $150 free-delivery boundary, replacing promo codes, merging cart lines within stock, and most item pages. Field labels were only checked through the page text on screens I visited.",
+  "turns": 39,
+  "durationMs": 90780,
+  "tokens": {
+   "input": 22473,
+   "cached": 443468,
+   "output": 9288
+  },
+  "listPriceUsd": 0.22697079999999997
+ },
+ "verdicts": []
+}

@@ -1,0 +1,26 @@
+{
+ "effort": "low",
+ "repeat": 2,
+ "build": "clean",
+ "model": "claude-sonnet-5-6",
+ "startedAt": "2026-12-24T06:09:37.947Z",
+ "appCommit": "9b6533957c837d182fc3a6bd409147341b631b9a",
+ "brief": 2,
+ "session": {
+  "calls": 29,
+  "steps": 135,
+  "reports": [],
+  "charter": "account",
+  "title": "Cancelling and your things",
+  "summary": "I found no bugs and filed none, using 29 of 40 runs.\n\nTested: booking, cancelling (full, half, start day, declining), saved items, profile validation and clearing, reload persistence, plus cart limits, promos, delivery and one combined search.\n\nNot tested: screen-reader labels beyond those shown, fractional or zero quantities, the delivery threshold at exactly $150, FIRST20 at exactly $100, and merging cart lines within stock.",
+  "turns": 30,
+  "durationMs": 60221,
+  "tokens": {
+   "input": 15862,
+   "cached": 221522,
+   "output": 6317
+  },
+  "listPriceUsd": 0.14867019999999997
+ },
+ "verdicts": []
+}
