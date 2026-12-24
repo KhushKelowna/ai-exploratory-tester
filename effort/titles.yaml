@@ -1,6 +1,6 @@
 # Which planted bug a report's title names (REQ-EFFORT-009). Used only for reports that replay could not
 # credit, and never for the official count. Written by Claude after reading every such report.
-- { bug: keep-cancels, pattern: '"Keep".*cancels the booking' }
+- { bug: keep-cancels, pattern: 'keep.*cancels the booking' }
 - { bug: cart-over-stock, pattern: '(above|past|over|more than).*stock' }
 - { bug: price-sort-text, pattern: 'pric.*(sort|low to high)|sorts? .*prices' }
 - { bug: address-optional, pattern: 'address' }
